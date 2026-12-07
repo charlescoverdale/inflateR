@@ -1,6 +1,6 @@
 Package: inflateR
 Title: Inflation Adjustment for Historical Currency Values
-Version: 0.2.1
+Version: 0.2.1.9000
 Authors@R: person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com", role = c("aut", "cre"))
 Description: Convert historical monetary values into their present-day equivalents
     using bundled CPI (Consumer Price Index) and GDP deflator data sourced from the
