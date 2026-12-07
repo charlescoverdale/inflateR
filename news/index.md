@@ -1,6 +1,14 @@
 # Changelog
 
+## inflateR (development version)
+
+- README: removed the link to the technical working paper, which was
+  withdrawn from charlescoverdale.github.io on 5 December 2026 and now
+  returns HTTP 404.
+
 ## inflateR 0.2.1
+
+CRAN release: 2026-11-01
 
 ### US CPI now reaches 2025
 
