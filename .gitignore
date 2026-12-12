@@ -5,3 +5,11 @@
 *.Rcheck/
 *.tar.gz
 CRAN-SUBMISSION
+.DS_Store
+paper/**/*.log
+paper/**/*.aux
+paper/**/*.out
+paper/**/*.blg
+paper/**/*.fls
+paper/**/*.fdb_latexmk
+paper/**/*.synctex.gz
