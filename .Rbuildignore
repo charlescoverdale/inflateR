@@ -12,3 +12,4 @@
 ^paper$
 ^.*\.Rcheck$
 ^.*\.tar\.gz$
+^\.claude$
