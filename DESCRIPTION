@@ -1,7 +1,8 @@
 Package: inflateR
 Title: Inflation Adjustment for Historical Currency Values
 Version: 0.2.1.9000
-Authors@R: person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com", role = c("aut", "cre"))
+Authors@R: person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com", role = c("aut", "cre"),
+    comment = c(ORCID = "0009-0005-0405-6153"))
 Description: Convert historical monetary values into their present-day equivalents
     using bundled CPI (Consumer Price Index) and GDP deflator data sourced from the
     World Bank Development Indicators. Supports British pounds (GBP), Australian
