@@ -2,7 +2,7 @@
 
 > Convert historical monetary values into their present-day equivalents using bundled CPI (Consumer Price Index) and GDP deflator data sourced from the World Bank Development Indicators.
 
-- Version: 0.2.1
+- Version: 0.2.1.9000
 - Install: `install.packages("inflateR")`
 - CRAN: https://CRAN.R-project.org/package=inflateR
 - GitHub: https://github.com/charlescoverdale/inflateR
@@ -209,7 +209,14 @@ list_currencies()
 
 **Returns**
 
-A data frame with columns: currencyISO currency code (character) countryCountry or area name (character) cpi_startFirst year of CPI data (integer) cpi_endLast year of CPI data (integer) deflator_startFirst year of GDP deflator data (integer) deflator_endLast year of GDP deflator data (integer)
+A data frame with columns:
+
+- `currency`: ISO currency code (character)
+- `country`: Country or area name (character)
+- `cpi_start`: First year of CPI data (integer)
+- `cpi_end`: Last year of CPI data (integer)
+- `deflator_start`: First year of GDP deflator data (integer)
+- `deflator_end`: Last year of GDP deflator data (integer)
 
 **Example**
 
