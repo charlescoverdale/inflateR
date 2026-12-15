@@ -4,7 +4,7 @@
 
 Full API reference (for agents): https://raw.githubusercontent.com/charlescoverdale/inflateR/main/llms-full.txt
 
-Version: 0.2.0. License: MIT.
+Version: 0.2.1.9000. License: MIT.
 
 ## Functions
 
