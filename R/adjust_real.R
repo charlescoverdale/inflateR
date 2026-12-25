@@ -13,6 +13,8 @@
 #'   `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`.
 #'   Country names are also accepted, e.g. `"Australia"`, `"United States"`,
 #'   `"Japan"`, `"Switzerland"` (case-insensitive).
+#'   `"EUR"`, `"euro area"` and `"Germany"` all use German prices, which stand
+#'   in for the euro area.
 #' @param to_year Integer. The target year to adjust to. Defaults to the
 #'   latest available year in the deflator series.
 #' @param round Integer or `NULL`. Number of decimal places to round to

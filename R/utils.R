@@ -28,6 +28,9 @@
 #' @return Character. Uppercase currency code.
 #' @noRd
 resolve_currency <- function(currency) {
+  if (length(currency) != 1) {
+    stop("currency must be a single code or country name")
+  }
   lookup <- .country_lookup[tolower(trimws(currency))]
   if (!is.na(lookup)) currency <- lookup
   currency <- toupper(currency)
@@ -90,23 +93,30 @@ get_index_data <- function(currency, type = c("cpi", "deflator")) {
 #' @return Numeric. Adjusted amount(s), unrounded.
 #' @noRd
 compute_adjustment <- function(amount, index_data, from_year, to_year, currency) {
-  min_year <- min(index_data$year)
-  max_year <- max(index_data$year)
-
-  if (!from_year %in% index_data$year) {
-    stop(paste0("from_year must be between ", min_year, " and ", max_year,
-                " for ", currency))
-  }
-
-  if (!to_year %in% index_data$year) {
-    stop(paste0("to_year must be between ", min_year, " and ", max_year,
-                " for ", currency))
-  }
+  check_year(from_year, "from_year", index_data, currency)
+  check_year(to_year, "to_year", index_data, currency)
 
   index_from <- index_data$index[index_data$year == from_year]
   index_to   <- index_data$index[index_data$year == to_year]
 
   amount * (index_to / index_from)
+}
+
+#' Check that a year is one whole year covered by the data
+#' @param year The user-supplied year.
+#' @param name Character. Argument name, for the message.
+#' @param index_data Data frame with `year` column.
+#' @param currency Character. For error messages only.
+#' @noRd
+check_year <- function(year, name, index_data, currency) {
+  if (length(year) != 1 || is.na(year) ||
+      (is.numeric(year) && year != round(year))) {
+    stop(paste0(name, " must be a single whole year"))
+  }
+  if (!year %in% index_data$year) {
+    stop(paste0(name, " must be between ", min(index_data$year), " and ",
+                max(index_data$year), " for ", currency))
+  }
 }
 
 #' Resolve the default year (current year or max available)
@@ -128,5 +138,12 @@ resolve_default_year <- function(year, index_data) {
 #' @return Numeric.
 #' @noRd
 apply_round <- function(x, round) {
-  if (!is.null(round)) round(x, round) else x
+  if (is.null(round)) return(x)
+  rounded <- round(x, round)
+  # Early Brazilian values are far below 0.01; do not pass them off as zero
+  if (any(rounded == 0 & x != 0, na.rm = TRUE)) {
+    warning("Some results round to 0. Use round = NULL for full precision.",
+            call. = FALSE)
+  }
+  rounded
 }

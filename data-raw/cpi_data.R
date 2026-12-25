@@ -22,7 +22,8 @@ library(WDI)
 end_year <- as.integer(format(Sys.Date(), "%Y"))
 
 # Country codes
-# Note: Euro area aggregate (XC) has no CPI data in WDI.
+# Note: for the euro area aggregate (XC) WDI has annual growth rates
+# (FP.CPI.TOTL.ZG, NY.GDP.DEFL.KD.ZG) but no index for either measure.
 # Germany (DE) is used as the EUR proxy — it is the largest Eurozone economy
 # and was the monetary anchor (Deutsche Mark) prior to the Euro.
 country_map <- data.frame(
@@ -57,27 +58,13 @@ process_country <- function(raw, iso, currency, col = "index_2010") {
   if (length(base_2020) == 0 || is.na(base_2020)) {
     stop(paste("No 2020 data available for", currency))
   }
-  # Four decimal places, not two. Rebasing to 2020 = 100 pushes the early
-  # years of a hyperinflation series close to zero: the smallest value in
-  # the bundled data is BRL at 0.0003, which two decimals would flatten to
-  # zero and turn into a divide-by-zero downstream. Output rounding is a
-  # separate concern, handled by the `round` argument on the adjustment
-  # functions.
-  df$index <- round((df$index_raw / base_2020) * 100, 4)
+  # Significant digits, not decimal places. Rebasing to 2020 = 100 puts the
+  # hyperinflation years of Brazil far below 1 (1990 is 0.000517), where a
+  # fixed number of decimals leaves one digit or none. Output rounding is
+  # separate: the `round` argument on the adjustment functions.
+  df$index <- signif((df$index_raw / base_2020) * 100, 8)
   df$index_raw <- NULL
-
-  # Drop years whose rebased index rounds to zero. Brazil's pre-1990 series
-  # sits so far below the 2020 base after hyperinflation that four decimals
-  # cannot represent it, and a zero index is worse than a missing one: it
-  # divides, so adjust_inflation() returned Inf for those years rather than
-  # refusing them. Dropping the rows lets the ordinary coverage check reject
-  # the request with a message naming the real range.
-  dropped <- sum(df$index == 0)
-  if (dropped > 0) {
-    message(sprintf("    dropping %d year(s) whose rebased index rounds to zero (%s)",
-                    dropped, paste(range(df$year[df$index == 0]), collapse = "-")))
-    df <- df[df$index > 0, ]
-  }
+  stopifnot(all(df$index > 0))
 
   message(sprintf("  %s (%s): %d years (%d - %d)",
                   currency, iso, nrow(df), min(df$year), max(df$year)))
@@ -115,7 +102,7 @@ extend_usd_from_bls <- function(df) {
     if (!all(c(prev, cur) %in% names(avg))) break
     df <- rbind(df, data.frame(
       year = yr,
-      index = round(df$index[df$year == yr - 1L] * avg[[cur]] / avg[[prev]], 4)
+      index = signif(df$index[df$year == yr - 1L] * avg[[cur]] / avg[[prev]], 8)
     ))
     message(sprintf("  USD: %d chained from BLS CPI-U annual average (%.3f / %.3f)",
                     yr, avg[[cur]], avg[[prev]]))

@@ -23,8 +23,8 @@ Sourced from the World Bank Development Indicators (indicator: FP.CPI.TOTL).
 Rescaled so that 2020 = 100.
 }
 \details{
-Note: The Euro area aggregate is not available in WDI. Germany is used as
-a proxy as it is the largest Eurozone economy and was the monetary anchor
-(Deutsche Mark) prior to the Euro's introduction in 1999.
+Note: For the Euro area WDI has annual growth rates but no index. Germany is
+used as a proxy as it is the largest Eurozone economy and was the monetary
+anchor (Deutsche Mark) prior to the Euro's introduction in 1999.
 }
 \keyword{datasets}

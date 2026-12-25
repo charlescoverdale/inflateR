@@ -8,6 +8,8 @@
 #'   year in the data.
 #' @param currency Character. A currency code or country name (case-insensitive).
 #'   See \code{\link{adjust_inflation}} for accepted values.
+#'   `"EUR"`, `"euro area"` and `"Germany"` all use German prices, which stand
+#'   in for the euro area.
 #' @param annualise Logical. If `TRUE`, returns the annualised (compound annual)
 #'   rate. If `FALSE` (default), returns the cumulative rate.
 #'
@@ -28,18 +30,8 @@ inflation_rate <- function(from_year, to_year = NULL, currency,
   index_data <- get_index_data(currency, "cpi")
   to_year <- resolve_default_year(to_year, index_data)
 
-  min_year <- min(index_data$year)
-  max_year <- max(index_data$year)
-
-  if (!from_year %in% index_data$year) {
-    stop(paste0("from_year must be between ", min_year, " and ", max_year,
-                " for ", currency))
-  }
-
-  if (!to_year %in% index_data$year) {
-    stop(paste0("to_year must be between ", min_year, " and ", max_year,
-                " for ", currency))
-  }
+  check_year(from_year, "from_year", index_data, currency)
+  check_year(to_year, "to_year", index_data, currency)
 
   index_from <- index_data$index[index_data$year == from_year]
   index_to   <- index_data$index[index_data$year == to_year]

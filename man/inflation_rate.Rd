@@ -13,7 +13,9 @@ inflation_rate(from_year, to_year = NULL, currency, annualise = FALSE)
 year in the data.}
 
 \item{currency}{Character. A currency code or country name (case-insensitive).
-See \code{\link{adjust_inflation}} for accepted values.}
+See \code{\link{adjust_inflation}} for accepted values.
+\code{"EUR"}, \code{"euro area"} and \code{"Germany"} all use German prices, which stand
+in for the euro area.}
 
 \item{annualise}{Logical. If \code{TRUE}, returns the annualised (compound annual)
 rate. If \code{FALSE} (default), returns the cumulative rate.}

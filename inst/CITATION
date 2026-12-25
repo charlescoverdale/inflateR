@@ -3,6 +3,6 @@ bibentry(
   title   = "inflateR: Adjust for Inflation Across Countries",
   author  = person("Charles", "Coverdale"),
   year    = "2026",
-  note    = "R package version 0.1.3",
+  note    = paste("R package version", meta$Version),
   url     = "https://github.com/charlescoverdale/inflateR"
 )

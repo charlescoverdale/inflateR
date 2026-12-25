@@ -1,5 +1,46 @@
 # inflateR (development version)
 
+## Bug fixes
+
+These came from an audit of every function and series against the World
+Bank's own figures.
+
+* Indices are stored to 8 significant digits instead of 4 decimal places.
+  Brazil's index for 1990 had one digit left (0.0005 for 0.000517).
+  **Results change** for Brazilian amounts from 1990 to 1992: 100 from
+  1990 to 2020 gave 20,000,000 with CPI and 33,333,333 with the deflator,
+  and now gives 19,354,046 and 34,337,421. No other CPI value moves by
+  more than 0.003%.
+
+* The World Bank's earlier Brazilian years are back, now that the index can
+  hold them: CPI from 1980 and the deflator from 1960. They match the
+  central bank's IPCA and IBGE's deflator. The help says how to treat
+  amounts in the currencies used before the real.
+
+* The help for `adjust_inflation()`, `adjust_real()`, `historical_value()`,
+  `historical_real()` and `inflation_rate()` says that `"EUR"` and
+  `"euro area"` use German prices. The README gave a wrong reason: the
+  World Bank does publish euro area inflation, as growth rates, but no
+  index.
+
+* A result that rounds to 0 at the chosen number of decimals now gives a
+  warning.
+
+* More than one currency or year, a missing year or part of a year gives a
+  clear error.
+
+* `citation("inflateR")` shows the installed version. It said 0.1.3.
+
+## Data refresh
+
+Re-fetched from the World Bank (WDI updated 16 December 2026). **Results
+change** where it has revised GDP deflators. The largest changes are UK
+0.77% (1997), Australia 0.73% (1998), India 0.68% (2025), Germany 0.35%
+(2022), South Korea 0.20% (2023) and Canada 0.05% (2025). GBP 500bn from
+1990 is now GBP 1,266bn in 2025, not GBP 1,263bn. CPI is not revised.
+
+## Documentation
+
 * README: removed the link to the technical working paper, which was
   withdrawn from charlescoverdale.github.io on 5 December 2026 and now
   returns HTTP 404.

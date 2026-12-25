@@ -55,9 +55,9 @@
 #' Sourced from the World Bank Development Indicators (indicator: FP.CPI.TOTL).
 #' Rescaled so that 2020 = 100.
 #'
-#' Note: The Euro area aggregate is not available in WDI. Germany is used as
-#' a proxy as it is the largest Eurozone economy and was the monetary anchor
-#' (Deutsche Mark) prior to the Euro's introduction in 1999.
+#' Note: For the Euro area WDI has annual growth rates but no index. Germany is
+#' used as a proxy as it is the largest Eurozone economy and was the monetary
+#' anchor (Deutsche Mark) prior to the Euro's introduction in 1999.
 #'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{
@@ -321,13 +321,18 @@
 
 # Brazil ----------------------------------------------------------------------
 
-#' Brazilian CPI Data (1990-2025)
+#' Brazilian CPI Data (1980-2025)
 #'
 #' Annual Consumer Price Index for Brazil, sourced from the
 #' World Bank Development Indicators (indicator: FP.CPI.TOTL).
-#' Rescaled so that 2020 = 100. Data availability begins in 1990.
+#' Rescaled so that 2020 = 100. The World Bank series begins in 1980.
 #'
-#' @format A data frame with 36 rows and 2 columns:
+#' The index is in terms of the real (July 1994) throughout. Amounts from
+#' before then were in earlier currencies, so convert them to reais first: for
+#' example, 1 real is 2,750,000 of the cruzeiros used from 1990 to 1993. Early
+#' values in reais are tiny, so use `round = NULL` when converting back to them.
+#'
+#' @format A data frame with 46 rows and 2 columns:
 #' \describe{
 #'   \item{year}{Calendar year (integer)}
 #'   \item{index}{CPI index value (numeric, base 2020 = 100)}
@@ -335,12 +340,17 @@
 #' @source World Bank Open Data \url{https://data.worldbank.org/indicator/FP.CPI.TOTL}
 "brl_cpi"
 
-#' Brazilian GDP Deflator Data (1990-2025)
+#' Brazilian GDP Deflator Data (1960-2025)
 #'
 #' Annual GDP deflator for Brazil, sourced from the World Bank
 #' Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
 #'
-#' @format A data frame with 36 rows and 2 columns:
+#' The index is in terms of the real (July 1994) throughout. Amounts from
+#' before then were in earlier currencies, so convert them to reais first: for
+#' example, 1 real is 2,750,000 of the cruzeiros used from 1990 to 1993. Early
+#' values in reais are tiny, so use `round = NULL` when converting back to them.
+#'
+#' @format A data frame with 66 rows and 2 columns:
 #' \describe{
 #'   \item{year}{Calendar year (integer)}
 #'   \item{index}{GDP deflator index value (numeric, base 2020 = 100)}

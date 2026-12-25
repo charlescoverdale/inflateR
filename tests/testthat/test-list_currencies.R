@@ -30,5 +30,6 @@ test_that("list_currencies shows China CPI starting later", {
 test_that("list_currencies shows Brazil CPI starting later", {
   result <- list_currencies()
   brl <- result[result$currency == "BRL", ]
-  expect_true(brl$cpi_start > 1960)
+  expect_equal(brl$cpi_start, 1980)
+  expect_equal(brl$deflator_start, 1960)
 })

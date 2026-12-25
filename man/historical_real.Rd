@@ -15,7 +15,9 @@ reference year.}
 \item{currency}{Character. Currency code (\code{"GBP"}, \code{"AUD"}, \code{"USD"},
 \code{"EUR"}, \code{"CAD"}, \code{"JPY"}, \code{"CNY"}, \code{"CHF"}, \code{"NZD"}, \code{"INR"}, \code{"KRW"},
 \code{"BRL"}, \code{"NOK"}) or country name
-(\code{"Australia"}, \code{"United States"}, etc.) — case-insensitive.}
+(\code{"Australia"}, \code{"United States"}, etc.) — case-insensitive.
+\code{"EUR"}, \code{"euro area"} and \code{"Germany"} all use German prices, which stand
+in for the euro area.}
 
 \item{from_year}{Integer. The year the amount is from. Defaults to the
 latest year available in the deflator series.}

@@ -15,7 +15,9 @@ adjust_real(amount, from_year, currency, to_year = NULL, round = 2)
 \code{"GBP"}, \code{"AUD"}, \code{"USD"}, \code{"EUR"}, \code{"CAD"}, \code{"JPY"}, \code{"CNY"}, \code{"CHF"},
 \code{"NZD"}, \code{"INR"}, \code{"KRW"}, \code{"BRL"}, \code{"NOK"}.
 Country names are also accepted, e.g. \code{"Australia"}, \code{"United States"},
-\code{"Japan"}, \code{"Switzerland"} (case-insensitive).}
+\code{"Japan"}, \code{"Switzerland"} (case-insensitive).
+\code{"EUR"}, \code{"euro area"} and \code{"Germany"} all use German prices, which stand
+in for the euro area.}
 
 \item{to_year}{Integer. The target year to adjust to. Defaults to the
 latest available year in the deflator series.}

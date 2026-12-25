@@ -15,6 +15,8 @@
 #'   `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`,
 #'   `"BRL"`, `"NOK"`) or country name
 #'   (`"Australia"`, `"United States"`, etc.) — case-insensitive.
+#'   `"EUR"`, `"euro area"` and `"Germany"` all use German prices, which stand
+#'   in for the euro area.
 #' @param from_year Integer. The year the amount is from. Defaults to the
 #'   latest year available in the deflator series.
 #' @param round Integer or `NULL`. Number of decimal places to round to
