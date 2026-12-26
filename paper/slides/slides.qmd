@@ -65,7 +65,7 @@ the 2021 to 2023 inflation spike as fresh demand for all four. 60 seconds.
 
 ## What is already out there
 
-- **`priceR`**: pricing-related toolkit with some inflation helpers, broader scope\footnote{\scriptsize Condamin (2022), \textit{priceR: Economics and Pricing Tools}, R package on CRAN.}
+- **`priceR`**: pricing-related toolkit with some inflation helpers, broader scope\footnote{\scriptsize Condylios (2026), \textit{priceR: Economics and Pricing Tools}, R package v1.0.4.}
 - **`quantmod`**: pulls CPI series from FRED but leaves adjustment to the user
 - **`WDI`**: fetches World Bank series but does not adjust values directly
 - **Bespoke spreadsheets**: ad hoc, single-currency, hard to audit
@@ -84,7 +84,7 @@ adjusters. inflateR is the purpose-built tool. 45 seconds.
 
 ## What inflateR offers
 
-1. **Coverage**: thirteen currencies (GBP, USD, AUD, EUR, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL, NOK), 1960 to 2024
+1. **Coverage**: thirteen currencies (GBP, USD, AUD, EUR, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL, NOK), 1960 to 2025
 2. **Interface**: four adjustment functions in two symmetric pairs, one cumulative/annualised rate helper, one metadata helper
 3. **Provenance**: zero runtime dependencies, no API key, no network access, World Bank WDI data bundled
 
@@ -101,7 +101,7 @@ hit external APIs. 45 seconds.
 
 
 
-## Multipliers: GBP, USD, AUD, EUR, JPY to 2024
+## Multipliers: GBP, USD, AUD, EUR, JPY to 2025
 
 ```{=latex}
 \begin{center}
@@ -110,12 +110,12 @@ hit external APIs. 45 seconds.
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Multiplier to convert one unit of historical currency into 2024 money, five currencies, 1960 to 2024.}
+{\footnotesize\itshape Multiplier to convert one unit of historical currency into 2025 money, five currencies, 1970 to 2025.}
 ```
 
 ::: notes
-First view. Five currencies, one function call. Point at the 1970s
-spike across GBP/AUD and JPY's flat post-1990 line. 25 seconds.
+First view. Five currencies, one function call. Point at the
+1970s for GBP and AUD, and JPY's nearly flat line from the mid-1990s to 2021. 25 seconds.
 :::
 
 
@@ -128,12 +128,13 @@ spike across GBP/AUD and JPY's flat post-1990 line. 25 seconds.
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Rolling 10-year annualised CPI inflation, five currencies, 1970 to 2024.}
+{\footnotesize\itshape Annualised CPI inflation over ten-year periods, five currencies, 1970 to 2025. EUR uses German prices.}
 ```
 
 ::: notes
-Second view. Rolling annualised rates. Call out the Great Moderation
-(1990 to 2020) and the 2021 to 2023 re-acceleration. 25 seconds.
+Second view. Rolling annualised rates. Every line peaks in a
+decade starting in the early 1970s. The rise at the right edge is 2021 to
+2023. 25 seconds.
 :::
 
 
@@ -146,12 +147,13 @@ Second view. Rolling annualised rates. Call out the Great Moderation
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape Two measures of GBP inflation, 1970 to 2024, rebased to 2020 = 100.}
+{\footnotesize\itshape Multiplier to 2025 under each measure, GBP, 1970 to 2025.}
 ```
 
 ::: notes
-Third view. Two measures, one chart. The CPI vs deflator wedge is
-biggest in energy-shock years. That is why the package exposes both
+Third view. Two measures, one chart. The CPI vs
+deflator gap is 8 to 15 per cent in the 1970s and early 1980s, and small
+after that. That is why the package exposes both
 rather than picking one. 25 seconds.
 :::
 
@@ -169,8 +171,8 @@ rather than picking one. 25 seconds.
 ```
 
 ::: notes
-Fourth view. Coverage map. Flag the EUR pre-1999 synthesis via ECU
-and the thin pre-1970 coverage for emerging currencies. The variety
+Fourth view. Coverage map. EUR uses German
+prices in every year. CNY starts in 1986 and BRL in 1980. The variety
 across four views is the pitch. 25 seconds.
 :::
 
@@ -249,9 +251,8 @@ adjust_inflation(30000, from_year = 1990, currency = "GBP")
 # Reverse: today's GBP 50,000 in 1990 equivalent
 historical_value(50000, to_year = 1990, currency = "GBP")
 
-# Rate: annualised CPI inflation for GBP, 1970 to 2024
-inflation_rate("GBP", from_year = 1970, to_year = 2024,
-               annualised = TRUE)
+# Rate: annualised CPI inflation for GBP, 1970 to 2025
+inflation_rate(1970, 2025, currency = "GBP", annualise = TRUE)
 ```
 
 \footnotesize
@@ -267,13 +268,13 @@ symmetry between lines two and three: same pair, opposite direction.
 
 
 
-## UK real median weekly earnings, 1980 to 2024
+## UK real median weekly pay, 1997 to 2025
 
-**Data.** ONS Annual Survey of Hours and Earnings (ASHE). Median gross weekly pay for full-time employees, 1980 to 2024 as published.
+**Data.** ONS Annual Survey of Hours and Earnings (ASHE). Median gross weekly pay of full-time workers, 1997 to 2025, from the Nomis service (dataset NM_99_1).
 
-**Question.** *Have UK real wages stagnated since the 2010 peak?*
+**Question.** *Have UK real wages grown since the financial crisis?*
 
-**Why this case.** Canonical UK applied-labour question over the past fifteen years\footnote{\scriptsize Blundell, Joyce, Keiller \& Ziliak (2023), \textit{The dynamics of real wages in the UK}, and Giupponi \& Machin (2023) on wage stagnation.}. Nominal series hides the phenomenon entirely; CPI deflation via a single function call reveals it. Reproducible with one line of `adjust_inflation()`.
+**Why this case.** The nominal series rises almost every year, so the answer depends on adjusting for prices. Reproducible with one line of `adjust_inflation()`.
 
 ::: notes
 Setup only. No results on this slide. Point forward: the hero figure
@@ -284,7 +285,7 @@ the role of the package. The headline number comes on the next slide.
 
 
 
-## UK real wages peaked in 2010, down 5.6 per cent since
+## UK real pay in 2025 is back where it was in 2008
 
 ```{=latex}
 \begin{center}
@@ -293,20 +294,19 @@ the role of the package. The headline number comes on the next slide.
 
 \vspace{-0.4em}
 
-{\footnotesize\itshape UK median weekly earnings, nominal (grey dashed) and real 2024 GBP (blue solid), 1980 to 2024. Source: ONS ASHE, deflated via \texttt{adjust\_inflation()}.}
+{\footnotesize\itshape Median gross weekly pay, full-time workers: nominal (grey dashed) and in 2025 GBP (blue solid), 1997 to 2025. Source: ONS ASHE, deflated via \texttt{adjust\_inflation()}.}
 ```
 
 ::: notes
 The money slide. Ninety seconds. Walk the audience through each
-series: nominal wages grew twelve per cent between 2010 and 2024, but
-real wages fell by nearly six per cent. The nominal view hides the
-stagnation entirely. The package flips between the two with a single
+series: nominal pay rose sixty per cent between 2008 and 2025, but
+in 2025 pounds it was GBP 767 in both years, with a low of GBP 718 in 2014. The package flips between the two with a single
 function call. Pause before moving on.
 :::
 
 
 
-## Purchasing power has collapsed for GBP, USD, and JPY
+## Purchasing power since 1970: GBP, USD, and JPY
 
 ```{=latex}
 \begin{center}
@@ -315,15 +315,14 @@ function call. Pause before moving on.
 
 \vspace{-0.5em}
 
-{\footnotesize\itshape Purchasing power of 1 unit of currency relative to 1970, 1970 to 2024. GBP 7 per cent, USD 13 per cent, JPY 30 per cent. Computed via inverse \texttt{adjust\_inflation()}.}
+{\footnotesize\itshape Purchasing power of 1 unit of currency relative to 1970, 1970 to 2025. GBP 6 per cent, USD 12 per cent, JPY 28 per cent. Computed via inverse \texttt{adjust\_inflation()}.}
 ```
 
 ::: notes
 One operational example of the inverse call. Purchasing-power erosion
 is a more intuitive framing for lay audiences than a multiplier.
-Point at the GBP endpoint: seven per cent means GBP 1 in 1970 buys
-what seven pence does today. JPY's flatter path is the Japan
-deflation story. 60 seconds.
+Point at the GBP endpoint: six per cent means GBP 1 today buys what six
+pence did in 1970. 60 seconds.
 :::
 
 
@@ -336,12 +335,12 @@ deflation story. 60 seconds.
 
 \vspace{0.5em}
 
-**v0.2.0 roadmap**: expanded currency coverage, optional PPP-adjusted cross-country conversion, higher-frequency data, and an `inflation_chart()` helper for plot output.
+**Roadmap**: expanded currency coverage, optional PPP-adjusted cross-country conversion, higher-frequency data, and an `inflation_chart()` helper for plot output.
 
 ::: notes
 Honest limitations. Name each one. The WDI choice is deliberate (it
 buys cross-country comparability) but the trade-off is methodology
-purity against a native calculator. Frame v0.2.0 as a commitment. 45
+purity against a native calculator.  45
 seconds.
 :::
 
@@ -360,7 +359,7 @@ seconds.
 \texttt{charlescoverdale.github.io/publications}
 \vspace{0.9em}
 
-\textbf{Acknowledgements.} Data: World Bank Development Indicators (open-data license). Thanks to CRAN maintainers and reviewers of \emph{inflateR} v0.1.0 through v0.1.3.
+\textbf{Acknowledgements.} Data: World Bank Development Indicators (open-data license). Thanks to CRAN maintainers and reviewers of \emph{inflateR}.
 ```
 
 :::

@@ -56,22 +56,19 @@ theme_wp <- function(base_size = 10) {
 tex_esc <- function(x) gsub("_", "\\\\_", as.character(x))
 
 # -----------------------------------------------------------------------------
-# Figure 1: value of 1 unit of GBP / USD / AUD / EUR / JPY from 1970 to 2024.
+# Figure 1: value of 1 unit of GBP / USD / AUD / EUR / JPY from 1970 to 2025.
 # -----------------------------------------------------------------------------
-yrs <- 1970:2024
+last <- 2025
+yrs <- 1970:last
 ccy <- c("GBP", "USD", "AUD", "EUR", "JPY")
 pal <- setNames(c(ok_blue, ok_red, ok_green, ok_orange, ok_purple), ccy)
 
 df1_rows <- list()
 for (c in ccy) {
-  vals <- tryCatch(
-    sapply(yrs, function(y) adjust_inflation(1, y, c, to_year = 2024)),
-    error = function(e) NULL)
-  if (is.null(vals)) next
+  vals <- sapply(yrs, function(y) adjust_inflation(1, y, c, to_year = last, round = 6))
   df1_rows[[c]] <- data.frame(year = yrs, value = as.numeric(vals), currency = c)
 }
 df1 <- do.call(rbind, df1_rows)
-df1 <- df1[!is.na(df1$value), ]
 df1$currency <- factor(df1$currency, levels = ccy)
 
 p1 <- ggplot(df1, aes(x = year, y = value,
@@ -83,7 +80,7 @@ p1 <- ggplot(df1, aes(x = year, y = value,
   scale_x_continuous(breaks = seq(1970, 2024, 10)) +
   scale_y_log10(labels = function(x) paste0(x, "x")) +
   labs(x = NULL,
-       y = "Inflation multiplier to 2024 (log scale)") +
+       y = "Inflation multiplier to 2025 (log scale)") +
   guides(colour = guide_legend(nrow = 1,
                                override.aes = list(linewidth = 0.8)),
          linetype = guide_legend(nrow = 1)) +
@@ -97,16 +94,13 @@ ggsave(file.path(fig_dir, "fig1_multipliers.pdf"),
 # -----------------------------------------------------------------------------
 df2_rows <- list()
 for (c in ccy) {
-  for (y in 1970:2014) {
-    r <- tryCatch(inflation_rate(c, from_year = y, to_year = y + 10,
-                                  annualised = TRUE),
-                  error = function(e) NA)
+  for (y in 1970:(last - 10)) {
+    r <- inflation_rate(y, y + 10, c, annualise = TRUE)
     df2_rows[[length(df2_rows) + 1L]] <- data.frame(
       year = y, rate = as.numeric(r) * 100, currency = c)
   }
 }
 df2 <- do.call(rbind, df2_rows)
-df2 <- df2[!is.na(df2$rate), ]
 df2$currency <- factor(df2$currency, levels = ccy)
 
 p2 <- ggplot(df2, aes(x = year, y = rate,
@@ -117,9 +111,9 @@ p2 <- ggplot(df2, aes(x = year, y = rate,
   scale_colour_manual(values = pal) +
   scale_linetype_manual(values = setNames(
     c("solid", "longdash", "dotted", "dotdash", "twodash"), ccy)) +
-  scale_x_continuous(breaks = seq(1970, 2014, 10)) +
+  scale_x_continuous(breaks = seq(1970, 2010, 10)) +
   scale_y_continuous(labels = function(x) paste0(x, "%")) +
-  labs(x = "Decade starting",
+  labs(x = "First year of the decade",
        y = "Annualised 10-year inflation rate") +
   guides(colour = guide_legend(nrow = 1,
                                override.aes = list(linewidth = 0.8)),
@@ -132,21 +126,14 @@ ggsave(file.path(fig_dir, "fig2_rolling.pdf"),
 # -----------------------------------------------------------------------------
 # Figure 3: CPI vs GDP deflator divergence for GBP.
 # -----------------------------------------------------------------------------
-yrs3 <- 1970:2024
-cpi_mult <- sapply(yrs3, function(y) {
-  tryCatch(adjust_inflation(1, y, "GBP", to_year = 2024),
-           error = function(e) NA)
-})
-gdp_mult <- sapply(yrs3, function(y) {
-  tryCatch(adjust_real(1, y, "GBP", to_year = 2024),
-           error = function(e) NA)
-})
+yrs3 <- 1970:last
+cpi_mult <- sapply(yrs3, function(y) adjust_inflation(1, y, "GBP", to_year = last, round = 6))
+gdp_mult <- sapply(yrs3, function(y) adjust_real(1, y, "GBP", to_year = last, round = 6))
 
 df3 <- rbind(
   data.frame(year = yrs3, mult = cpi_mult, series = "CPI-adjusted"),
   data.frame(year = yrs3, mult = gdp_mult, series = "GDP deflator-adjusted")
 )
-df3 <- df3[!is.na(df3$mult), ]
 df3$series <- factor(df3$series,
                      levels = c("CPI-adjusted", "GDP deflator-adjusted"))
 
@@ -160,7 +147,7 @@ p3 <- ggplot(df3, aes(x = year, y = mult,
   scale_x_continuous(breaks = seq(1970, 2024, 10)) +
   scale_y_log10(labels = function(x) paste0(x, "x")) +
   labs(x = NULL,
-       y = "Multiplier on GBP 1 to 2024 (log scale)") +
+       y = "Multiplier on GBP 1 to 2025 (log scale)") +
   guides(colour = guide_legend(nrow = 1,
                                override.aes = list(linewidth = 0.8)),
          linetype = guide_legend(nrow = 1)) +
@@ -215,20 +202,18 @@ ggsave(file.path(fig_dir, "fig4_coverage.pdf"),
 # -----------------------------------------------------------------------------
 # Figure 5: purchasing power over time relative to 1970 for 3 currencies.
 # -----------------------------------------------------------------------------
-yrs5 <- 1970:2024
+yrs5 <- 1970:last
 df5_rows <- list()
 for (c in c("GBP", "USD", "JPY")) {
   # Purchasing power: how much does 1 unit in year X buy relative to 1970?
   # = 1970 CPI / year CPI (value of the currency in 1970 goods)
   # = 1 / adjust_inflation(1, 1970, currency, to_year = X)
   vals <- sapply(yrs5, function(y) {
-    tryCatch(1 / adjust_inflation(1, 1970, c, to_year = y),
-             error = function(e) NA)
+    1 / adjust_inflation(1, 1970, c, to_year = y, round = 6)
   })
   df5_rows[[c]] <- data.frame(year = yrs5, pp = as.numeric(vals), currency = c)
 }
 df5 <- do.call(rbind, df5_rows)
-df5 <- df5[!is.na(df5$pp), ]
 df5$currency <- factor(df5$currency, levels = c("GBP", "USD", "JPY"))
 
 p5 <- ggplot(df5, aes(x = year, y = pp,
@@ -271,42 +256,37 @@ tab_lines <- c(tab_lines, "\\bottomrule", "\\end{tabular}")
 writeLines(tab_lines, file.path(tab_dir, "currencies.tex"))
 
 # -----------------------------------------------------------------------------
-# Figure 6: UK real median weekly wages 1980-2024, nominal and deflated.
+# Figure 6: UK median weekly pay, nominal and in 2025 pounds.
 # -----------------------------------------------------------------------------
-# ONS Annual Survey of Hours and Earnings, median gross weekly pay,
-# all full-time employees, GBR. Published annually by ONS.
-# Values are from successive ASHE releases.
-ashe <- data.frame(
-  year = c(1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2019, 2020, 2022, 2024),
-  wage_nominal = c(121.8, 166.3, 237.4, 287.6, 337.1, 419.5, 489.4,
-                    528.0, 586.5, 586.0, 641.9, 681.0)
-)
-ashe$wage_real_2024 <- sapply(seq_len(nrow(ashe)), function(i) {
-  adjust_inflation(ashe$wage_nominal[i], from_year = ashe$year[i],
-                    currency = "GBP", to_year = 2024)
-})
+# ONS Annual Survey of Hours and Earnings (resident analysis), median gross
+# weekly pay, full-time workers, United Kingdom. Downloaded from Nomis,
+# dataset NM_99_1, on 26 December 2026:
+# https://www.nomisweb.co.uk/api/v01/dataset/NM_99_1.data.csv?geography=2092957697&sex=8&item=2&pay=1&measures=20100
+ashe <- read.csv("paper/data/ashe_median_weekly.csv")
+names(ashe) <- c("year", "wage_nominal")
+ashe$wage_real <- mapply(adjust_inflation, ashe$wage_nominal, ashe$year,
+                         MoreArgs = list(currency = "GBP", to_year = last))
 
 df_wage <- rbind(
   data.frame(year = ashe$year, wage = ashe$wage_nominal,
              series = "Nominal GBP"),
-  data.frame(year = ashe$year, wage = ashe$wage_real_2024,
-             series = "Real, 2024 GBP")
+  data.frame(year = ashe$year, wage = ashe$wage_real,
+             series = "Real, 2025 GBP")
 )
 df_wage$series <- factor(df_wage$series,
-                          levels = c("Nominal GBP", "Real, 2024 GBP"))
+                          levels = c("Nominal GBP", "Real, 2025 GBP"))
 
 p_wage <- ggplot(df_wage, aes(x = year, y = wage,
                                colour = series, linetype = series)) +
   geom_line(linewidth = 0.85) +
-  geom_point(size = 2) +
   scale_colour_manual(values = c("Nominal GBP" = ok_grey,
-                                  "Real, 2024 GBP" = ok_blue)) +
+                                  "Real, 2025 GBP" = ok_blue)) +
   scale_linetype_manual(values = c("Nominal GBP" = "longdash",
-                                    "Real, 2024 GBP" = "solid")) +
-  scale_x_continuous(breaks = seq(1980, 2024, 5)) +
+                                    "Real, 2025 GBP" = "solid")) +
+  scale_x_continuous(breaks = seq(2000, 2025, 5)) +
   scale_y_continuous(labels = function(x) paste0("GBP ", x)) +
   labs(x = NULL,
-       y = "Median weekly earnings (full-time employees, UK)") +
+       y = "Median weekly pay, full time") +
   guides(colour = guide_legend(nrow = 1,
                                override.aes = list(linewidth = 0.9)),
          linetype = guide_legend(nrow = 1)) +
@@ -315,15 +295,15 @@ p_wage <- ggplot(df_wage, aes(x = year, y = wage,
 ggsave(file.path(fig_dir, "fig6_uk_wages.pdf"),
        p_wage, width = 5.5, height = 3.2, device = cairo_pdf)
 
-# Summary stats for paper text.
-cat(sprintf("wages: 1980 real %.0f, 2024 real %.0f, 2010 real %.0f\n",
-            ashe$wage_real_2024[ashe$year == 1980],
-            ashe$wage_real_2024[ashe$year == 2024],
-            ashe$wage_real_2024[ashe$year == 2010]))
-cat(sprintf("wages: 1980-2024 %+.1f%%; 2010-2024 %+.1f%%\n",
-            100 * (ashe$wage_real_2024[ashe$year == 2024] /
-                     ashe$wage_real_2024[ashe$year == 1980] - 1),
-            100 * (ashe$wage_real_2024[ashe$year == 2024] /
-                     ashe$wage_real_2024[ashe$year == 2010] - 1)))
+# Numbers quoted in the paper.
+print(ashe)
+cat(sprintf("mult 1970 to %d: %s\n", last, paste(sprintf("%s %.2f", ccy,
+  vapply(ccy, function(c) adjust_inflation(1, 1970, c, to_year = last), 1)), collapse = ", ")))
+cat("peak ten-year rate by currency:\n")
+print(do.call(rbind, lapply(split(df2, df2$currency), function(d) d[which.max(d$rate), ])))
+print(df2[df2$year %in% c(2000, 2010, last - 10), ])
+cat("CPI multiplier over deflator multiplier:\n")
+print(round(setNames(cpi_mult / gdp_mult, yrs3), 3))
+print(df5[df5$year == last, ])
 
 cat("\n--- done ---\n")

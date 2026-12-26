@@ -1,14 +1,9 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{8}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
-
-\bibitem[Blundell et~al.(2023)Blundell, Costa~Dias, Joyce, and Xu]{blundell2023real}
-R.~Blundell, M.~Costa~Dias, R.~Joyce, and X.~Xu.
-\newblock Real wage stagnation in the {UK}: Trends and mechanisms.
-\newblock Ifs deaton review background paper, Institute for Fiscal Studies, 2023.
 
 \bibitem[Broda and Weinstein(2006)]{broda2006globalization}
 C.~Broda and D.~E. Weinstein.
@@ -32,11 +27,6 @@ W.~E. Diewert.
 R.~C. Feenstra.
 \newblock New product varieties and the measurement of international prices.
 \newblock \emph{American Economic Review}, 84\penalty0 (1):\penalty0 157--177, 1994.
-
-\bibitem[Giupponi and Machin(2024)]{giupponi2024wage}
-G.~Giupponi and S.~Machin.
-\newblock Workers, jobs and employment spells over the lifecycle in the great british wage stagnation.
-\newblock \emph{Journal of the European Economic Association}, 2024.
 
 \bibitem[Hausman(2003)]{hausman2003sources}
 J.~Hausman.

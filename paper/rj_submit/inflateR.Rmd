@@ -15,8 +15,7 @@ abstract: >
   reverse (present-to-historical) directions under each measure;
   inflation_rate() returns cumulative or annualised inflation between
   any two years; and list_currencies() reports bundled-data coverage.
-  The package is available on CRAN and is designed to be used in
-  spreadsheets and at the R console with equal ease.
+  The package is available on CRAN.
 draft: false
 author:
   - name: Charles Coverdale
@@ -89,15 +88,15 @@ deflator is the appropriate deflator for national-accounts
 aggregates: GDP, government expenditure, business investment, and
 any macroeconomic quantity compared across time.
 
-**Which measure to use.** @hausman2003sources surveys the four
-classical sources of CPI bias (substitution, new-goods, outlet, and
-quality) and estimates the aggregate upward bias at about 0.8 to
-1.6 percentage points per year. @feenstra1994new formalises the
-new-goods bias. @broda2006globalization document the substitution
-component empirically. @moulton2018measurement revisits the Boskin
-Commission's findings two decades later and concludes that
-methodological improvements at the BLS have narrowed but not
-eliminated the bias. For household budget questions, the fixed
+**Which measure to use.** @hausman2003sources sets out four sources of bias in
+a CPI: substitution, new goods, outlets, and quality change. In 1996 the
+Boskin Commission put the upward bias in the US CPI at 0.8 to 1.6
+percentage points a year, with 1.1 as its central estimate.
+@moulton2018measurement goes back over that estimate two decades later
+and puts the remaining bias at about 0.85 points a year.
+@feenstra1994new shows how to allow for new varieties in a price index,
+and @broda2006globalization find that ignoring new imported varieties
+overstated US import price inflation by about 1.2 points a year. For household budget questions, the fixed
 basket is the right bias to have: households face the fixed
 basket. For macroeconomic questions, the GDP deflator is preferred
 because it avoids the basket-fixity problem and excludes imports.
@@ -121,21 +120,15 @@ mechanical sense. True purchasing-power-parity comparisons require
 additional adjustment through PPP exchange rates
 [@deaton2010price], which \CRANpkg{inflateR} does not attempt.
 
-**Fixed-base versus chain-weighted.** The bundled World Bank CPI
-and deflator are fixed-base indices: each series is rebased
-periodically to a reference year and the basket is held fixed
-between rebasings. National statistical offices have increasingly
-moved to chain-weighted Fisher or Tornqvist aggregation, which
-updates the basket every year. The two methodologies agree closely
-in low-inflation periods but diverge during fast-moving periods:
-US chain-weighted CPI (C-CPI-U) runs roughly 0.2 to 0.4 percentage
-points lower per year than the fixed-weight CPI-U the World Bank
-uses, per @moulton2018measurement. Users for whom this difference
-matters should compute values against a native chain-weighted
-series directly from the national office. For long-horizon
-historical work (pre-1960), neither fixed-base nor chain-weighted
-WDI coverage exists; @officer2024measuringworth provide the
-standard long historical series for the UK (from 1270) and the US
+**Choice of index formula.** The World Bank series inherit each
+country's own method, so the basket is updated at different intervals in
+different countries. The formula matters: the US chained CPI (C-CPI-U),
+which allows for substitution between goods, has risen about a quarter of a percentage point
+a year more slowly than the CPI-U that the World Bank uses
+[@moulton2018measurement]. Users for whom this difference
+matters should use the national series directly. The World Bank data do
+not go back before 1960; @officer2024measuringworth provide
+long historical series of prices for the UK (from 1264) and the US
 (from 1774).
 
 # Package design
@@ -144,8 +137,8 @@ standard long historical series for the UK (from 1270) and the US
 imports beyond base R. It does depend on \CRANpkg{testthat} as a
 suggested package for the test suite. R 3.5.0 or later is required.
 The package bundles CPI and GDP deflator series for thirteen
-currencies from 1960 (or the earliest available year per series)
-through 2024.
+currencies from 1960 (or the earliest available
+year per series) through 2025.
 
 ## Uniform function interface
 
@@ -190,14 +183,11 @@ underlying data via \code{data(cpi\_data)} and
 
 # Currency coverage
 
-The bundled CPI coverage runs from 1960 to 2024 for most
-currencies; CNY coverage begins 1986 (when China began publishing
-consistent CPI) and BRL coverage begins 1980 (when Brazil's
-post-inflation stabilisation produced a usable series). Euro-area
-coverage uses German CPI as a proxy before the Euro's 1999 launch,
-following the common practice in cross-country historical
-inflation work; users preferring a post-1999 pure-Euro series
-should restrict queries to years from 1999 onwards. Table
+The bundled CPI coverage runs from 1960 to 2025 for most
+currencies; the World Bank's CPI series begin in 1986 for CNY and in 1980
+for BRL. German prices stand in for the euro area in every year, before
+and after the euro's launch in 1999, so EUR results are not the euro-area
+HICP. Table
 \@ref(tab:currencies) lists all thirteen currencies and their
 coverage; Figure \@ref(fig:coverage) visualises the same
 information as a decade-by-decade heatmap.
@@ -212,7 +202,7 @@ currencies <- data.frame(
               "South Korea", "Brazil", "Norway"),
   Start = c(1960L, 1960L, 1960L, 1960L, 1960L, 1960L, 1986L,
             1960L, 1960L, 1960L, 1960L, 1980L, 1960L),
-  End = rep(2024L, 13)
+  End = rep(2025L, 13)
 )
 knitr::kable(currencies,
              col.names = c("Currency", "Country", "CPI start", "CPI end"),
@@ -228,31 +218,28 @@ knitr::include_graphics("figures/fig4_coverage.pdf")
 
 The core question the package answers is: what is an amount in one
 year's money worth in another year? Figure \@ref(fig:multipliers)
-shows the inflation multiplier to 2024 for one unit in each of
-GBP, USD, AUD, EUR, and JPY across 1970 to 2024. On a log axis the
-lines are roughly linear in the post-Volcker era, steeper in the
-1970s (high-inflation decade), and essentially flat in the
-post-2000 period for JPY (reflecting deflation or near-zero
-inflation in Japan). A reader of a 1970 GBP salary amount can
-infer from the leftmost value that it would need a roughly 15-fold
-multiplier to match 2024 purchasing power.
+shows the inflation multiplier to 2025 for one unit in each of
+GBP, USD, AUD, EUR, and JPY from 1970. On a log axis the lines fall
+fastest in the 1970s, and the JPY line is almost flat between the
+mid-1990s and 2021. GBP 1 in 1970 has the purchasing power of GBP 16.40
+in 2025; the multipliers for the others are 14.6 (AUD), 8.3 (USD), 4.3
+(EUR), and 3.6 (JPY).
 
-```{r multipliers, fig.cap = "CPI-based inflation multiplier to 2024 for five currencies, 1970 to 2024. Log-scale y-axis: a value of 10x means one unit of that year's currency has the same purchasing power as 10 units in 2024. The 1970s are the steepest decade for GBP, USD, AUD, and EUR; JPY is notably flatter, consistent with Japan's lower and later-stage inflation history.", fig.alt = "A line chart on a log-scale y-axis showing inflation multipliers to 2024 for GBP, USD, AUD, EUR, and JPY from 1970 to 2024. The multipliers start around ten to fifteen in 1970 and decline monotonically toward one by 2024. JPY is notably flatter than the others over the post-2000 period."}
+```{r multipliers, fig.cap = "CPI-based inflation multiplier to 2025 for five currencies, 1970 to 2025. Log-scale y-axis: a value of 10x means one unit of that year's currency has the same purchasing power as 10 units in 2025. The 1970s are the steepest decade for all five.", fig.alt = "A line chart on a log-scale y-axis showing inflation multipliers to 2025 for GBP, USD, AUD, EUR, and JPY from 1970 to 2025. In 1970 they are about 16 for GBP, 15 for AUD, 8 for USD, 4 for EUR and 4 for JPY. All reach one in 2025. JPY is almost flat from the mid-1990s to 2021."}
 knitr::include_graphics("figures/fig1_multipliers.pdf")
 ```
 
 \code{inflation\_rate()} returns the cumulative or annualised
 inflation rate between any two years for a chosen currency. Figure
 \@ref(fig:rolling) shows rolling ten-year annualised rates for the
-same five currencies. The high-inflation episode of the late 1970s
-is visible as the peak rolling rate for each of GBP, USD, AUD, and
-EUR; by the 2010s all have converged near or below the two per
-cent inflation-targeting norm. The post-2020 tick up at the right
-edge of each series reflects the 2021 to 2023 global inflation
-spike and is where the choice of deflator (CPI versus GDP
-deflator) matters most.
+same five currencies. Each peaks in a decade that starts between 1970
+and 1973: 14.1 per cent a year for GBP, 11.4 for AUD, 9.0 for JPY, 8.7 for
+USD, and 5.2 for EUR (German prices). For the decade that starts in 2010
+all five are below two per cent. The rise at the right edge is the
+inflation of 2021 to 2023: over 2015 to 2025 the rates are 3.3 per cent
+for GBP, 3.1 for USD, 2.9 for AUD, 2.5 for EUR, and 1.3 for JPY.
 
-```{r rolling, fig.cap = "Rolling 10-year annualised inflation rate across five currencies, 1970 to 2014 (start year). Dashed horizontal line at 2 per cent is the modern inflation-target norm. The late-1970s peak is visible for GBP, USD, AUD, and EUR; the mid-2000s trough (including near-zero inflation in some economies) is the global-disinflation period.", fig.alt = "A line chart showing rolling 10-year annualised CPI inflation rates for GBP, USD, AUD, EUR, and JPY, plotted by start year from 1970 to 2014. A dashed horizontal line sits at 2 per cent. Most lines peak in the late 1970s between 8 and 12 per cent, converge toward 2 per cent through the 1990s and 2000s, and show a small uptick at the right edge."}
+```{r rolling, fig.cap = "Annualised inflation over each ten-year period from 1970 to 2025, plotted at the first year of the decade. The dashed line marks 2 per cent. EUR uses German prices.", fig.alt = "A line chart showing 10-year annualised CPI inflation for GBP, USD, AUD, EUR, and JPY, by first year of the decade from 1970 to 2015. The lines peak in the early 1970s between 5 and 14 per cent, fall to between about 0 and 3 per cent by 2000, and rise at the right edge."}
 knitr::include_graphics("figures/fig2_rolling.pdf")
 ```
 
@@ -260,69 +247,62 @@ knitr::include_graphics("figures/fig2_rolling.pdf")
 
 The two bundled measures give different multipliers for the same
 historical amount. Figure \@ref(fig:cpi-gdp) plots both for GBP
-from 1970 to 2024. The CPI and GDP deflator tracks are similar in
-most years but diverge in the 1980s and after 2020, reflecting
-differences in basket composition and in the treatment of imports.
+from 1970 to 2025. An amount from the 1970s or the first half of the 1980s
+comes out 8 to 15 per cent higher with the GDP deflator than with the CPI.
+From 1995 the two stay within about 4 per cent of each other, the widest
+gap being in 2020.
 For a user deflating a historical wage, CPI is the correct choice
 because wages are spent on consumer goods; for a user deflating
 historical government expenditure or GDP, the deflator is the
 correct choice because it covers the full economy and excludes
 imported goods.
 
-```{r cpi-gdp, fig.cap = "CPI and GDP deflator multipliers for GBP, 1970 to 2024, both to the 2024 base. Log-scale y-axis. The two measures diverge most in high-inflation periods (the 1970s and early 1980s) and in energy- and import-sensitive episodes (the post-2020 spike). Using CPI for a wages question and the GDP deflator for a government-spending question is the intended match.", fig.alt = "A line chart on a log-scale y-axis comparing the GBP CPI-based multiplier and the GBP GDP deflator multiplier to 2024, from 1970 onwards. Both lines fall from around fifteen in 1970 to one by 2024. The two series track each other closely but diverge visibly in the 1970s, early 1980s, and after 2020."}
+```{r cpi-gdp, fig.cap = "CPI and GDP deflator multipliers for GBP, 1970 to 2025, both to 2025. Log-scale y-axis. Using CPI for a wages question and the GDP deflator for a government-spending question is the intended match.", fig.alt = "A line chart on a log-scale y-axis comparing the GBP CPI-based multiplier and the GBP GDP deflator multiplier to 2025, from 1970 onwards. The CPI line starts at about 16 and the deflator line at about 18, and both reach one in 2025. The gap is visible until the mid-1980s and small after that."}
 knitr::include_graphics("figures/fig3_cpi_gdp.pdf")
 ```
 
 Figure \@ref(fig:power) inverts the same calculation: what is the
 purchasing power of one unit of currency today in units of its
 1970-era counterpart? All three currencies shown have lost most of
-their 1970 purchasing power by 2024, but at different rates: GBP
-purchasing power falls to about seven per cent by 2024, USD to
-about thirteen per cent, and JPY to about thirty per cent
-(reflecting Japan's milder inflation history over the period).
+their 1970 purchasing power by 2025, but at different rates: GBP falls to
+about six per cent, USD to about twelve per cent, and JPY to about
+twenty-eight per cent.
 
-```{r power, fig.cap = "Purchasing power of 1 unit of GBP, USD, and JPY relative to 1970, 1970 to 2024. Computed via \\texttt{1 / adjust\\_inflation(1, 1970, ccy, to\\_year = y)}. GBP and USD each lose the bulk of their 1970 purchasing power; JPY loses less, reflecting its lower average inflation over the period.", fig.alt = "A line chart showing the purchasing power of 1 unit of GBP, USD, and JPY in 1970 terms, plotted annually from 1970 to 2024. All three lines start at 1.0 in 1970 and decline monotonically. GBP reaches about 0.07 by 2024, USD about 0.13, and JPY about 0.30."}
+```{r power, fig.cap = "Purchasing power of 1 unit of GBP, USD, and JPY relative to 1970, 1970 to 2025. Computed via \\texttt{1 / adjust\\_inflation(1, 1970, ccy, to\\_year = y)}. GBP and USD each lose the bulk of their 1970 purchasing power; JPY loses less, reflecting its lower average inflation over the period.", fig.alt = "A line chart showing the purchasing power of 1 unit of GBP, USD, and JPY in 1970 terms, plotted annually from 1970 to 2025. All three lines start at 1.0 in 1970. GBP reaches about 0.06 by 2025, USD about 0.12, and JPY about 0.28."}
 knitr::include_graphics("figures/fig5_power.pdf")
 ```
 
 # A UK real-wages case study
 
-The canonical policy question in UK applied labour economics over
-the past fifteen years has been whether real wages have stagnated.
-Figure \@ref(fig:uk-wages) applies \CRANpkg{inflateR} to the
-standard ONS Annual Survey of Hours and Earnings (ASHE) median
-gross weekly earnings series for full-time employees,
-\code{adjust\_inflation()} being called year-by-year to express
-each nominal figure in 2024 GBP.
+Have UK real wages grown since the financial crisis? Figure
+\@ref(fig:uk-wages) applies \CRANpkg{inflateR} to median gross weekly pay
+for full-time workers from the ONS Annual Survey of Hours and Earnings
+(ASHE), which starts in 1997. The figures are the United Kingdom series on
+the Nomis service (dataset NM\_99\_1), and \code{adjust\_inflation()} puts
+each year in 2025 pounds.
 
-```{r uk-wages, fig.cap = "UK median weekly earnings, nominal and real (2024 GBP), 1980 to 2024. Data: Office for National Statistics Annual Survey of Hours and Earnings, median gross weekly pay for full-time employees. Grey dashed: nominal GBP (as published). Blue solid: real GBP, deflated by \\texttt{adjust\\_inflation()} using World Bank CPI. Real median weekly earnings rose steadily from GBP 533 in 1980 to a peak of GBP 721 in 2010 (plus 35 per cent), then fell back to GBP 681 by 2024 (minus 5.6 per cent post-2010).", fig.alt = "A line chart of UK median full-time weekly earnings from 1980 to 2024. A grey dashed line shows nominal pounds, rising steadily from under 100 pounds in 1980 to around 700 pounds in 2024. A blue solid line shows real pounds in 2024 terms, rising from about 533 pounds in 1980, peaking around 721 pounds near 2010, then declining gradually to 681 pounds by 2024."}
+```{r uk-wages, fig.cap = "UK median gross weekly pay of full-time workers, 1997 to 2025. Data: Office for National Statistics, Annual Survey of Hours and Earnings, through Nomis. Grey dashed: pounds of the day, as published. Blue solid: 2025 pounds, deflated by \\texttt{adjust\\_inflation()} using World Bank CPI.", fig.alt = "A line chart of UK median full-time weekly pay from 1997 to 2025. A grey dashed line shows nominal pounds, rising from 321 to 767. A blue solid line shows 2025 pounds, rising from 632 in 1997 to 767 in 2008, falling to 718 in 2014, and returning to 767 in 2025."}
 knitr::include_graphics("figures/fig6_uk_wages.pdf")
 ```
 
-The real series recovers the now-familiar pattern: steady real-wage
-growth through the 1980s, 1990s, and 2000s; a real-wage peak
-around 2010; and a full decade and a half of real-wage stagnation
-through 2024 [@blundell2023real; @giupponi2024wage]. The nominal
-series, unadjusted, hides this phenomenon entirely: nominal wages
-grew by 12 per cent between 2010 and 2024. The package allows the
-analyst to flip between the two views with a single function call.
+In 2025 pounds, median weekly pay rose from GBP 632 in 1997 to GBP 767 in
+2008, a gain of 21 per cent. It then fell to GBP 718 in 2014 and was back
+at GBP 767 only in 2025, seventeen years later. The nominal series hides
+this: it rose by 60 per cent between 2008 and 2025, from GBP 479 to
+GBP 767. The package lets the analyst move between the two views with a
+single function call.
 
-# Benchmark against published calculators
+# Benchmark against national series
 
-The bundled World Bank CPI series differ slightly from the native
-national series used by public inflation calculators because they
-track the World Bank reference methodology (typically CPI-U or
-equivalent) rather than a country-specific variant. Users can
-validate \CRANpkg{inflateR} output against two standard
-calculators. For GBP 100 in 1980 to 2024, \code{adjust\_inflation(100, 1980, "GBP", 2024)}
-returns GBP 437.82, compared to the Bank of England's inflation
-calculator at roughly GBP 450 (the small difference reflects the
-ONS RPI vs CPI methodology). For USD 100 in 1980 to 2024,
-\code{adjust\_inflation(100, 1980, "USD", 2024)} returns USD 382,
-within one per cent of the BLS CPI calculator. Users whose work
-requires exact reproduction of a national calculator should
-substitute the native series as a pre-processing step rather than
-relying on the bundled World Bank data.
+The World Bank republishes the CPI of each country, so results should match
+the national statistics closely. Two checks follow. For USD 100 in 1980,
+\code{adjust\_inflation(100, 1980, "USD", 2024)} returns USD 380.65, and the
+annual averages of the US CPI-U (FRED series CPIAUCNS) give the same
+answer. For GBP 100 in 1990, \code{adjust\_inflation(100, 1990, "GBP",
+2024)} returns GBP 241.27; the ONS CPI (series D7BT), published to one
+decimal place, gives GBP 239.53, a gap of 0.7 per cent. Calculators built
+on another index, such as the UK RPI, give different answers. Users who must
+reproduce a national calculator exactly should use its own series.
 
 # Replication
 
@@ -332,8 +312,7 @@ The canonical workflow is four lines.
 library(inflateR)
 adjust_inflation(30000, from_year = 1990, currency = "GBP")
 historical_value(50000, to_year = 1990, currency = "GBP")
-inflation_rate("GBP", from_year = 1970, to_year = 2024,
-               annualised = TRUE)
+inflation_rate(1970, 2025, currency = "GBP", annualise = TRUE)
 ```
 
 Line two converts a 1990 GBP 30,000 salary to today's money. Line
@@ -394,7 +373,7 @@ $$\pi_{s \to t} = \frac{I_t}{I_s} - 1.$$
 **Annualised inflation rate.** For $n = t - s$ years,
 $$\pi_{\mathrm{ann}} = \left(\frac{I_t}{I_s}\right)^{1/n} - 1.$$
 \code{inflation\_rate()} returns the cumulative rate by default
-and the annualised rate when \code{annualised = TRUE}.
+and the annualised rate when \code{annualise = TRUE}.
 
 **Purchasing power.** The multiplicative inverse of the forward
 adjustment:

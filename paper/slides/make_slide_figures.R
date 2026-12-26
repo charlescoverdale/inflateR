@@ -45,9 +45,12 @@ copy_one("fig4_coverage.pdf",    "fig4_coverage.pdf")
 copy_one("fig5_power.pdf",       "fig5_power.pdf")
 
 # ------------------------------------------------------------------
-# 2. QR code to the paper PDF on the publications page
+# 2. QR code to the paper PDF on GitHub
 # ------------------------------------------------------------------
-paper_url <- "https://charlescoverdale.github.io/files/coverdale_inflateR_2026.pdf"
+paper_url <- paste0(
+  "https://github.com/charlescoverdale/inflateR/blob/main/",
+  "paper/rj_submit/RJwrapper.pdf"
+)
 
 qr <- qr_code(paper_url, ecl = "M")
 png(
