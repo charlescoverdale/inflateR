@@ -28,6 +28,7 @@ World Bank Open Data <https://data.worldbank.org/indicator/FP.CPI.TOTL>
 
 ## Details
 
-Note: The Euro area aggregate is not available in WDI. Germany is used
-as a proxy as it is the largest Eurozone economy and was the monetary
-anchor (Deutsche Mark) prior to the Euro's introduction in 1999.
+Note: For the Euro area WDI has annual growth rates but no index.
+Germany is used as a proxy as it is the largest Eurozone economy and was
+the monetary anchor (Deutsche Mark) prior to the Euro's introduction in
+1999.

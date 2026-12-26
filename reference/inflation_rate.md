@@ -25,7 +25,8 @@ inflation_rate(from_year, to_year = NULL, currency, annualise = FALSE)
 
   Character. A currency code or country name (case-insensitive). See
   [`adjust_inflation`](https://charlescoverdale.github.io/inflateR/reference/adjust_inflation.md)
-  for accepted values.
+  for accepted values. `"EUR"`, `"euro area"` and `"Germany"` all use
+  German prices, which stand in for the euro area.
 
 - annualise:
 
@@ -42,7 +43,7 @@ A numeric value representing the inflation rate as a proportion (e.g.
 ``` r
 # Cumulative US inflation from 2000 to 2020
 inflation_rate(2000, 2020, "USD")
-#> [1] 0.5029684
+#> [1] 0.5029685
 
 # Annualised UK inflation from 1990 to 2020
 inflation_rate(1990, 2020, "GBP", annualise = TRUE)

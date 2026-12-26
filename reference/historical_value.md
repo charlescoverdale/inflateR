@@ -27,7 +27,8 @@ historical_value(amount, to_year, currency, from_year = NULL, round = 2)
   Character. Currency code (`"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`,
   `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`,
   `"NOK"`) or country name (`"Australia"`, `"United States"`, etc.) —
-  case-insensitive.
+  case-insensitive. `"EUR"`, `"euro area"` and `"Germany"` all use
+  German prices, which stand in for the euro area.
 
 - from_year:
 

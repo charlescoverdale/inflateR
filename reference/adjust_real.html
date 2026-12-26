@@ -71,7 +71,9 @@ use <code><a href="adjust_inflation.html">adjust_inflation</a></code> which uses
 <code>"GBP"</code>, <code>"AUD"</code>, <code>"USD"</code>, <code>"EUR"</code>, <code>"CAD"</code>, <code>"JPY"</code>, <code>"CNY"</code>, <code>"CHF"</code>,
 <code>"NZD"</code>, <code>"INR"</code>, <code>"KRW"</code>, <code>"BRL"</code>, <code>"NOK"</code>.
 Country names are also accepted, e.g. <code>"Australia"</code>, <code>"United States"</code>,
-<code>"Japan"</code>, <code>"Switzerland"</code> (case-insensitive).</p></dd>
+<code>"Japan"</code>, <code>"Switzerland"</code> (case-insensitive).
+<code>"EUR"</code>, <code>"euro area"</code> and <code>"Germany"</code> all use German prices, which stand
+in for the euro area.</p></dd>
 
 
 <dt id="arg-to-year">to_year<a class="anchor" aria-label="anchor" href="#arg-to-year"></a></dt>
@@ -110,7 +112,7 @@ personal or consumer values.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Adjust UK GDP from 1990 to today using GDP deflator</span></span></span>
 <span class="r-in"><span><span class="fu">adjust_real</span><span class="op">(</span><span class="fl">500000</span>, <span class="fl">1990</span>, <span class="st">"GBP"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1263092</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1266453</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Compare US government spending in 2000 vs 2020 terms</span></span></span>
 <span class="r-in"><span><span class="fu">adjust_real</span><span class="op">(</span><span class="fl">1000000</span>, <span class="fl">2000</span>, <span class="st">"USD"</span>, to_year <span class="op">=</span> <span class="fl">2020</span><span class="op">)</span></span></span>

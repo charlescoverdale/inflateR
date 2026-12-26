@@ -54,7 +54,7 @@ list_currencies()
 #> 9       NZD               New Zealand      1960    2025           1960
 #> 10      INR                     India      1960    2025           1960
 #> 11      KRW               South Korea      1960    2025           1960
-#> 12      BRL                    Brazil      1990    2025           1990
+#> 12      BRL                    Brazil      1980    2025           1960
 #> 13      NOK                    Norway      1960    2025           1960
 #>    deflator_end
 #> 1          2025

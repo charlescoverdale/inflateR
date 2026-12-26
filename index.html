@@ -198,7 +198,7 @@
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># UK GDP was roughly £500bn in 1990 - what is that in today's terms?</span></span>
 <span><span class="fu"><a href="reference/adjust_real.html">adjust_real</a></span><span class="op">(</span><span class="fl">500e9</span>, <span class="fl">1990</span>, <span class="st">"GBP"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 1.263092e+12</span></span>
+<span><span class="co">#&gt; [1] 1.266453e+12</span></span>
 <span></span>
 <span><span class="co"># What would $1 trillion of US government spending in 2000 be worth in 2020?</span></span>
 <span><span class="fu"><a href="reference/adjust_real.html">adjust_real</a></span><span class="op">(</span><span class="fl">1e12</span>, <span class="fl">2000</span>, <span class="st">"USD"</span>, to_year <span class="op">=</span> <span class="fl">2020</span><span class="op">)</span></span>
@@ -206,7 +206,7 @@
 <span></span>
 <span><span class="co"># Reverse: what would today's UK GDP of £2.5 trillion have been in 1990 terms?</span></span>
 <span><span class="fu"><a href="reference/historical_real.html">historical_real</a></span><span class="op">(</span><span class="fl">2.5e12</span>, <span class="fl">1990</span>, <span class="st">"GBP"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 989635252030</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 987008820579</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="inflation-rates">Inflation rates<a class="anchor" aria-label="anchor" href="#inflation-rates"></a>
@@ -214,7 +214,7 @@
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Cumulative US inflation from 2000 to 2020</span></span>
 <span><span class="fu"><a href="reference/inflation_rate.html">inflation_rate</a></span><span class="op">(</span><span class="fl">2000</span>, <span class="fl">2020</span>, <span class="st">"USD"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.5029684</span></span>
+<span><span class="co">#&gt; [1] 0.5029685</span></span>
 <span></span>
 <span><span class="co"># Annualised UK inflation from 1990 to 2020</span></span>
 <span><span class="fu"><a href="reference/inflation_rate.html">inflation_rate</a></span><span class="op">(</span><span class="fl">1990</span>, <span class="fl">2020</span>, <span class="st">"GBP"</span>, annualise <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -249,14 +249,14 @@
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/adjust_inflation.html">adjust_inflation</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">1963</span>, <span class="st">"Australia"</span><span class="op">)</span>   <span class="co">#&gt; 218.09</span></span>
 <span><span class="fu"><a href="reference/adjust_inflation.html">adjust_inflation</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">1963</span>, <span class="st">"switzerland"</span><span class="op">)</span> <span class="co">#&gt; 48</span></span>
-<span><span class="fu"><a href="reference/adjust_real.html">adjust_real</a></span><span class="op">(</span><span class="fl">500e9</span>, <span class="fl">1990</span>, <span class="st">"United Kingdom"</span><span class="op">)</span> <span class="co">#&gt; 1263091626371</span></span></code></pre></div>
+<span><span class="fu"><a href="reference/adjust_real.html">adjust_real</a></span><span class="op">(</span><span class="fl">500e9</span>, <span class="fl">1990</span>, <span class="st">"United Kingdom"</span><span class="op">)</span> <span class="co">#&gt; 1.266453e+12</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
 </h2>
 <p>All data is sourced from the <a href="https://data.worldbank.org/" class="external-link">World Bank Development Indicators</a> and bundled inside the package. All indices are rescaled so that 2020 = 100.</p>
-<p>Every series runs to 2025. The World Bank has not published a 2025 US CPI, because the Bureau of Labor Statistics collected no October 2025 prices during the lapse in appropriations, so US CPI for 2025 is chained from the BLS CPI-U annual average, the measure the World Bank series is built on. Brazil starts at 1990: rebasing to 2020 = 100 pushes the hyperinflation years before that below the resolution of the stored index, and those years are dropped rather than shipped as zeros.</p>
+<p>Every series runs to 2025. The World Bank has not published a 2025 US CPI, because the Bureau of Labor Statistics collected no October 2025 prices during the lapse in appropriations, so US CPI for 2025 is chained from the BLS CPI-U annual average, the measure the World Bank series is built on. Indices are stored to 8 significant digits, so the hyperinflation years of Brazil keep their precision.</p>
 <div class="section level3">
 <h3 id="cpi-datasets-indicator-fpcpitotl">CPI datasets (indicator: <code>FP.CPI.TOTL</code>)<a class="anchor" aria-label="anchor" href="#cpi-datasets-indicator-fpcpitotl"></a>
 </h3>
@@ -325,7 +325,7 @@
 <tr>
 <td><code>brl_cpi</code></td>
 <td>BRL</td>
-<td>1990–2025</td>
+<td>1980–2025</td>
 </tr>
 <tr>
 <td><code>nok_cpi</code></td>
@@ -403,7 +403,7 @@
 <tr>
 <td><code>brl_gdp_def</code></td>
 <td>BRL</td>
-<td>1990–2025</td>
+<td>1960–2025</td>
 </tr>
 <tr>
 <td><code>nok_gdp_def</code></td>
@@ -424,7 +424,9 @@
 <li>
 <strong>China’s CPI coverage</strong> - World Bank CPI data for China begins in 1986. The GDP deflator series begins in 1960 but the early years span significant structural change. Both series are internationally comparable but may not capture the full experience of price changes during China’s reform era.</li>
 <li>
-<strong>Euro proxy</strong> - The World Bank does not publish an aggregated Euro area series for either CPI or GDP deflator. Germany is used as a proxy for both, which reflects the monetary anchor of the Eurozone but will understate the inflation experience of southern European countries in the 1970s and 1980s.</li>
+<strong>Euro proxy</strong> - <code>"EUR"</code> and <code>"euro area"</code> use German prices. The World Bank publishes annual growth rates for the Euro area but no index for either CPI or GDP deflator, and this package is built on the index series. Germany was the monetary anchor of the Eurozone, but its prices have risen less than the Euro area’s: EUR 100 from 1999 is EUR 163 in 2025 here, against EUR 173 on Eurostat’s Euro area HICP. The gap is wider for southern European countries in the 1970s and 1980s.</li>
+<li>
+<strong>Brazil before the real</strong> - The Brazilian index is in terms of the real (July 1994) throughout. Amounts from before then were in earlier currencies, so convert them to reais first: 1 real is 2,750,000 of the cruzeiros used from 1990 to 1993.</li>
 <li>
 <strong>Annual figures only</strong> - All values are annual averages. Month-to-month volatility is smoothed out.</li>
 </ul>
@@ -437,8 +439,13 @@
 <li>
 <strong>Annual vs monthly CPI.</strong> inflateR (and most online calculators like the Minneapolis Fed) uses the annual average CPI: the mean of all 12 monthly values for a year. The BLS’s own calculator lets you pick specific months, which can shift results by 1-2% depending on your choice. This is the biggest source of differences between calculators.</li>
 <li>
-<strong>Index level vs percentage change.</strong> inflateR uses the World Bank’s CPI index level (<code>FP.CPI.TOTL</code>), published rounded to 2 decimal places. Other tools may use the annual percentage change series (<code>FP.CPI.TOTL.ZG</code>), which retains more decimal places and is compounded year by year. Both come from the same underlying national CPI data. The rounding difference is tiny: $100,000 from 2020 to 2024 gives $121,200 with inflateR vs $121,204 with a compounding approach, a gap of $4 (0.003%). ## Related packages</li>
+<strong>Index level vs percentage change.</strong> inflateR uses the World Bank’s CPI index level (<code>FP.CPI.TOTL</code>). Other tools may use the annual percentage change series (<code>FP.CPI.TOTL.ZG</code>), compounded year by year. Both come from the same underlying national CPI data and give the same answer: $100,000 from 2020 to 2024 is $121,203.75 either way.</li>
 </ul>
+</div>
+</div>
+<div class="section level2">
+<h2 id="related-packages">Related packages<a class="anchor" aria-label="anchor" href="#related-packages"></a>
+</h2>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -475,7 +482,6 @@
 </tr>
 </tbody>
 </table>
-</div>
 </div>
 <div class="section level2">
 <h2 id="issues">Issues<a class="anchor" aria-label="anchor" href="#issues"></a>

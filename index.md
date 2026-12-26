@@ -158,7 +158,7 @@ historical_value(1000, 1990, "USD", from_year = 2020)
 
 # UK GDP was roughly £500bn in 1990 - what is that in today's terms?
 adjust_real(500e9, 1990, "GBP")
-#> [1] 1.263092e+12
+#> [1] 1.266453e+12
 
 # What would $1 trillion of US government spending in 2000 be worth in 2020?
 adjust_real(1e12, 2000, "USD", to_year = 2020)
@@ -166,7 +166,7 @@ adjust_real(1e12, 2000, "USD", to_year = 2020)
 
 # Reverse: what would today's UK GDP of £2.5 trillion have been in 1990 terms?
 historical_real(2.5e12, 1990, "GBP")
-#> [1] 989635252030
+#> [1] 987008820579
 ```
 
 ### Inflation rates
@@ -175,7 +175,7 @@ historical_real(2.5e12, 1990, "GBP")
 
 # Cumulative US inflation from 2000 to 2020
 inflation_rate(2000, 2020, "USD")
-#> [1] 0.5029684
+#> [1] 0.5029685
 
 # Annualised UK inflation from 1990 to 2020
 inflation_rate(1990, 2020, "GBP", annualise = TRUE)
@@ -213,7 +213,7 @@ list_currencies()
 
 adjust_inflation(12, 1963, "Australia")   #> 218.09
 adjust_inflation(12, 1963, "switzerland") #> 48
-adjust_real(500e9, 1990, "United Kingdom") #> 1263091626371
+adjust_real(500e9, 1990, "United Kingdom") #> 1.266453e+12
 ```
 
 ## Data
@@ -226,9 +226,8 @@ Every series runs to 2025. The World Bank has not published a 2025 US
 CPI, because the Bureau of Labor Statistics collected no October 2025
 prices during the lapse in appropriations, so US CPI for 2025 is chained
 from the BLS CPI-U annual average, the measure the World Bank series is
-built on. Brazil starts at 1990: rebasing to 2020 = 100 pushes the
-hyperinflation years before that below the resolution of the stored
-index, and those years are dropped rather than shipped as zeros.
+built on. Indices are stored to 8 significant digits, so the
+hyperinflation years of Brazil keep their precision.
 
 ### CPI datasets (indicator: `FP.CPI.TOTL`)
 
@@ -245,7 +244,7 @@ index, and those years are dropped rather than shipped as zeros.
 | `nzd_cpi` | NZD      | 1960–2025                 |
 | `inr_cpi` | INR      | 1960–2025                 |
 | `krw_cpi` | KRW      | 1960–2025                 |
-| `brl_cpi` | BRL      | 1990–2025                 |
+| `brl_cpi` | BRL      | 1980–2025                 |
 | `nok_cpi` | NOK      | 1960–2025                 |
 
 ### GDP deflator datasets (indicator: `NY.GDP.DEFL.ZS`)
@@ -263,7 +262,7 @@ index, and those years are dropped rather than shipped as zeros.
 | `nzd_gdp_def` | NZD      | 1960–2025                 |
 | `inr_gdp_def` | INR      | 1960–2025                 |
 | `krw_gdp_def` | KRW      | 1960–2025                 |
-| `brl_gdp_def` | BRL      | 1990–2025                 |
+| `brl_gdp_def` | BRL      | 1960–2025                 |
 | `nok_gdp_def` | NOK      | 1960–2025                 |
 
 ### Macroeconomic quirks
@@ -280,11 +279,17 @@ index, and those years are dropped rather than shipped as zeros.
   span significant structural change. Both series are internationally
   comparable but may not capture the full experience of price changes
   during China’s reform era.
-- **Euro proxy** - The World Bank does not publish an aggregated Euro
-  area series for either CPI or GDP deflator. Germany is used as a proxy
-  for both, which reflects the monetary anchor of the Eurozone but will
-  understate the inflation experience of southern European countries in
-  the 1970s and 1980s.
+- **Euro proxy** - `"EUR"` and `"euro area"` use German prices. The
+  World Bank publishes annual growth rates for the Euro area but no
+  index for either CPI or GDP deflator, and this package is built on the
+  index series. Germany was the monetary anchor of the Eurozone, but its
+  prices have risen less than the Euro area’s: EUR 100 from 1999 is EUR
+  163 in 2025 here, against EUR 173 on Eurostat’s Euro area HICP. The
+  gap is wider for southern European countries in the 1970s and 1980s.
+- **Brazil before the real** - The Brazilian index is in terms of the
+  real (July 1994) throughout. Amounts from before then were in earlier
+  currencies, so convert them to reais first: 1 real is 2,750,000 of the
+  cruzeiros used from 1990 to 1993.
 - **Annual figures only** - All values are annual averages.
   Month-to-month volatility is smoothed out.
 
@@ -301,13 +306,12 @@ than which tool you use.
   specific months, which can shift results by 1-2% depending on your
   choice. This is the biggest source of differences between calculators.
 - **Index level vs percentage change.** inflateR uses the World Bank’s
-  CPI index level (`FP.CPI.TOTL`), published rounded to 2 decimal
-  places. Other tools may use the annual percentage change series
-  (`FP.CPI.TOTL.ZG`), which retains more decimal places and is
-  compounded year by year. Both come from the same underlying national
-  CPI data. The rounding difference is tiny: \$100,000 from 2020 to 2024
-  gives \$121,200 with inflateR vs \$121,204 with a compounding
-  approach, a gap of \$4 (0.003%). \## Related packages
+  CPI index level (`FP.CPI.TOTL`). Other tools may use the annual
+  percentage change series (`FP.CPI.TOTL.ZG`), compounded year by year.
+  Both come from the same underlying national CPI data and give the same
+  answer: \$100,000 from 2020 to 2024 is \$121,203.75 either way.
+
+## Related packages
 
 | Package | Description |
 |----|----|

@@ -27,7 +27,9 @@ adjust_inflation(amount, from_year, currency, to_year = NULL, round = 2)
   `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`,
   `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`. Country names are also
   accepted, e.g. `"Australia"`, `"United States"`, `"Japan"`,
-  `"New Zealand"`, `"India"`, `"Norway"` (case-insensitive).
+  `"New Zealand"`, `"India"`, `"Norway"` (case-insensitive). `"EUR"`,
+  `"euro area"` and `"Germany"` all use German prices, which stand in
+  for the euro area.
 
 - to_year:
 
