@@ -167,8 +167,7 @@ KRW, BRL and NOK. Country names work too, such as `"Australia"` or
 - **Later start:** consumer prices for China begin in 1986, and for
   Brazil in 1980.
 - **Other calculators may differ slightly.** These are averages for a
-  whole year. Some calculators, such as the one from the US Bureau of
-  Labor Statistics, compare single months.
+  whole year. Some calculators compare single months.
 
 ## Academic references
 

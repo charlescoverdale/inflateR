@@ -140,7 +140,7 @@ The currencies are GBP, USD, EUR, AUD, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL an
 - **US prices for 2025** are built from the Bureau of Labor Statistics' average for that year. The World Bank has none, because no prices were collected in October 2025.
 - **Brazil** is in reais throughout. Amounts from before July 1994 were in earlier currencies, so convert them to reais first.
 - **Later start:** consumer prices for China begin in 1986, and for Brazil in 1980.
-- **Other calculators may differ slightly.** These are averages for a whole year. Some calculators, such as the one from the US Bureau of Labor Statistics, compare single months.
+- **Other calculators may differ slightly.** These are averages for a whole year. Some calculators compare single months.
 
 ## Academic references
 
