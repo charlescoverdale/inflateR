@@ -27,9 +27,9 @@ historical_real(amount, to_year, currency, from_year = NULL, round = 2)
 
   Character. Currency code (`"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`,
   `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`,
-  `"NOK"`) or country name (`"Australia"`, `"United States"`, etc.) —
-  case-insensitive. `"EUR"`, `"euro area"` and `"Germany"` all use
-  German prices, which stand in for the euro area.
+  `"NOK"`) or country name (`"Australia"`, `"United States"`, etc.), in
+  any case. `"EUR"`, `"euro area"` and `"Germany"` all use German
+  prices, which stand in for the euro area.
 
 - from_year:
 
@@ -60,7 +60,7 @@ Other GDP deflator adjustment:
 ## Examples
 
 ``` r
-# What would UK GDP of £2 trillion today have been in 1990 terms?
+# What would GBP 2 trillion today have been in 1990 prices?
 historical_real(2e12, 1990, "GBP")
 #> [1] 789607056463
 

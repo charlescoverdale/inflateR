@@ -10,12 +10,12 @@
 Source:
 [`inst/CITATION`](https://github.com/charlescoverdale/inflateR/blob/main/inst/CITATION)
 
-Coverdale C (2026). *inflateR: Adjust for Inflation Across Countries*. R
-package version 0.2.1.9000,
+Coverdale C (2026). *inflateR: Inflation Adjustment for Historical
+Currency Values*. R package version 0.2.1.9000,
 <https://github.com/charlescoverdale/inflateR>.
 
     @Manual{,
-      title = {inflateR: Adjust for Inflation Across Countries},
+      title = {inflateR: Inflation Adjustment for Historical Currency Values},
       author = {Charles Coverdale},
       year = {2026},
       note = {R package version 0.2.1.9000},

@@ -42,7 +42,10 @@
 <li><p>The help for <code><a href="../reference/adjust_inflation.html">adjust_inflation()</a></code>, <code><a href="../reference/adjust_real.html">adjust_real()</a></code>, <code><a href="../reference/historical_value.html">historical_value()</a></code>, <code><a href="../reference/historical_real.html">historical_real()</a></code> and <code><a href="../reference/inflation_rate.html">inflation_rate()</a></code> says that <code>"EUR"</code> and <code>"euro area"</code> use German prices. The README gave a wrong reason: the World Bank does publish euro area inflation, as growth rates, but no index.</p></li>
 <li><p>A result that rounds to 0 at the chosen number of decimals now gives a warning.</p></li>
 <li><p>More than one currency or year, a missing year or part of a year gives a clear error.</p></li>
-<li><p><code>citation("inflateR")</code> shows the installed version. It said 0.1.3.</p></li>
+<li><p><code>inflation_rate(annualise = TRUE)</code> accepts years given as text, as the other functions do. It stopped with “non-numeric argument to binary operator”.</p></li>
+<li><p>An <code>amount</code> that is text or a factor stops with a clear error. A factor gave <code>NA</code>.</p></li>
+<li><p>The help for <code><a href="../reference/inflation_rate.html">inflation_rate()</a></code> says what it returns when <code>to_year</code> is before <code>from_year</code>.</p></li>
+<li><p><code>citation("inflateR")</code> shows the installed version and the package’s title. It said 0.1.3, with an old title.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="data-refresh-development-version">Data refresh<a class="anchor" aria-label="anchor" href="#data-refresh-development-version"></a></h3>
@@ -62,7 +65,7 @@
 </div>
 <div class="section level3">
 <h3 id="data-refresh-0-2-1">Data refresh<a class="anchor" aria-label="anchor" href="#data-refresh-0-2-1"></a></h3>
-<p>Re-fetched from the World Bank (WDI updated 8 October 2026). The only revision is to Norwegian CPI before 2003, by at most 0.05%.</p>
+<p>Re-fetched from the World Bank (WDI updated 8 October 2026). The only revision is to Norwegian CPI, by at most 0.05%.</p>
 </div>
 </div>
     <div class="section level2">
@@ -72,7 +75,7 @@
 <p>Refreshed from the World Bank Development Indicators. Every series gains 2025 except US CPI, which the World Bank has not yet published beyond 2024. The US GDP deflator does reach 2025.</p>
 <p><strong>Results will change.</strong> Two separate reasons:</p>
 <ul><li>Any call that does not name a <code>to_year</code> defaults to the latest year available, which has moved from 2024 to 2025. For example <code>adjust_inflation(12, 1963, "Australia")</code> returned 212.02 and now returns 218.09. Pass an explicit <code>to_year</code> if you need the old answer.</li>
-<li>The World Bank revised history for several GDP deflator series. The largest is CHF, where 42 years move by a median of 2.4% and up to 13.8%. USD moves by about 1.4% across 60 years, and JPY, NOK, NZD and INR move by smaller amounts. CPI series are essentially unrevised.</li>
+<li>The World Bank revised history for several GDP deflator series. The largest is CHF, where 42 years move by more than 0.5%, with a median of 2.4% and a maximum of 13.8%. USD moves by about 1.4% across 60 years, and JPY, NOK, NZD and INR move by smaller amounts. CPI series are essentially unrevised.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="brazil-now-starts-at-not-0-2-0">Brazil now starts at 1990, not 1980<a class="anchor" aria-label="anchor" href="#brazil-now-starts-at-not-0-2-0"></a></h3>

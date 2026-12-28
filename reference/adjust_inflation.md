@@ -53,7 +53,7 @@ Other CPI adjustment:
 ## Examples
 
 ``` r
-# What is £12 from 1963 worth today?
+# What is GBP 12 from 1963 worth today?
 adjust_inflation(12, 1963, "GBP")
 #> [1] 266.38
 

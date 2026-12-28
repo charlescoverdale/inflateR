@@ -86,9 +86,9 @@ GDP deflator series by currency (2020 = 100)
   [`inflateR-package`](https://charlescoverdale.github.io/inflateR/reference/inflateR-package.md)
   : inflateR: Inflation Adjustment for Historical Currency Values
 
-## Reference Data
+## Rates and coverage
 
-Built-in currency and rate data
+How fast prices rose, and which currencies and years are covered
 
 - [`list_currencies()`](https://charlescoverdale.github.io/inflateR/reference/list_currencies.md)
   : List supported currencies and data coverage

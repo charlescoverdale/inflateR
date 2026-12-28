@@ -36,7 +36,9 @@ inflation_rate(from_year, to_year = NULL, currency, annualise = FALSE)
 ## Value
 
 A numeric value representing the inflation rate as a proportion (e.g.
-0.35 means 35\\
+0.35 means 35\\ before `from_year`, the cumulative rate is the change
+going back in time, so it is negative where prices rose. The annualised
+rate is still the rise per year.
 
 ## Examples
 

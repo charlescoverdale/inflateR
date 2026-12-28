@@ -36,7 +36,19 @@ Bank’s own figures.
 - More than one currency or year, a missing year or part of a year gives
   a clear error.
 
-- `citation("inflateR")` shows the installed version. It said 0.1.3.
+- `inflation_rate(annualise = TRUE)` accepts years given as text, as the
+  other functions do. It stopped with “non-numeric argument to binary
+  operator”.
+
+- An `amount` that is text or a factor stops with a clear error. A
+  factor gave `NA`.
+
+- The help for
+  [`inflation_rate()`](https://charlescoverdale.github.io/inflateR/reference/inflation_rate.md)
+  says what it returns when `to_year` is before `from_year`.
+
+- `citation("inflateR")` shows the installed version and the package’s
+  title. It said 0.1.3, with an old title.
 
 ### Data refresh
 
@@ -73,7 +85,7 @@ default to 2025.
 ### Data refresh
 
 Re-fetched from the World Bank (WDI updated 8 October 2026). The only
-revision is to Norwegian CPI before 2003, by at most 0.05%.
+revision is to Norwegian CPI, by at most 0.05%.
 
 ## inflateR 0.2.0
 
@@ -92,9 +104,10 @@ Refreshed from the World Bank Development Indicators. Every series gains
   `adjust_inflation(12, 1963, "Australia")` returned 212.02 and now
   returns 218.09. Pass an explicit `to_year` if you need the old answer.
 - The World Bank revised history for several GDP deflator series. The
-  largest is CHF, where 42 years move by a median of 2.4% and up to
-  13.8%. USD moves by about 1.4% across 60 years, and JPY, NOK, NZD and
-  INR move by smaller amounts. CPI series are essentially unrevised.
+  largest is CHF, where 42 years move by more than 0.5%, with a median
+  of 2.4% and a maximum of 13.8%. USD moves by about 1.4% across 60
+  years, and JPY, NOK, NZD and INR move by smaller amounts. CPI series
+  are essentially unrevised.
 
 ### Brazil now starts at 1990, not 1980
 

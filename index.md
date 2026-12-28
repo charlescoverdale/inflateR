@@ -1,30 +1,46 @@
 # inflateR
 
 [![CRAN
-status](https://www.r-pkg.org/badges/version/inflateR)](https://cran.r-project.org/package=inflateR)
+status](https://www.r-pkg.org/badges/version/inflateR)](https://CRAN.R-project.org/package=inflateR)
 [![CRAN
-downloads](https://cranlogs.r-pkg.org/badges/inflateR)](https://cran.r-project.org/package=inflateR)
+downloads](https://cranlogs.r-pkg.org/badges/inflateR)](https://CRAN.R-project.org/package=inflateR)
 [![Total
 Downloads](https://cranlogs.r-pkg.org/badges/grand-total/inflateR)](https://CRAN.R-project.org/package=inflateR)
-[![Lifecycle:
-stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-Adjust monetary values for inflation across 13 currencies and 60+ years.
-Convert historical prices to today’s money, calculate inflation rates,
-or reverse the calculation to find what a modern amount would have been
-worth in the past. Uses both CPI and GDP deflator indices from the World
-Bank.
+**inflateR** turns old prices into today’s money, for 13 currencies,
+back to 1960 for most of them. It works offline.
 
-Getting consistent, comparable inflation data across multiple countries
-and many decades is harder than it sounds. Each country has its own
-national statistics agency, its own methodology, and its own publication
-format. The [World Bank Development
-Indicators](https://data.worldbank.org/indicator/FP.CPI.TOTL) solve this
-by aggregating data from national sources into a single, consistently
-formatted dataset - with the World Bank handling source reconciliation.
-All series are rescaled to 2020 = 100 for consistency across currencies.
+## Why adjust for inflation?
+
+A salary of GBP 20,000 went much further in 1990 than it does now.
+Prices have risen, so a pound buys less, and comparing an old salary
+with a new one as they stand is misleading. To compare them fairly, you
+ask what GBP 20,000 in 1990 would be at today’s prices.
+
+The sum itself is simple: multiply by the ratio of two price indices.
+Finding the indices is the slow part. Each country has its own
+statistics office, with its own base year and file format, and long
+series are often spliced from several shorter ones.
+
+The [World
+Bank](https://datatopics.worldbank.org/world-development-indicators/)
+publishes these figures for most countries in one format. `inflateR` has
+them built in, so a conversion takes one line, needs no internet
+connection or key, and gives the same answer each time you run it.
+
+## How is this different from what already exists?
+
+[priceR](https://CRAN.R-project.org/package=priceR) also adjusts prices
+with World Bank data. It downloads the data when you call it, so it
+covers more countries, and its answers can change as the World Bank
+revises its figures. [WDI](https://CRAN.R-project.org/package=WDI)
+downloads any World Bank series, and leaves the sums to you.
+
+`inflateR` covers fewer currencies and does one job. The data come with
+the package, it depends on no other package, and it offers two measures
+of prices: one for household spending and one for the whole economy.
 
 ## Installation
 
@@ -37,300 +53,164 @@ install.packages("inflateR")
 devtools::install_github("charlescoverdale/inflateR")
 ```
 
-inflateR has no runtime dependencies and requires no API key or internet
-connection. All data is bundled directly inside the package.
+## Examples
 
-## CPI vs GDP deflator - which should I use?
-
-inflateR provides two methods for adjusting monetary values across time.
-Choosing between them depends on what you’re adjusting.
-
-**Use CPI (`adjust_inflation`, `historical_value`) for:** - Wages and
-salaries - *“What would a £30,000 salary in 1990 be worth today?”* -
-Everyday prices - *“What is £12 from 1963 worth in today’s money?”* -
-Household budgets and cost of living comparisons - Retail prices, rents,
-consumer spending
-
-CPI tracks the price of a fixed basket of goods and services that a
-typical household buys. It’s the most intuitive measure for anything a
-person earns or spends.
-
-**Use GDP deflator (`adjust_real`, `historical_real`) for:** - GDP
-figures - *“How does UK GDP in 1980 compare to today in real terms?”* -
-Government expenditure - *“What would the 2000 defence budget be worth
-today?”* - Business investment and capital expenditure - Any
-macroeconomic aggregate you want to compare across time
-
-The GDP deflator covers all goods and services produced in the economy -
-not just the consumer basket. It updates automatically (no fixed basket)
-and excludes imported goods, making it more appropriate for economy-wide
-comparisons.
-
-**When in doubt:** if you’re talking about something a person earns,
-buys, or pays for - use CPI. If you’re talking about a number from a
-national accounts table - use the GDP deflator.
-
-## Functions
-
-inflateR provides six functions: four adjustment functions in two
-symmetric pairs, plus
-[`inflation_rate()`](https://charlescoverdale.github.io/inflateR/reference/inflation_rate.md)
-and
-[`list_currencies()`](https://charlescoverdale.github.io/inflateR/reference/list_currencies.md):
-
-| Direction | CPI | GDP deflator |
-|----|----|----|
-| Historical → present | [`adjust_inflation()`](https://charlescoverdale.github.io/inflateR/reference/adjust_inflation.md) | [`adjust_real()`](https://charlescoverdale.github.io/inflateR/reference/adjust_real.md) |
-| Present → historical | [`historical_value()`](https://charlescoverdale.github.io/inflateR/reference/historical_value.md) | [`historical_real()`](https://charlescoverdale.github.io/inflateR/reference/historical_real.md) |
+### 1. What is an old salary worth today?
 
 ``` r
 
 library(inflateR)
-
-# CPI: adjust a historical value to today's money
-adjust_inflation(amount, from_year, currency, to_year = NULL, round = 2)
-
-# CPI: convert a present value back to a historical year
-historical_value(amount, to_year, currency, from_year = NULL, round = 2)
-
-# GDP deflator: adjust a historical value to today's money
-adjust_real(amount, from_year, currency, to_year = NULL, round = 2)
-
-# GDP deflator: convert a present value back to a historical year
-historical_real(amount, to_year, currency, from_year = NULL, round = 2)
-
-# Calculate cumulative or annualised inflation rate
-inflation_rate(from_year, to_year = NULL, currency, annualise = FALSE)
-
-# See all supported currencies and data coverage
-list_currencies()
+adjust_inflation(20000, from_year = 1990, currency = "GBP")
+#> [1] 50128.65
 ```
 
-All four adjustment functions accept the same currency codes and country
-names and are exact inverses within each pair.
+A salary of GBP 20,000 in 1990 would buy what GBP 50,100 bought in 2025.
+If you leave out `to_year`, you get the latest year in the package,
+which is 2025.
 
-### Arguments
-
-| Argument | Description |
-|----|----|
-| `amount` | Numeric (scalar or vector). The monetary amount(s) to convert |
-| `from_year` | Integer. The year the amount is from |
-| `to_year` | Integer. The target year (forward functions default to latest available; inverse functions require this) |
-| `currency` | Character. Currency code (`"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`) or country name (`"Australia"`, `"United States"`, `"New Zealand"`, `"India"`, `"Norway"`, etc.) - case-insensitive |
-| `from_year` | Integer. For inverse functions: the year the amount is from (defaults to latest available) |
-| `round` | Integer or `NULL`. Decimal places (default 2). Use `NULL` for full precision |
-| `annualise` | Logical. If `TRUE`, [`inflation_rate()`](https://charlescoverdale.github.io/inflateR/reference/inflation_rate.md) returns the compound annual rate |
-
-## Examples
-
-### CPI: adjusting everyday values
+### 2. What would today’s price have been back then?
 
 ``` r
 
-# What is £12 from 1963 worth today?
-adjust_inflation(12, 1963, "GBP")
-#> [1] 266.38
-
-# What is $50 USD from 1980 worth today?
-adjust_inflation(50, 1980, "USD")
-#> [1] 195.33
-
-# What is AUD 100 from 1990 worth today?
-adjust_inflation(100, 1990, "AUD")
-#> [1] 248.33
-
-# Adjust to a specific year rather than today
-adjust_inflation(100, 1970, "GBP", to_year = 2000)
-#> [1] 872.75
-
-# What would £100 today have been worth in 1963?
-historical_value(100, 1963, "GBP")
+historical_value(100, to_year = 1963, currency = "GBP")
 #> [1] 4.5
-
-# What would USD 1000 in 2020 have been worth in 1990?
-historical_value(1000, 1990, "USD", from_year = 2020)
-#> [1] 504.84
 ```
 
-### GDP deflator: adjusting macroeconomic values
+What costs GBP 100 now would have cost about GBP 4.50 in 1963, if its
+price had moved with all the others.
+
+### 3. How do I compare government spending or GDP over time?
+
+Consumer prices are the wrong measure for these, because governments and
+firms don’t buy the weekly shop. Use the GDP deflator, which covers
+everything the economy produces:
 
 ``` r
 
-# UK GDP was roughly £500bn in 1990 - what is that in today's terms?
-adjust_real(500e9, 1990, "GBP")
-#> [1] 1.266453e+12
-
-# What would $1 trillion of US government spending in 2000 be worth in 2020?
-adjust_real(1e12, 2000, "USD", to_year = 2020)
+# USD 1 trillion of public spending in 2000, in 2020 money
+adjust_real(1e12, from_year = 2000, currency = "USD", to_year = 2020)
 #> [1] 1.44904e+12
-
-# Reverse: what would today's UK GDP of £2.5 trillion have been in 1990 terms?
-historical_real(2.5e12, 1990, "GBP")
-#> [1] 987008820579
 ```
 
-### Inflation rates
+### 4. How fast did prices rise?
 
 ``` r
 
-# Cumulative US inflation from 2000 to 2020
-inflation_rate(2000, 2020, "USD")
-#> [1] 0.5029685
-
-# Annualised UK inflation from 1990 to 2020
-inflation_rate(1990, 2020, "GBP", annualise = TRUE)
-#> [1] 0.02298452
+# In total, then per year
+inflation_rate(1970, 1980, "GBP")
+#> [1] 2.607308
+inflation_rate(1970, 1980, "GBP", annualise = TRUE)
+#> [1] 0.1368897
 ```
 
-### Vectorised amounts
+UK prices rose by 261 per cent in the 1970s, or 13.7 per cent a year.
+
+### 5. How do countries compare?
 
 ``` r
 
-# Adjust multiple amounts at once
-adjust_inflation(c(100, 500, 1000), 2000, "GBP", to_year = 2020)
-#> [1]  148.29  741.43 1482.86
+year <- 1970:2025
+worth <- function(currency) {
+  sapply(year, function(y) adjust_inflation(100, 1970, currency, to_year = y))
+}
+prices <- data.frame(UK = worth("GBP"), US = worth("USD"),
+                     Germany = worth("EUR"), Switzerland = worth("CHF"))
+colour <- c("#1f4e79", "#c0504d", "#7f7f7f", "#e0a030")
 
-# Full precision (no rounding)
-adjust_inflation(100, 2000, "USD", to_year = 2020, round = NULL)
-#> [1] 150.2968
+par(mar = c(3, 4.5, 2.5, 6.5), las = 1, bty = "l")
+matplot(year, prices, type = "l", lty = 1, lwd = 2, col = colour,
+        ylim = c(0, 1800), xaxs = "i", yaxs = "i", xlab = "", ylab = "1970 = 100")
+text(2026, unlist(prices[nrow(prices), ]), names(prices), col = colour, adj = 0, xpd = TRUE)
+title("Consumer prices since 1970", adj = 0, font.main = 1)
 ```
 
-### Metadata
+![Line chart of what 100 units of each currency in 1970 would be by 2025
+at consumer prices. By 2025 the United Kingdom reaches about 1,640, the
+United States about 830, Germany about 430 and Switzerland about
+320.](reference/figures/README-countries-1.png)
 
-``` r
+What cost GBP 100 in 1970 cost about GBP 1,640 in 2025. In Switzerland,
+prices rose about threefold.
 
-# See all supported currencies
-list_currencies()
-#>  currency                   country cpi_start cpi_end deflator_start
-#>       GBP            United Kingdom      1960    2025           1960
-#>       AUD                 Australia      1960    2025           1960
-#> ...
-```
+## Functions
 
-### Country names work too (case-insensitive)
+### Change the year of a price
 
-``` r
+| Function | From | To | Prices of |
+|----|----|----|----|
+| [`adjust_inflation()`](https://charlescoverdale.github.io/inflateR/reference/adjust_inflation.md) | An earlier year | Today, or a year you choose | What households buy (CPI) |
+| [`historical_value()`](https://charlescoverdale.github.io/inflateR/reference/historical_value.md) | Today, or a year you choose | An earlier year | What households buy (CPI) |
+| [`adjust_real()`](https://charlescoverdale.github.io/inflateR/reference/adjust_real.md) | An earlier year | Today, or a year you choose | The whole economy (GDP deflator) |
+| [`historical_real()`](https://charlescoverdale.github.io/inflateR/reference/historical_real.md) | Today, or a year you choose | An earlier year | The whole economy (GDP deflator) |
 
-adjust_inflation(12, 1963, "Australia")   #> 218.09
-adjust_inflation(12, 1963, "switzerland") #> 48
-adjust_real(500e9, 1990, "United Kingdom") #> 1.266453e+12
-```
+### Rates and coverage
 
-## Data
+| Function | What it gives |
+|----|----|
+| [`inflation_rate()`](https://charlescoverdale.github.io/inflateR/reference/inflation_rate.md) | How much consumer prices rose between two years, in total or per year |
+| [`list_currencies()`](https://charlescoverdale.github.io/inflateR/reference/list_currencies.md) | The 13 currencies, and the years each covers |
 
-All data is sourced from the [World Bank Development
-Indicators](https://data.worldbank.org/) and bundled inside the package.
-All indices are rescaled so that 2020 = 100.
+The currencies are GBP, USD, EUR, AUD, CAD, JPY, CNY, CHF, NZD, INR,
+KRW, BRL and NOK. Country names work too, such as `"Australia"` or
+`"Norway"`. The indices themselves are included as data, such as
+`uk_cpi` and `uk_gdp_def`.
 
-Every series runs to 2025. The World Bank has not published a 2025 US
-CPI, because the Bureau of Labor Statistics collected no October 2025
-prices during the lapse in appropriations, so US CPI for 2025 is chained
-from the BLS CPI-U annual average, the measure the World Bank series is
-built on. Indices are stored to 8 significant digits, so the
-hyperinflation years of Brazil keep their precision.
+### Good to know
 
-### CPI datasets (indicator: `FP.CPI.TOTL`)
+- **Which measure?** Use the CPI for wages, rents and shopping. Use the
+  GDP deflator for GDP, public spending and investment.
+- **The euro uses German prices.** The World Bank has no price index for
+  the euro area, only growth rates. German prices have risen less than
+  the area’s: EUR 100 from 1999 is EUR 163 in 2025 here, and EUR 173 on
+  [Eurostat’s
+  index](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table)
+  for the euro area.
+- **US prices for 2025** are built from the Bureau of Labor Statistics’
+  average for that year. The World Bank has none, because no prices were
+  collected in October 2025.
+- **Brazil** is in reais throughout. Amounts from before July 1994 were
+  in earlier currencies, so convert them to reais first.
+- **Later start:** consumer prices for China begin in 1986, and for
+  Brazil in 1980.
+- **Other calculators may differ slightly.** These are averages for a
+  whole year. Some calculators compare single months.
 
-| Dataset   | Currency | Coverage                  |
-|-----------|----------|---------------------------|
-| `uk_cpi`  | GBP      | 1960–2025                 |
-| `aud_cpi` | AUD      | 1960–2025                 |
-| `usd_cpi` | USD      | 1960–2025                 |
-| `eur_cpi` | EUR      | 1960–2025 (Germany proxy) |
-| `cad_cpi` | CAD      | 1960–2025                 |
-| `jpy_cpi` | JPY      | 1960–2025                 |
-| `cny_cpi` | CNY      | 1986–2025                 |
-| `chf_cpi` | CHF      | 1960–2025                 |
-| `nzd_cpi` | NZD      | 1960–2025                 |
-| `inr_cpi` | INR      | 1960–2025                 |
-| `krw_cpi` | KRW      | 1960–2025                 |
-| `brl_cpi` | BRL      | 1980–2025                 |
-| `nok_cpi` | NOK      | 1960–2025                 |
+## Academic references
 
-### GDP deflator datasets (indicator: `NY.GDP.DEFL.ZS`)
-
-| Dataset       | Currency | Coverage                  |
-|---------------|----------|---------------------------|
-| `uk_gdp_def`  | GBP      | 1960–2025                 |
-| `aud_gdp_def` | AUD      | 1960–2025                 |
-| `usd_gdp_def` | USD      | 1960–2025                 |
-| `eur_gdp_def` | EUR      | 1960–2025 (Germany proxy) |
-| `cad_gdp_def` | CAD      | 1960–2025                 |
-| `jpy_gdp_def` | JPY      | 1960–2025                 |
-| `cny_gdp_def` | CNY      | 1960–2025                 |
-| `chf_gdp_def` | CHF      | 1960–2025                 |
-| `nzd_gdp_def` | NZD      | 1960–2025                 |
-| `inr_gdp_def` | INR      | 1960–2025                 |
-| `krw_gdp_def` | KRW      | 1960–2025                 |
-| `brl_gdp_def` | BRL      | 1960–2025                 |
-| `nok_gdp_def` | NOK      | 1960–2025                 |
-
-### Macroeconomic quirks
-
-- **Tax shocks** - Australia (GST, 2000) and Canada (GST, 1991) both saw
-  one-time price level jumps that appear in the CPI data but are really
-  structural tax changes. Comparisons spanning these years will reflect
-  the tax shift, not just underlying inflation.
-- **Japan’s deflation** - Japan had near-zero or negative inflation from
-  roughly 1995 to 2020. Adjustments within this window will be very
-  small, and in some years prices actually fell.
-- **China’s CPI coverage** - World Bank CPI data for China begins
-  in 1986. The GDP deflator series begins in 1960 but the early years
-  span significant structural change. Both series are internationally
-  comparable but may not capture the full experience of price changes
-  during China’s reform era.
-- **Euro proxy** - `"EUR"` and `"euro area"` use German prices. The
-  World Bank publishes annual growth rates for the Euro area but no
-  index for either CPI or GDP deflator, and this package is built on the
-  index series. Germany was the monetary anchor of the Eurozone, but its
-  prices have risen less than the Euro area’s: EUR 100 from 1999 is EUR
-  163 in 2025 here, against EUR 173 on Eurostat’s Euro area HICP. The
-  gap is wider for southern European countries in the 1970s and 1980s.
-- **Brazil before the real** - The Brazilian index is in terms of the
-  real (July 1994) throughout. Amounts from before then were in earlier
-  currencies, so convert them to reais first: 1 real is 2,750,000 of the
-  cruzeiros used from 1990 to 1993.
-- **Annual figures only** - All values are annual averages.
-  Month-to-month volatility is smoothed out.
-
-### Why do my results differ slightly from other calculators?
-
-Inflation adjustment requires converting 12 monthly CPI observations
-into a single yearly figure. The CPI in January vs December of the same
-year can differ by 1-2%, so how that conversion is done matters more
-than which tool you use.
-
-- **Annual vs monthly CPI.** inflateR (and most online calculators like
-  the Minneapolis Fed) uses the annual average CPI: the mean of all 12
-  monthly values for a year. The BLS’s own calculator lets you pick
-  specific months, which can shift results by 1-2% depending on your
-  choice. This is the biggest source of differences between calculators.
-- **Index level vs percentage change.** inflateR uses the World Bank’s
-  CPI index level (`FP.CPI.TOTL`). Other tools may use the annual
-  percentage change series (`FP.CPI.TOTL.ZG`), compounded year by year.
-  Both come from the same underlying national CPI data and give the same
-  answer: \$100,000 from 2020 to 2024 is \$121,203.75 either way.
+- World Bank. [World Development
+  Indicators](https://datatopics.worldbank.org/world-development-indicators/).
+  The source of the data: [consumer price
+  index](https://data.worldbank.org/indicator/FP.CPI.TOTL) and [GDP
+  deflator](https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS).
+- Graf, B. (2020). *Consumer Price Index Manual, 2020: Concepts and
+  Methods*. International Monetary Fund.
+  [doi:10.5089/9781484354841.069](https://doi.org/10.5089/9781484354841.069).
+  How statistical offices measure consumer prices.
+- HM Treasury. [GDP deflators at market prices, and money
+  GDP](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp).
+  The official UK deflators, by financial and by calendar year. Use
+  these for UK government work.
 
 ## Related packages
 
-| Package | Description |
+| Package | What it does |
 |----|----|
-| [`inflationkit`](https://github.com/charlescoverdale/inflationkit) | Inflation analysis (decomposition, persistence, Phillips curve) |
-| [`ons`](https://github.com/charlescoverdale/ons) | UK Office for National Statistics data (CPI source) |
-| [`boe`](https://github.com/charlescoverdale/boe) | Bank of England data |
-| [`fred`](https://github.com/charlescoverdale/fred) | US Federal Reserve (FRED) data |
-| [`readecb`](https://github.com/charlescoverdale/readecb) | European Central Bank data |
-| [`ukhousing`](https://github.com/charlescoverdale/ukhousing) | UK Land Registry data (real-terms house prices) |
+| [inflationkit](https://github.com/charlescoverdale/inflationkit) | Analyses inflation: what drives it, and its underlying trend |
+| [ons](https://github.com/charlescoverdale/ons) | UK statistics, including monthly prices |
+| [fred](https://github.com/charlescoverdale/fred) | US and international series from the Federal Reserve Bank of St. Louis |
+| [readecb](https://github.com/charlescoverdale/readecb) | European Central Bank data, including euro area prices |
+| [greenbook](https://github.com/charlescoverdale/greenbook) | Appraisal of UK public projects, in real terms |
 
-## Issues
+## Licence
 
-Please report bugs or requests at
-<https://github.com/charlescoverdale/inflateR/issues>.
+The package is under the MIT licence. World Bank data are under the
+[Creative Commons Attribution 4.0
+licence](https://creativecommons.org/licenses/by/4.0/).
+
+Please report problems at [GitHub
+Issues](https://github.com/charlescoverdale/inflateR/issues).
 
 ## Keywords
 
-inflation adjustment, CPI, consumer price index, GDP deflator,
-purchasing power, real prices, nominal to real, price index, cost of
-living, World Bank, historical prices, inflation rate, deflation,
-currency adjustment, international inflation, R package, macroeconomics,
-economics data
+inflation, consumer price index, CPI, GDP deflator, real prices,
+purchasing power, cost of living, historical prices, World Bank

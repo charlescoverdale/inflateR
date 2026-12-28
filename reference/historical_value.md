@@ -26,9 +26,9 @@ historical_value(amount, to_year, currency, from_year = NULL, round = 2)
 
   Character. Currency code (`"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`,
   `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`,
-  `"NOK"`) or country name (`"Australia"`, `"United States"`, etc.) —
-  case-insensitive. `"EUR"`, `"euro area"` and `"Germany"` all use
-  German prices, which stand in for the euro area.
+  `"NOK"`) or country name (`"Australia"`, `"United States"`, etc.), in
+  any case. `"EUR"`, `"euro area"` and `"Germany"` all use German
+  prices, which stand in for the euro area.
 
 - from_year:
 
@@ -53,7 +53,7 @@ Other CPI adjustment:
 ## Examples
 
 ``` r
-# What would £100 today have been worth in 1963?
+# What would GBP 100 today have been worth in 1963?
 historical_value(100, 1963, "GBP")
 #> [1] 4.5
 

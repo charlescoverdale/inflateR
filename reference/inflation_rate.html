@@ -73,7 +73,10 @@ rate. If <code>FALSE</code> (default), returns the cumulative rate.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A numeric value representing the inflation rate as a proportion
-(e.g. 0.35 means 35\<!-- %). Negative values indicate deflation. --></p>
+(e.g. 0.35 means 35\<!-- %). Negative values indicate deflation. If \code{to_year} is -->
+before <code>from_year</code>, the cumulative rate is the change going back in time, so
+it is negative where prices rose. The annualised rate is still the rise per
+year.</p>
     </div>
 
     <div class="section level2">
