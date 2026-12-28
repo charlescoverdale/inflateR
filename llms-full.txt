@@ -29,7 +29,7 @@ adjust_inflation(amount, from_year, currency, to_year = NULL, round = 2)
 
 - `amount`: Numeric (scalar or vector). The original monetary amount(s).
 - `from_year`: Integer. The year the amount is from.
-- `currency`: Character. A currency code or country name. Accepted codes: `"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`. Country names are also accepted, e.g. `"Australia"`, `"United States"`, `"Japan"`, `"New Zealand"`, `"India"`, `"Norway"` (case-insensitive).
+- `currency`: Character. A currency code or country name. Accepted codes: `"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`. Country names are also accepted, e.g. `"Australia"`, `"United States"`, `"Japan"`, `"New Zealand"`, `"India"`, `"Norway"` (case-insensitive). `"EUR"`, `"euro area"` and `"Germany"` all use German prices, which stand in for the euro area.
 - `to_year`: Integer. The target year to adjust to. Defaults to the latest available year in the data.
 - `round`: Integer or `NULL`. Number of decimal places to round to (default 2). Use `NULL` for full precision.
 
@@ -40,7 +40,7 @@ A numeric value (or vector) representing the inflation-adjusted amount.
 **Example**
 
 ```r
-# What is £12 from 1963 worth today?
+# What is GBP 12 from 1963 worth today?
 adjust_inflation(12, 1963, "GBP")
 
 # What is AUD 50 from 1980 worth in 2000?
@@ -68,7 +68,7 @@ adjust_real(amount, from_year, currency, to_year = NULL, round = 2)
 
 - `amount`: Numeric (scalar or vector). The original monetary amount(s).
 - `from_year`: Integer. The year the amount is from.
-- `currency`: Character. A currency code or country name. Accepted codes: `"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`. Country names are also accepted, e.g. `"Australia"`, `"United States"`, `"Japan"`, `"Switzerland"` (case-insensitive).
+- `currency`: Character. A currency code or country name. Accepted codes: `"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`. Country names are also accepted, e.g. `"Australia"`, `"United States"`, `"Japan"`, `"Switzerland"` (case-insensitive). `"EUR"`, `"euro area"` and `"Germany"` all use German prices, which stand in for the euro area.
 - `to_year`: Integer. The target year to adjust to. Defaults to the latest available year in the deflator series.
 - `round`: Integer or `NULL`. Number of decimal places to round to (default 2). Use `NULL` for full precision.
 
@@ -104,7 +104,7 @@ historical_real(amount, to_year, currency, from_year = NULL, round = 2)
 
 - `amount`: Numeric (scalar or vector). The monetary amount(s) in the reference year.
 - `to_year`: Integer. The historical year to convert back to.
-- `currency`: Character. Currency code (`"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`) or country name (`"Australia"`, `"United States"`, etc.) — case-insensitive.
+- `currency`: Character. Currency code (`"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`) or country name (`"Australia"`, `"United States"`, etc.), in any case. `"EUR"`, `"euro area"` and `"Germany"` all use German prices, which stand in for the euro area.
 - `from_year`: Integer. The year the amount is from. Defaults to the latest year available in the deflator series.
 - `round`: Integer or `NULL`. Number of decimal places to round to (default 2). Use `NULL` for full precision.
 
@@ -115,7 +115,7 @@ A numeric value (or vector) representing the historical equivalent amount.
 **Example**
 
 ```r
-# What would UK GDP of £2 trillion today have been in 1990 terms?
+# What would GBP 2 trillion today have been in 1990 prices?
 historical_real(2e12, 1990, "GBP")
 
 # What would USD 1 trillion in 2020 have been worth in 2000?
@@ -140,7 +140,7 @@ historical_value(amount, to_year, currency, from_year = NULL, round = 2)
 
 - `amount`: Numeric (scalar or vector). The monetary amount(s) in the reference year.
 - `to_year`: Integer. The historical year to convert back to.
-- `currency`: Character. Currency code (`"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`) or country name (`"Australia"`, `"United States"`, etc.) — case-insensitive.
+- `currency`: Character. Currency code (`"GBP"`, `"AUD"`, `"USD"`, `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`, `"BRL"`, `"NOK"`) or country name (`"Australia"`, `"United States"`, etc.), in any case. `"EUR"`, `"euro area"` and `"Germany"` all use German prices, which stand in for the euro area.
 - `from_year`: Integer. The year the amount is from. Defaults to the latest year available in the data.
 - `round`: Integer or `NULL`. Number of decimal places to round to (default 2). Use `NULL` for full precision.
 
@@ -151,7 +151,7 @@ A numeric value (or vector) representing the historical equivalent amount.
 **Example**
 
 ```r
-# What would £100 today have been worth in 1963?
+# What would GBP 100 today have been worth in 1963?
 historical_value(100, 1963, "GBP")
 
 # What would USD 500 in 2020 have been worth in 1980?
@@ -176,12 +176,12 @@ inflation_rate(from_year, to_year = NULL, currency, annualise = FALSE)
 
 - `from_year`: Integer. The starting year.
 - `to_year`: Integer. The ending year. Defaults to the latest available year in the data.
-- `currency`: Character. A currency code or country name (case-insensitive). See `adjust_inflation` for accepted values.
+- `currency`: Character. A currency code or country name (case-insensitive). See `adjust_inflation` for accepted values. `"EUR"`, `"euro area"` and `"Germany"` all use German prices, which stand in for the euro area.
 - `annualise`: Logical. If `TRUE`, returns the annualised (compound annual) rate. If `FALSE` (default), returns the cumulative rate.
 
 **Returns**
 
-A numeric value representing the inflation rate as a proportion (e.g. 0.35 means 35\%). Negative values indicate deflation.
+A numeric value representing the inflation rate as a proportion (e.g. 0.35 means 35\%). Negative values indicate deflation. If \code{to_year} is before `from_year`, the cumulative rate is the change going back in time, so it is negative where prices rose. The annualised rate is still the rise per year.
 
 **Example**
 

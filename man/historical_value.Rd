@@ -15,7 +15,7 @@ reference year.}
 \item{currency}{Character. Currency code (\code{"GBP"}, \code{"AUD"}, \code{"USD"},
 \code{"EUR"}, \code{"CAD"}, \code{"JPY"}, \code{"CNY"}, \code{"CHF"}, \code{"NZD"}, \code{"INR"}, \code{"KRW"},
 \code{"BRL"}, \code{"NOK"}) or country name
-(\code{"Australia"}, \code{"United States"}, etc.) — case-insensitive.
+(\code{"Australia"}, \code{"United States"}, etc.), in any case.
 \code{"EUR"}, \code{"euro area"} and \code{"Germany"} all use German prices, which stand
 in for the euro area.}
 
@@ -36,7 +36,7 @@ from the World Bank Development Indicators. Supports GBP, AUD, USD, EUR,
 CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL, and NOK.
 }
 \examples{
-# What would £100 today have been worth in 1963?
+# What would GBP 100 today have been worth in 1963?
 historical_value(100, 1963, "GBP")
 
 # What would USD 500 in 2020 have been worth in 1980?

@@ -14,7 +14,7 @@
 #' @param currency Character. Currency code (`"GBP"`, `"AUD"`, `"USD"`,
 #'   `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`,
 #'   `"BRL"`, `"NOK"`) or country name
-#'   (`"Australia"`, `"United States"`, etc.) — case-insensitive.
+#'   (`"Australia"`, `"United States"`, etc.), in any case.
 #'   `"EUR"`, `"euro area"` and `"Germany"` all use German prices, which stand
 #'   in for the euro area.
 #' @param from_year Integer. The year the amount is from. Defaults to the
@@ -26,7 +26,7 @@
 #'   amount.
 #'
 #' @examples
-#' # What would UK GDP of £2 trillion today have been in 1990 terms?
+#' # What would GBP 2 trillion today have been in 1990 prices?
 #' historical_real(2e12, 1990, "GBP")
 #'
 #' # What would USD 1 trillion in 2020 have been worth in 2000?

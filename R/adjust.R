@@ -22,7 +22,7 @@
 #' @return A numeric value (or vector) representing the inflation-adjusted amount.
 #'
 #' @examples
-#' # What is £12 from 1963 worth today?
+#' # What is GBP 12 from 1963 worth today?
 #' adjust_inflation(12, 1963, "GBP")
 #'
 #' # What is AUD 50 from 1980 worth in 2000?

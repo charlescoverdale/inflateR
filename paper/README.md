@@ -1,9 +1,30 @@
-# Paper and slides
+# Paper and slides (withdrawn)
 
-- `rj_submit/inflateR.Rmd` is the current paper, and `slides/slides.qmd` the
-  current slides. Both use the figures drawn by `make_figures.R`.
-- `data/ashe_median_weekly.csv` holds the ONS pay figures, with the address
-  they came from in `make_figures.R`.
-- `rj/` is a draft from April 2026, kept for the record. It has a blank
-  figure, wage figures that do not match the ONS, and two references that
-  cannot be traced, so do not quote it.
+**This paper and its slides were withdrawn from the author's website on
+5 December 2026.** Nothing in this folder is current. It is kept for the record:
+please do not cite it or rely on it. The package's README and help pages describe
+what the package does now.
+
+Known faults in `rj_submit/inflateR.Rmd` and `slides/slides.qmd`:
+
+- They say the World Bank turns national price indices into one consistent panel.
+  It republishes each country's own index, so methods differ between countries.
+- They say that households face a fixed basket. Households switch to cheaper
+  goods when prices change, which is why a fixed basket overstates inflation.
+- They say that R had no purpose-built tool. `priceR::adjust_for_inflation()`
+  already converted prices with World Bank data.
+- They name the data sets `cpi_data` and `deflator_data`, which do not exist. The
+  data are `uk_cpi`, `uk_gdp_def` and so on.
+- They call 1970 to 2025 the full sample. The data start in 1960.
+- The letter to the editor describes a case study of wages from 1980 to 2024. The
+  paper has one from 1997 to 2025.
+- The QR code on the last slide opens this withdrawn paper.
+
+What is here:
+
+- `rj_submit/` has the last version of the paper, and `slides/` the last slides.
+  Both use the figures drawn by `make_figures.R`.
+- `data/ashe_median_weekly.csv` holds the ONS pay figures. The address they came
+  from is in `make_figures.R`.
+- `rj/` is an earlier draft, from April 2026. It has a blank figure, wage figures
+  that do not match the ONS, and two references that cannot be traced.

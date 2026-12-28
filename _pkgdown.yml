@@ -63,8 +63,8 @@ reference:
     contents:
       - inflateR-package
 
-  - title: "Reference Data"
-    desc: "Built-in currency and rate data"
+  - title: "Rates and coverage"
+    desc: "How fast prices rose, and which currencies and years are covered"
     contents:
       - list_currencies
       - inflation_rate

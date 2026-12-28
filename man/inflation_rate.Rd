@@ -22,7 +22,10 @@ rate. If \code{FALSE} (default), returns the cumulative rate.}
 }
 \value{
 A numeric value representing the inflation rate as a proportion
-(e.g. 0.35 means 35\\%). Negative values indicate deflation.
+(e.g. 0.35 means 35\\%). Negative values indicate deflation. If \code{to_year} is
+before \code{from_year}, the cumulative rate is the change going back in time, so
+it is negative where prices rose. The annualised rate is still the rise per
+year.
 }
 \description{
 Returns the cumulative or annualised inflation rate between two years,

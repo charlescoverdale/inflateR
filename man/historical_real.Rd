@@ -15,7 +15,7 @@ reference year.}
 \item{currency}{Character. Currency code (\code{"GBP"}, \code{"AUD"}, \code{"USD"},
 \code{"EUR"}, \code{"CAD"}, \code{"JPY"}, \code{"CNY"}, \code{"CHF"}, \code{"NZD"}, \code{"INR"}, \code{"KRW"},
 \code{"BRL"}, \code{"NOK"}) or country name
-(\code{"Australia"}, \code{"United States"}, etc.) — case-insensitive.
+(\code{"Australia"}, \code{"United States"}, etc.), in any case.
 \code{"EUR"}, \code{"euro area"} and \code{"Germany"} all use German prices, which stand
 in for the euro area.}
 
@@ -40,7 +40,7 @@ For converting consumer or personal values, use
 \code{\link{historical_value}} which uses CPI instead.
 }
 \examples{
-# What would UK GDP of £2 trillion today have been in 1990 terms?
+# What would GBP 2 trillion today have been in 1990 prices?
 historical_real(2e12, 1990, "GBP")
 
 # What would USD 1 trillion in 2020 have been worth in 2000?

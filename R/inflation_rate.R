@@ -14,7 +14,10 @@
 #'   rate. If `FALSE` (default), returns the cumulative rate.
 #'
 #' @return A numeric value representing the inflation rate as a proportion
-#'   (e.g. 0.35 means 35\%). Negative values indicate deflation.
+#'   (e.g. 0.35 means 35\%). Negative values indicate deflation. If `to_year` is
+#'   before `from_year`, the cumulative rate is the change going back in time, so
+#'   it is negative where prices rose. The annualised rate is still the rise per
+#'   year.
 #'
 #' @examples
 #' # Cumulative US inflation from 2000 to 2020
@@ -38,7 +41,7 @@ inflation_rate <- function(from_year, to_year = NULL, currency,
   ratio <- index_to / index_from
 
   if (annualise) {
-    n <- to_year - from_year
+    n <- as.numeric(to_year) - as.numeric(from_year)
     if (n == 0) return(0)
     ratio^(1 / n) - 1
   } else {

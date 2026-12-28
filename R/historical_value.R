@@ -11,7 +11,7 @@
 #' @param currency Character. Currency code (`"GBP"`, `"AUD"`, `"USD"`,
 #'   `"EUR"`, `"CAD"`, `"JPY"`, `"CNY"`, `"CHF"`, `"NZD"`, `"INR"`, `"KRW"`,
 #'   `"BRL"`, `"NOK"`) or country name
-#'   (`"Australia"`, `"United States"`, etc.) — case-insensitive.
+#'   (`"Australia"`, `"United States"`, etc.), in any case.
 #'   `"EUR"`, `"euro area"` and `"Germany"` all use German prices, which stand
 #'   in for the euro area.
 #' @param from_year Integer. The year the amount is from. Defaults to the
@@ -23,7 +23,7 @@
 #'   amount.
 #'
 #' @examples
-#' # What would £100 today have been worth in 1963?
+#' # What would GBP 100 today have been worth in 1963?
 #' historical_value(100, 1963, "GBP")
 #'
 #' # What would USD 500 in 2020 have been worth in 1980?

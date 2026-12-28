@@ -1,6 +1,6 @@
-# Internal helpers — not exported
+# Internal helpers, not exported
 
-# Country name → currency code mapping (case-insensitive)
+# Country name to currency code mapping (case-insensitive)
 .country_lookup <- c(
   "united kingdom" = "GBP", "uk"          = "GBP", "britain"      = "GBP",
   "great britain"  = "GBP", "england"     = "GBP",
@@ -93,6 +93,9 @@ get_index_data <- function(currency, type = c("cpi", "deflator")) {
 #' @return Numeric. Adjusted amount(s), unrounded.
 #' @noRd
 compute_adjustment <- function(amount, index_data, from_year, to_year, currency) {
+  if (is.character(amount) || is.factor(amount)) {
+    stop("amount must be a number, not text")
+  }
   check_year(from_year, "from_year", index_data, currency)
   check_year(to_year, "to_year", index_data, currency)
 

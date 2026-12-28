@@ -29,7 +29,17 @@ Bank's own figures.
 * More than one currency or year, a missing year or part of a year gives a
   clear error.
 
-* `citation("inflateR")` shows the installed version. It said 0.1.3.
+* `inflation_rate(annualise = TRUE)` accepts years given as text, as the other
+  functions do. It stopped with "non-numeric argument to binary operator".
+
+* An `amount` that is text or a factor stops with a clear error. A factor gave
+  `NA`.
+
+* The help for `inflation_rate()` says what it returns when `to_year` is before
+  `from_year`.
+
+* `citation("inflateR")` shows the installed version and the package's title.
+  It said 0.1.3, with an old title.
 
 ## Data refresh
 

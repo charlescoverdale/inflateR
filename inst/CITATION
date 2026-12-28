@@ -1,6 +1,6 @@
 bibentry(
   bibtype = "Manual",
-  title   = "inflateR: Adjust for Inflation Across Countries",
+  title   = paste0("inflateR: ", meta$Title),
   author  = person("Charles", "Coverdale"),
   year    = "2026",
   note    = paste("R package version", meta$Version),
