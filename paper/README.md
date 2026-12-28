@@ -27,4 +27,5 @@ What is here:
 - `data/ashe_median_weekly.csv` holds the ONS pay figures. The address they came
   from is in `make_figures.R`.
 - `rj/` is an earlier draft, from April 2026. It has a blank figure, wage figures
-  that do not match the ONS, and two references that cannot be traced.
+  that do not match the ONS, and a reference that cannot be traced (Blundell and
+  others, 2023).

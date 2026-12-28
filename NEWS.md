@@ -74,7 +74,7 @@ default to 2025.
 ## Data refresh
 
 Re-fetched from the World Bank (WDI updated 8 October 2026). The only
-revision is to Norwegian CPI before 2003, by at most 0.05%.
+revision is to Norwegian CPI, by at most 0.05%.
 
 # inflateR 0.2.0
 
@@ -91,8 +91,8 @@ Refreshed from the World Bank Development Indicators. Every series gains
   `adjust_inflation(12, 1963, "Australia")` returned 212.02 and now
   returns 218.09. Pass an explicit `to_year` if you need the old answer.
 * The World Bank revised history for several GDP deflator series. The
-  largest is CHF, where 42 years move by a median of 2.4% and up to
-  13.8%. USD moves by about 1.4% across 60 years, and JPY, NOK, NZD and
+  largest is CHF, where 42 years move by more than 0.5%, with a median of
+  2.4% and a maximum of 13.8%. USD moves by about 1.4% across 60 years, and JPY, NOK, NZD and
   INR move by smaller amounts. CPI series are essentially unrevised.
 
 ## Brazil now starts at 1990, not 1980
