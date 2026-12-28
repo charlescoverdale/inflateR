@@ -182,7 +182,7 @@ KRW, BRL and NOK. Country names work too, such as `"Australia"` or
   How statistical offices measure consumer prices.
 - HM Treasury. [GDP deflators at market prices, and money
   GDP](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp).
-  The official deflators for UK public spending, by financial year. Use
+  The official UK deflators, by financial and by calendar year. Use
   these for UK government work.
 
 ## Related packages

@@ -146,7 +146,7 @@ The currencies are GBP, USD, EUR, AUD, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL an
 
 - World Bank. [World Development Indicators](https://datatopics.worldbank.org/world-development-indicators/). The source of the data: [consumer price index](https://data.worldbank.org/indicator/FP.CPI.TOTL) and [GDP deflator](https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS).
 - Graf, B. (2020). *Consumer Price Index Manual, 2020: Concepts and Methods*. International Monetary Fund. [doi:10.5089/9781484354841.069](https://doi.org/10.5089/9781484354841.069). How statistical offices measure consumer prices.
-- HM Treasury. [GDP deflators at market prices, and money GDP](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp). The official deflators for UK public spending, by financial year. Use these for UK government work.
+- HM Treasury. [GDP deflators at market prices, and money GDP](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp). The official UK deflators, by financial and by calendar year. Use these for UK government work.
 
 ## Related packages
 
