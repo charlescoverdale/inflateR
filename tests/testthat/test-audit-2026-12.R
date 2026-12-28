@@ -49,8 +49,8 @@ test_that("every index keeps more than four decimals and has no gaps", {
 })
 
 test_that("bundled data match the World Bank", {
-  skip_on_cran()
-  skip_if_offline("api.worldbank.org")
+  # Needs the internet, so it runs only when asked for: LIVE_CHECKS=true
+  skip_if_not(identical(Sys.getenv("LIVE_CHECKS"), "true"), "LIVE_CHECKS is not set")
   url <- paste0("https://api.worldbank.org/v2/country/BR/indicator/",
                 "FP.CPI.TOTL?format=json&per_page=100&date=1980:2020")
   json <- tryCatch(paste(readLines(url, warn = FALSE), collapse = ""),
