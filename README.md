@@ -17,29 +17,38 @@ MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/
 Convert old prices into today’s money, or today’s prices into the money
 of an earlier year, for 13 currencies.
 
-## What the package does
+## What is inflation?
 
-Prices rise over time, so an amount of money from the past has to be
-adjusted before it can be compared with an amount today. To do that, you
-multiply it by the ratio of a price index in the two years.
+Inflation is the general rise in prices over time. As prices go up, a
+pound, a dollar or a yen buys less. A salary of GBP 20,000 went much
+further in 1990 than it does now.
 
-`inflateR` has the price indices built in, back to 1960 for most of the
-currencies. They come from the [World
-Bank](https://datatopics.worldbank.org/world-development-indicators/),
-and from the Office for National Statistics for the UK. The package
-works offline and doesn’t need a key.
+So before you compare amounts from different years, you need to convert
+them into the money of one year. People do this with wages, house
+prices, government budgets and the cost of old projects. Each currency
+has to be converted with its own figures, because prices rise faster in
+some countries than in others.
 
 ## How is this different from what already exists?
 
-[priceR](https://CRAN.R-project.org/package=priceR) also adjusts prices
-with World Bank data. It downloads the data when you call it, so it
-covers more countries, and its answers can change as the World Bank
-revises its figures. [WDI](https://CRAN.R-project.org/package=WDI)
-downloads any World Bank series, and leaves the sums to you.
+There are good R packages in this area already.
+[priceR](https://CRAN.R-project.org/package=priceR) adjusts prices for
+many countries, and downloads World Bank data when you use it.
+[WDI](https://CRAN.R-project.org/package=WDI) downloads any World Bank
+series, inflation included, and you do the calculation yourself.
 
-`inflateR` covers fewer currencies and does one job. The data come with
-the package, it depends on no other package, and it offers two measures
-of prices: one for household spending and one for the whole economy.
+We thought there was a gap for something simpler, so we built
+`inflateR`. You give it an amount, a year and a currency, and get the
+answer in one line. The price data are already in the package, so it
+works offline and you don’t need a key. It doesn’t rely on any other
+package, so it is quick to install and there is little that can break.
+
+The data come from the [World
+Bank](https://datatopics.worldbank.org/world-development-indicators/),
+and for the UK from the Office for National Statistics and HM Treasury.
+They cover 13 currencies, back to 1960 for most of them. You can adjust
+by consumer prices, for things that households buy, or by the GDP
+deflator, for things like government spending.
 
 ## Installation
 
