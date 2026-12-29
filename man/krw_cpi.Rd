@@ -22,4 +22,7 @@ Annual Consumer Price Index for South Korea, sourced from the
 World Bank Development Indicators (indicator: FP.CPI.TOTL).
 Rescaled so that 2020 = 100.
 }
+\details{
+South Korea used the hwan until June 1962. Divide amounts in hwan by 10 first.
+}
 \keyword{datasets}

@@ -1,17 +1,26 @@
-# Fetch official CPI and GDP deflator data from the World Bank WDI API
-# and save as bundled .rda files
+# Builds the bundled CPI and GDP deflator series and saves them as .rda files.
 #
-# CPI indicator: FP.CPI.TOTL — Consumer Price Index (World Bank, base 2010 = 100)
-# GDP deflator indicator: NY.GDP.DEFL.ZS — GDP Deflator (World Bank, base 2015 = 100)
+# Most come from the World Bank's World Development Indicators:
+#   CPI           FP.CPI.TOTL     https://data.worldbank.org/indicator/FP.CPI.TOTL
+#   GDP deflator  NY.GDP.DEFL.ZS  https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS
 #
-# Source: World Bank Open Data
-#   https://data.worldbank.org/indicator/FP.CPI.TOTL
-#   https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS
+# The UK's do not. What the World Bank calls the UK's consumer price index is
+# the Retail Prices Index up to 1987 and CPIH after that. Its UK deflator joins
+# two sets of accounts with a jump of 8 per cent in 1995. So:
+#   CPI           Office for National Statistics, D7BT, and its modelled
+#                 estimates (JFDN) before 1988
+#   GDP deflator  HM Treasury, by calendar year
 #
 # Run this script to refresh the bundled data:
 #   Rscript data-raw/cpi_data.R
 #
-# Requires the WDI package: install.packages("WDI")
+# Needs the packages WDI, httr2, jsonlite and readxl. When the Treasury
+# publishes a new file, change hmt_file below:
+#   https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp
+
+hmt_file <- "https://assets.publishing.service.gov.uk/media/6ae32ab0a5c2f99e3a7b82e3/GDP_Deflators_Budget_October_2026_update.xlsx"
+ons_cpi <- "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7bt/mm23"
+ons_modelled <- "https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/consumerpriceinflationhistoricaldatauk1950to1988/1950to1988/publicationtablesdataset.xlsx"
 
 library(WDI)
 
@@ -111,9 +120,53 @@ extend_usd_from_bls <- function(df) {
   df
 }
 
+# ---- UK, from its own statistics office and Treasury -------------------------
+download <- function(url, ext) {
+  file <- tempfile(fileext = ext)
+  httr2::request(url) |>
+    httr2::req_user_agent("inflateR data-raw (https://github.com/charlescoverdale/inflateR)") |>
+    httr2::req_perform(path = file)
+  file
+}
+
+uk_cpi_from_ons <- function() {
+  lines <- readLines(download(ons_cpi, ".csv"))
+  stopifnot(any(grepl("CPI INDEX 00: ALL ITEMS 2015=100", lines, fixed = TRUE)))
+  annual <- utils::read.csv(text = grep('^"[0-9]{4}"', lines, value = TRUE), header = FALSE)
+  names(annual) <- c("year", "cpi")
+
+  # Monthly estimates, January 1949 to December 1988
+  old <- readxl::read_excel(download(ons_modelled, ".xlsx"), "Table 6", col_names = FALSE,
+                            .name_repair = "minimal")
+  stopifnot(old[[2]][5] == "JFDN")
+  old <- data.frame(year = as.integer(sub(".*([0-9]{4})$", "\\1", old[[1]][-(1:5)])),
+                    cpi = as.numeric(old[[2]][-(1:5)]))
+  stopifnot(!anyNA(old), all(table(old$year) == 12))
+  old <- stats::aggregate(cpi ~ year, old, mean)
+
+  # Joined at 1988, the year both have
+  link <- annual$cpi[annual$year == 1988] / old$cpi[old$year == 1988]
+  old$cpi <- old$cpi * link
+  df <- rbind(old[old$year >= 1960 & old$year < 1988, ], annual)
+  df <- df[df$year < end_year, ]
+  data.frame(year = as.integer(df$year), index = signif(100 * df$cpi / df$cpi[df$year == 2020], 8))
+}
+
+uk_deflator_from_hmt <- function() {
+  x <- readxl::read_excel(download(hmt_file, ".xlsx"), col_names = FALSE, .name_repair = "minimal")
+  # The calendar-year table is on the right. Its rows include forecasts.
+  col <- which(as.character(unlist(x[7, ])) == "Calendar year")
+  stopifnot(length(col) == 1, grepl("GDP deflator", x[[col + 1]][6]))
+  df <- data.frame(year = suppressWarnings(as.integer(x[[col]])),
+                   defl = suppressWarnings(as.numeric(x[[col + 1]])))
+  df <- df[!is.na(df$year) & !is.na(df$defl) & df$year >= 1960 & df$year < end_year, ]
+  data.frame(year = df$year, index = signif(100 * df$defl / df$defl[df$year == 2020], 8))
+}
+
 for (i in seq_len(nrow(country_map))) {
   obj_name <- paste0(country_map$prefix[i], "_cpi")
-  df <- process_country(raw_cpi, country_map$iso2c[i], country_map$currency[i])
+  df <- if (country_map$currency[i] == "GBP") uk_cpi_from_ons() else
+    process_country(raw_cpi, country_map$iso2c[i], country_map$currency[i])
   if (country_map$currency[i] == "USD") df <- extend_usd_from_bls(df)
   assign(obj_name, df)
   save(list = obj_name, file = paste0("data/", obj_name, ".rda"))
@@ -131,10 +184,20 @@ raw_def <- WDI(
 
 names(raw_def)[names(raw_def) == "NY.GDP.DEFL.ZS"] <- "index_2015"
 
+# Three of the World Bank's deflators join sets of accounts that do not fit
+# together. The OECD's (Economic Outlook, series PGDP) show no such step, and
+# agree with the World Bank's from the years below on, to within half a point a
+# year for Japan. In Switzerland the two differ by up to 10 points a year before
+# 1995. Leave the earlier years out rather than pass a step off as inflation.
+first_year <- c(JPY = 1970, CHF = 1995, NZD = 1970)
+
 for (i in seq_len(nrow(country_map))) {
   obj_name <- paste0(country_map$prefix[i], "_gdp_def")
-  df <- process_country(raw_def, country_map$iso2c[i], country_map$currency[i],
-                        col = "index_2015")
+  currency <- country_map$currency[i]
+  df <- if (currency == "GBP") uk_deflator_from_hmt() else
+    process_country(raw_def, country_map$iso2c[i], currency, col = "index_2015")
+  if (currency %in% names(first_year)) df <- df[df$year >= first_year[[currency]], ]
+  rownames(df) <- NULL
   assign(obj_name, df)
   save(list = obj_name, file = paste0("data/", obj_name, ".rda"))
 }

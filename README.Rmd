@@ -22,7 +22,7 @@ A salary of GBP 20,000 went much further in 1990 than it does now. Prices have r
 
 The sum itself is simple: multiply by the ratio of two price indices. Finding the indices is the slow part. Each country has its own statistics office, with its own base year and file format, and long series are often spliced from several shorter ones.
 
-The [World Bank](https://datatopics.worldbank.org/world-development-indicators/) publishes these figures for most countries in one format. `inflateR` has them built in, so a conversion takes one line, needs no internet connection or key, and gives the same answer each time you run it.
+The [World Bank](https://datatopics.worldbank.org/world-development-indicators/) publishes these figures for most countries in one format. `inflateR` has them built in, with the UK's own official series in place of the World Bank's, so a conversion takes one line, needs no internet connection or key, and gives the same answer each time you run it.
 
 ## How is this different from what already exists?
 
@@ -83,14 +83,14 @@ inflation_rate(1970, 1980, "GBP", annualise = TRUE)
 
 ```{r, include = FALSE}
 tot <- inflation_rate(1970, 1980, "GBP"); yr <- inflation_rate(1970, 1980, "GBP", annualise = TRUE)
-stopifnot(tot > 2.5, tot < 2.7)
+stopifnot(tot > 2.1, tot < 2.3)
 ```
 
-UK prices rose by `r round(100 * tot)` per cent in the 1970s, or `r sprintf("%.1f", 100 * yr)` per cent a year.
+UK prices rose by `r round(100 * tot)` per cent in the 1970s, or `r sprintf("%.1f", 100 * yr)` per cent a year. The UK had no CPI then: these are estimates by the Office for National Statistics (ONS) of what it would have been.
 
 ### 5. How do countries compare?
 
-```{r countries, fig.width = 7, fig.height = 4.2, fig.alt = "Line chart of what 100 units of each currency in 1970 would be by 2025 at consumer prices. By 2025 the United Kingdom reaches about 1,640, the United States about 830, Germany about 430 and Switzerland about 320."}
+```{r countries, message = FALSE, fig.width = 7, fig.height = 4.2, fig.alt = "Line chart of what 100 units of each currency in 1970 would be by 2025 at consumer prices. By 2025 the United Kingdom reaches about 1,370, the United States about 830, Germany about 430 and Switzerland about 320."}
 year <- 1970:2025
 worth <- function(currency) {
   sapply(year, function(y) adjust_inflation(100, 1970, currency, to_year = y))
@@ -101,14 +101,14 @@ colour <- c("#1f4e79", "#c0504d", "#7f7f7f", "#e0a030")
 
 par(mar = c(3, 4.5, 2.5, 6.5), las = 1, bty = "l")
 matplot(year, prices, type = "l", lty = 1, lwd = 2, col = colour,
-        ylim = c(0, 1800), xaxs = "i", yaxs = "i", xlab = "", ylab = "1970 = 100")
+        ylim = c(0, 1500), xaxs = "i", yaxs = "i", xlab = "", ylab = "1970 = 100")
 text(2026, unlist(prices[nrow(prices), ]), names(prices), col = colour, adj = 0, xpd = TRUE)
 title("Consumer prices since 1970", adj = 0, font.main = 1)
 ```
 
 ```{r, include = FALSE}
 last <- unlist(prices[nrow(prices), ])
-stopifnot(abs(last - c(1640, 829, 433, 317)) < 1, max(prices) < 1800)
+stopifnot(abs(last - c(1375, 829, 433, 317)) < 1, max(prices) < 1500)
 ```
 
 What cost GBP 100 in 1970 cost about GBP `r n(round(last[["UK"]], -1))` in 2025. In Switzerland, prices rose about threefold.
@@ -136,17 +136,20 @@ The currencies are GBP, USD, EUR, AUD, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL an
 ### Good to know
 
 - **Which measure?** Use the CPI for wages, rents and shopping. Use the GDP deflator for GDP, public spending and investment.
-- **The euro uses German prices.** The World Bank has no price index for the euro area, only growth rates. German prices have risen less than the area's: EUR 100 from 1999 is EUR `r round(adjust_inflation(100, 1999, "EUR"))` in 2025 here, and EUR 173 on [Eurostat's index](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table) for the euro area.
+- **UK prices are the CPI**, from the ONS. Before 1988 they are the ONS's own estimates. The World Bank's series for the UK is not the CPI: it is the RPI up to 1987 and the CPIH after that.
+- **The euro uses German prices.** The World Bank has no price index for the euro area, only growth rates. EUR 100 from 1999 is EUR `r round(adjust_inflation(100, 1999, "EUR"))` in 2025 here, by Germany's own index. On [Eurostat's index](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table), which is made the same way in every country, it is EUR 170 for Germany and EUR 173 for the euro area.
 - **US prices for 2025** are built from the Bureau of Labor Statistics' average for that year. The World Bank has none, because no prices were collected in October 2025.
-- **Brazil** is in reais throughout. Amounts from before July 1994 were in earlier currencies, so convert them to reais first.
-- **Later start:** consumer prices for China begin in 1986, and for Brazil in 1980.
+- **Old money.** Amounts are in today's currency for every year. Germany used marks before the euro (1 euro is 1.95583 marks), Australia pounds until 1966 and New Zealand until 1967 (1 pound is 2 dollars), South Korea the hwan until 1962 (1 won is 10 hwan), and Brazil several currencies until 1994. Convert first. The package reminds you once per session.
+- **Later start:** consumer prices for China begin in 1986, and for Brazil in 1980. The deflators for Japan and New Zealand begin in 1970, and Switzerland's in 1995, because the World Bank's earlier figures don't fit the later ones.
+- **Financial years.** The deflators for Australia (years to June) and India (years from April) are not for calendar years.
 - **Other calculators may differ slightly.** These are averages for a whole year. Some calculators compare single months.
 
 ## Academic references
 
-- World Bank. [World Development Indicators](https://datatopics.worldbank.org/world-development-indicators/). The source of the data: [consumer price index](https://data.worldbank.org/indicator/FP.CPI.TOTL) and [GDP deflator](https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS).
+- World Bank. [World Development Indicators](https://datatopics.worldbank.org/world-development-indicators/). The source of the data for every country but the UK: [consumer price index](https://data.worldbank.org/indicator/FP.CPI.TOTL) and [GDP deflator](https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS).
 - Graf, B. (2020). *Consumer Price Index Manual, 2020: Concepts and Methods*. International Monetary Fund. [doi:10.5089/9781484354841.069](https://doi.org/10.5089/9781484354841.069). How statistical offices measure consumer prices.
-- HM Treasury. [GDP deflators at market prices, and money GDP](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp). The official UK deflators, by financial and by calendar year. Use these for UK government work.
+- HM Treasury. [GDP deflators at market prices, and money GDP](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp). The source of the UK deflator, which is the one by calendar year. For UK government work, take the one by financial year from there.
+- Office for National Statistics. [CPI index, all items](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23) and [Consumer price inflation, historical data, UK, 1950 to 1988](https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceinflationhistoricaldatauk1950to1988). The source of UK consumer prices.
 
 ## Related packages
 
@@ -160,7 +163,7 @@ The currencies are GBP, USD, EUR, AUD, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL an
 
 ## Licence
 
-The package is under the MIT licence. World Bank data are under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/).
+The package is under the MIT licence. World Bank data are under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/). The UK figures contain public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
 Please report problems at [GitHub Issues](https://github.com/charlescoverdale/inflateR/issues).
 

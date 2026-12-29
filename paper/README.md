@@ -5,6 +5,8 @@
 please do not cite it or rely on it. The package's README and help pages describe
 what the package does now.
 
+Every page of the PDF files is stamped "withdrawn".
+
 Known faults in `rj_submit/inflateR.Rmd` and `slides/slides.qmd`:
 
 - They say the World Bank turns national price indices into one consistent panel.
@@ -16,6 +18,9 @@ Known faults in `rj_submit/inflateR.Rmd` and `slides/slides.qmd`:
 - They name the data sets `cpi_data` and `deflator_data`, which do not exist. The
   data are `uk_cpi`, `uk_gdp_def` and so on.
 - They call 1970 to 2025 the full sample. The data start in 1960.
+- They call the UK series the CPI. It was the World Bank's, which is the RPI up to
+  1987 and the CPIH after that. The finding that median pay in 2025 was back where
+  it was in 2008 rests on this. With the CPI it was still 2 per cent lower.
 - The letter to the editor describes a case study of wages from 1980 to 2024. The
   paper has one from 1997 to 2025.
 - The QR code on the last slide opens this withdrawn paper.

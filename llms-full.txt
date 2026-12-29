@@ -1,6 +1,6 @@
 # inflateR: full API reference
 
-> Convert historical monetary values into their present-day equivalents using bundled CPI (Consumer Price Index) and GDP deflator data sourced from the World Bank Development Indicators.
+> Convert historical monetary values into their present-day equivalents using bundled CPI (Consumer Price Index) and GDP deflator data from the World Bank's World Development Indicators and, for the United Kingdom, from the Office for National Statistics and HM Treasury.
 
 - Version: 0.2.1.9000
 - Install: `install.packages("inflateR")`
@@ -17,7 +17,7 @@ function with its signature, arguments, return value, and example.
 
 **Adjust a historical monetary value for inflation**
 
-Converts an amount from a historical year into its equivalent value in a target year, using bundled CPI data sourced from the World Bank Development Indicators. Supports GBP, AUD, USD, EUR, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL, and NOK.
+Converts an amount from a historical year into its equivalent value in a target year, using bundled CPI data: from the Office for National Statistics for the UK, and from the World Bank's World Development Indicators for the other 12 currencies.
 
 **Usage**
 
@@ -56,7 +56,7 @@ adjust_inflation(100, 2000, "USD", to_year = 2020, round = NULL)
 
 **Adjust a monetary value using a GDP deflator**
 
-Converts an amount between two years using GDP deflator data sourced from the World Bank Development Indicators (indicator: NY.GDP.DEFL.ZS). Suitable for adjusting GDP figures, government expenditure, and other macroeconomic aggregates. For adjusting personal or consumer values (wages, prices of goods), use `adjust_inflation` which uses CPI instead.
+Converts an amount between two years using bundled GDP deflators: from HM Treasury for the UK, and from the World Bank's World Development Indicators for the other 12 currencies. Suitable for adjusting GDP figures, government expenditure, and other macroeconomic aggregates. For adjusting personal or consumer values (wages, prices of goods), use `adjust_inflation` which uses CPI instead.
 
 **Usage**
 
@@ -92,7 +92,7 @@ adjust_real(1000000, 2000, "USD", to_year = 2020)
 
 **Convert a value to its historical equivalent using a GDP deflator**
 
-Takes a monetary amount from a recent year and returns what it would have been worth in a specified historical year, using GDP deflator data sourced from the World Bank Development Indicators (indicator: NY.GDP.DEFL.ZS). This is the inverse of `adjust_real`.
+Takes a monetary amount from a recent year and returns what it would have been worth in a specified historical year, using bundled GDP deflators: from HM Treasury for the UK, and from the World Bank's World Development Indicators for the other 12 currencies. This is the inverse of `adjust_real`.
 
 **Usage**
 
@@ -128,7 +128,7 @@ historical_real(1e12, 2000, "USD", from_year = 2020)
 
 **Convert a present-day value to its historical equivalent**
 
-Takes a monetary amount from a recent year and returns what it would have been worth in a specified historical year, using bundled CPI data sourced from the World Bank Development Indicators. Supports GBP, AUD, USD, EUR, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL, and NOK.
+Takes a monetary amount from a recent year and returns what it would have been worth in a specified historical year, using bundled CPI data: from the Office for National Statistics for the UK, and from the World Bank's World Development Indicators for the other 12 currencies.
 
 **Usage**
 
@@ -164,7 +164,7 @@ historical_value(500, 1980, "USD", from_year = 2020)
 
 **Calculate the inflation rate between two years**
 
-Returns the cumulative or annualised inflation rate between two years, using bundled CPI data sourced from the World Bank Development Indicators.
+Returns the cumulative or annualised inflation rate between two years, using bundled CPI data: from the Office for National Statistics for the UK, and from the World Bank's World Development Indicators for the other 12 currencies.
 
 **Usage**
 

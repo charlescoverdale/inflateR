@@ -1,9 +1,13 @@
 #' Adjust a historical monetary value for inflation
 #'
 #' Converts an amount from a historical year into its equivalent value in a
-#' target year, using bundled CPI data sourced from the World Bank Development
-#' Indicators. Supports GBP, AUD, USD, EUR, CAD, JPY, CNY, CHF, NZD, INR,
-#' KRW, BRL, and NOK.
+#' target year, using bundled CPI data: from the Office for National Statistics
+#' for the UK, and from the World Bank's World Development Indicators for the
+#' other 12 currencies.
+#'
+#' Amounts are in the currency named, for every year. Germany, Australia, New
+#' Zealand, South Korea and Brazil had other money for some of the years covered.
+#' The function says so, once per session, with the rate to convert at.
 #'
 #' @param amount Numeric (scalar or vector). The original monetary amount(s).
 #' @param from_year Integer. The year the amount is from.
@@ -21,6 +25,7 @@
 #'
 #' @return A numeric value (or vector) representing the inflation-adjusted amount.
 #'
+#' @seealso [uk_cpi] and the other data sets for where each series comes from.
 #' @examples
 #' # What is GBP 12 from 1963 worth today?
 #' adjust_inflation(12, 1963, "GBP")

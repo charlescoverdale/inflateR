@@ -22,4 +22,8 @@ Annual GDP deflator for Germany, used as a proxy for the Euro (EUR).
 Sourced from the World Bank Development Indicators (indicator: NY.GDP.DEFL.ZS).
 Rescaled so that 2020 = 100.
 }
+\details{
+The years before 1999 are in euros too, at 1 euro = 1.95583 marks. Divide
+amounts in marks by that first.
+}
 \keyword{datasets}

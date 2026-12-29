@@ -1,7 +1,9 @@
 #' Calculate the inflation rate between two years
 #'
 #' Returns the cumulative or annualised inflation rate between two years,
-#' using bundled CPI data sourced from the World Bank Development Indicators.
+#' using bundled CPI data: from the Office for National Statistics for the UK,
+#' and from the World Bank's World Development Indicators for the other 12
+#' currencies.
 #'
 #' @param from_year Integer. The starting year.
 #' @param to_year Integer. The ending year. Defaults to the latest available

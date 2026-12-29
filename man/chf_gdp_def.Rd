@@ -3,9 +3,9 @@
 \docType{data}
 \name{chf_gdp_def}
 \alias{chf_gdp_def}
-\title{Swiss GDP Deflator Data (1960-2025)}
+\title{Swiss GDP Deflator Data (1995-2025)}
 \format{
-A data frame with 66 rows and 2 columns:
+A data frame with 31 rows and 2 columns:
 \describe{
 \item{year}{Calendar year (integer)}
 \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
@@ -20,5 +20,10 @@ chf_gdp_def
 \description{
 Annual GDP deflator for Switzerland, sourced from the World Bank
 Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
+}
+\details{
+The World Bank's series starts in 1960, but differs from the OECD's by up to
+10 points a year before 1995. For 1975 one has a fall of 3 percent and the
+other a rise of 7. So the earlier years are left out.
 }
 \keyword{datasets}

@@ -84,6 +84,29 @@ get_index_data <- function(currency, type = c("cpi", "deflator")) {
   }
 }
 
+# Currencies that replaced another one within the years covered
+.old_money <- list(
+  EUR = list(until = 1998, was = "Germany used marks before the euro. 1 euro is 1.95583 marks."),
+  AUD = list(until = 1966, was = "Australia used pounds until February 1966. 1 pound is 2 dollars."),
+  NZD = list(until = 1967, was = "New Zealand used pounds until July 1967. 1 pound is 2 dollars."),
+  KRW = list(until = 1962, was = "South Korea used the hwan until June 1962. 1 won is 10 hwan."),
+  BRL = list(until = 1994, was = "Brazil had other currencies until July 1994. See ?brl_cpi.")
+)
+.told <- new.env(parent = emptyenv())
+
+#' Say once per session that old amounts must be in today's currency
+#' @noRd
+note_old_money <- function(currency, years) {
+  old <- .old_money[[currency]]
+  years <- suppressWarnings(as.numeric(years))
+  if (is.null(old) || !any(years <= old$until, na.rm = TRUE) || isTRUE(.told[[currency]])) {
+    return(invisible())
+  }
+  .told[[currency]] <- TRUE
+  message("Amounts are in ", currency, " for every year. ", old$was,
+          "\nThis message is shown once per session.")
+}
+
 #' Compute inflation/deflator adjustment
 #' @param amount Numeric (scalar or vector). The monetary amount(s).
 #' @param index_data Data frame with `year` and `index` columns.
@@ -98,6 +121,7 @@ compute_adjustment <- function(amount, index_data, from_year, to_year, currency)
   }
   check_year(from_year, "from_year", index_data, currency)
   check_year(to_year, "to_year", index_data, currency)
+  note_old_money(currency, c(from_year, to_year))
 
   index_from <- index_data$index[index_data$year == from_year]
   index_to   <- index_data$index[index_data$year == to_year]

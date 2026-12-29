@@ -21,4 +21,7 @@ krw_gdp_def
 Annual GDP deflator for South Korea, sourced from the World Bank
 Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
 }
+\details{
+South Korea used the hwan until June 1962. Divide amounts in hwan by 10 first.
+}
 \keyword{datasets}

@@ -22,4 +22,8 @@ Annual Consumer Price Index for New Zealand, sourced from the
 World Bank Development Indicators (indicator: FP.CPI.TOTL).
 Rescaled so that 2020 = 100.
 }
+\details{
+New Zealand used pounds until July 1967. Multiply amounts in pounds by 2
+first.
+}
 \keyword{datasets}

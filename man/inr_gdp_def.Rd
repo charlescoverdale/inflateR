@@ -7,7 +7,8 @@
 \format{
 A data frame with 66 rows and 2 columns:
 \describe{
-\item{year}{Calendar year (integer)}
+\item{year}{Financial year (integer). 2009 is April 2009 to March 2010. The
+CPI is by calendar year.}
 \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
 }
 }

@@ -30,9 +30,14 @@ A numeric value (or vector) representing the inflation-adjusted amount.
 }
 \description{
 Converts an amount from a historical year into its equivalent value in a
-target year, using bundled CPI data sourced from the World Bank Development
-Indicators. Supports GBP, AUD, USD, EUR, CAD, JPY, CNY, CHF, NZD, INR,
-KRW, BRL, and NOK.
+target year, using bundled CPI data: from the Office for National Statistics
+for the UK, and from the World Bank's World Development Indicators for the
+other 12 currencies.
+}
+\details{
+Amounts are in the currency named, for every year. Germany, Australia, New
+Zealand, South Korea and Brazil had other money for some of the years covered.
+The function says so, once per session, with the rate to convert at.
 }
 \examples{
 # What is GBP 12 from 1963 worth today?
@@ -46,6 +51,8 @@ adjust_inflation(100, 2000, "USD", to_year = 2020, round = NULL)
 
 }
 \seealso{
+\link{uk_cpi} and the other data sets for where each series comes from.
+
 Other CPI adjustment:
 \code{\link[=historical_value]{historical_value()}}
 }

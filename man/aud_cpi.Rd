@@ -22,4 +22,8 @@ Annual Consumer Price Index for Australia, sourced from the
 World Bank Development Indicators (indicator: FP.CPI.TOTL).
 Rescaled so that 2020 = 100.
 }
+\details{
+Australia used pounds until February 1966. Multiply amounts in pounds by 2
+first.
+}
 \keyword{datasets}

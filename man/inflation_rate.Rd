@@ -29,7 +29,9 @@ year.
 }
 \description{
 Returns the cumulative or annualised inflation rate between two years,
-using bundled CPI data sourced from the World Bank Development Indicators.
+using bundled CPI data: from the Office for National Statistics for the UK,
+and from the World Bank's World Development Indicators for the other 12
+currencies.
 }
 \examples{
 # Cumulative US inflation from 2000 to 2020

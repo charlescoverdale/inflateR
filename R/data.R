@@ -1,15 +1,23 @@
 #' UK CPI Data (1960-2025)
 #'
-#' Annual Consumer Price Index for the United Kingdom, sourced from the
-#' World Bank Development Indicators (indicator: FP.CPI.TOTL).
-#' Rescaled so that 2020 = 100.
+#' Annual Consumer Prices Index (CPI) for the United Kingdom, from the Office
+#' for National Statistics (ONS, series D7BT). There was no CPI before 1988, so
+#' earlier years are averages of the monthly estimates that the ONS has modelled
+#' (series JFDN), joined at 1988. Rescaled so that 2020 = 100.
+#'
+#' This is the one CPI in the package that is not from the World Bank. What the
+#' World Bank calls the UK's consumer price index is the Retail Prices Index
+#' (RPI) up to 1987 and the CPI with owner occupiers' housing costs (CPIH) after
+#' that.
 #'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{
 #'   \item{year}{Calendar year (integer)}
 #'   \item{index}{CPI index value (numeric, base 2020 = 100)}
 #' }
-#' @source World Bank Open Data \url{https://data.worldbank.org/indicator/FP.CPI.TOTL}
+#' @source Office for National Statistics,
+#'   \url{https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23} and
+#'   \url{https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceinflationhistoricaldatauk1950to1988}
 "uk_cpi"
 
 #' Australian CPI Data (1960-2025)
@@ -17,6 +25,9 @@
 #' Annual Consumer Price Index for Australia, sourced from the
 #' World Bank Development Indicators (indicator: FP.CPI.TOTL).
 #' Rescaled so that 2020 = 100.
+#'
+#' Australia used pounds until February 1966. Multiply amounts in pounds by 2
+#' first.
 #'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{
@@ -58,6 +69,9 @@
 #' Note: For the Euro area WDI has annual growth rates but no index. Germany is
 #' used as a proxy as it is the largest Eurozone economy and was the monetary
 #' anchor (Deutsche Mark) prior to the Euro's introduction in 1999.
+#'
+#' The years before 1999 are in euros too, at 1 euro = 1.95583 marks. Divide
+#' amounts in marks by that first.
 #'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{
@@ -127,8 +141,13 @@
 
 #' UK GDP Deflator Data (1960-2025)
 #'
-#' Annual GDP deflator for the United Kingdom, sourced from the World Bank
-#' Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
+#' Annual GDP deflator for the United Kingdom by calendar year, from HM Treasury
+#' (published with the Budget of 28 October 2026). Rescaled so that 2020 = 100.
+#' The Treasury's file also has the deflators by financial year.
+#'
+#' It is not from the World Bank, whose UK series joins two sets of accounts and
+#' rises by 10 percent in 1995. The Treasury has 2.6 percent for that year.
+#'
 #' Use for adjusting macroeconomic aggregates (GDP, government spending, investment).
 #' For consumer values, use \code{uk_cpi} instead.
 #'
@@ -137,7 +156,7 @@
 #'   \item{year}{Calendar year (integer)}
 #'   \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
 #' }
-#' @source World Bank Open Data \url{https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS}
+#' @source HM Treasury, \url{https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp}
 "uk_gdp_def"
 
 #' Australian GDP Deflator Data (1960-2025)
@@ -145,9 +164,13 @@
 #' Annual GDP deflator for Australia, sourced from the World Bank
 #' Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
 #'
+#' Australia used pounds until February 1966. Multiply amounts in pounds by 2
+#' first.
+#'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{
-#'   \item{year}{Calendar year (integer)}
+#'   \item{year}{Financial year (integer). 2009 is July 2008 to June 2009. The
+#'     CPI is by calendar year.}
 #'   \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
 #' }
 #' @source World Bank Open Data \url{https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS}
@@ -172,6 +195,9 @@
 #' Sourced from the World Bank Development Indicators (indicator: NY.GDP.DEFL.ZS).
 #' Rescaled so that 2020 = 100.
 #'
+#' The years before 1999 are in euros too, at 1 euro = 1.95583 marks. Divide
+#' amounts in marks by that first.
+#'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{
 #'   \item{year}{Calendar year (integer)}
@@ -193,12 +219,16 @@
 #' @source World Bank Open Data \url{https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS}
 "cad_gdp_def"
 
-#' Japanese GDP Deflator Data (1960-2025)
+#' Japanese GDP Deflator Data (1970-2025)
 #'
 #' Annual GDP deflator for Japan, sourced from the World Bank
 #' Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
 #'
-#' @format A data frame with 66 rows and 2 columns:
+#' The World Bank's series starts in 1960, but joins two sets of accounts at 1970
+#' and rises by 17 percent that year. The OECD has 7 percent. So the years
+#' before 1970 are left out.
+#'
+#' @format A data frame with 56 rows and 2 columns:
 #' \describe{
 #'   \item{year}{Calendar year (integer)}
 #'   \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
@@ -219,12 +249,16 @@
 #' @source World Bank Open Data \url{https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS}
 "cny_gdp_def"
 
-#' Swiss GDP Deflator Data (1960-2025)
+#' Swiss GDP Deflator Data (1995-2025)
 #'
 #' Annual GDP deflator for Switzerland, sourced from the World Bank
 #' Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
 #'
-#' @format A data frame with 66 rows and 2 columns:
+#' The World Bank's series starts in 1960, but differs from the OECD's by up to
+#' 10 points a year before 1995. For 1975 one has a fall of 3 percent and the
+#' other a rise of 7. So the earlier years are left out.
+#'
+#' @format A data frame with 31 rows and 2 columns:
 #' \describe{
 #'   \item{year}{Calendar year (integer)}
 #'   \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
@@ -240,6 +274,9 @@
 #' World Bank Development Indicators (indicator: FP.CPI.TOTL).
 #' Rescaled so that 2020 = 100.
 #'
+#' New Zealand used pounds until July 1967. Multiply amounts in pounds by 2
+#' first.
+#'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{
 #'   \item{year}{Calendar year (integer)}
@@ -248,12 +285,16 @@
 #' @source World Bank Open Data \url{https://data.worldbank.org/indicator/FP.CPI.TOTL}
 "nzd_cpi"
 
-#' New Zealand GDP Deflator Data (1960-2025)
+#' New Zealand GDP Deflator Data (1970-2025)
 #'
 #' Annual GDP deflator for New Zealand, sourced from the World Bank
 #' Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
 #'
-#' @format A data frame with 66 rows and 2 columns:
+#' The World Bank's series starts in 1960, but rises by 13 percent in 1970, where
+#' the OECD has 8 percent. So the years before 1970 are left out. The two also
+#' differ in 1986 (17 and 25 percent).
+#'
+#' @format A data frame with 56 rows and 2 columns:
 #' \describe{
 #'   \item{year}{Calendar year (integer)}
 #'   \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
@@ -268,6 +309,9 @@
 #' Annual Consumer Price Index for India, sourced from the
 #' World Bank Development Indicators (indicator: FP.CPI.TOTL).
 #' Rescaled so that 2020 = 100.
+#'
+#' India changed its main index. This follows the index for industrial workers up
+#' to 2011, and another index after that.
 #'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{
@@ -284,7 +328,8 @@
 #'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{
-#'   \item{year}{Calendar year (integer)}
+#'   \item{year}{Financial year (integer). 2009 is April 2009 to March 2010. The
+#'     CPI is by calendar year.}
 #'   \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
 #' }
 #' @source World Bank Open Data \url{https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS}
@@ -298,6 +343,8 @@
 #' World Bank Development Indicators (indicator: FP.CPI.TOTL).
 #' Rescaled so that 2020 = 100.
 #'
+#' South Korea used the hwan until June 1962. Divide amounts in hwan by 10 first.
+#'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{
 #'   \item{year}{Calendar year (integer)}
@@ -310,6 +357,8 @@
 #'
 #' Annual GDP deflator for South Korea, sourced from the World Bank
 #' Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
+#'
+#' South Korea used the hwan until June 1962. Divide amounts in hwan by 10 first.
 #'
 #' @format A data frame with 66 rows and 2 columns:
 #' \describe{

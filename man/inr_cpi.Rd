@@ -22,4 +22,8 @@ Annual Consumer Price Index for India, sourced from the
 World Bank Development Indicators (indicator: FP.CPI.TOTL).
 Rescaled so that 2020 = 100.
 }
+\details{
+India changed its main index. This follows the index for industrial workers up
+to 2011, and another index after that.
+}
 \keyword{datasets}

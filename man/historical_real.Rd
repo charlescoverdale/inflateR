@@ -31,14 +31,24 @@ amount.
 }
 \description{
 Takes a monetary amount from a recent year and returns what it would have
-been worth in a specified historical year, using GDP deflator data sourced
-from the World Bank Development Indicators (indicator: NY.GDP.DEFL.ZS).
+been worth in a specified historical year, using bundled GDP deflators: from
+HM Treasury for the UK, and from the World Bank's World Development Indicators
+for the other 12 currencies.
 This is the inverse of \code{\link{adjust_real}}.
 }
 \details{
 For converting consumer or personal values, use
 \code{\link{historical_value}} which uses CPI instead.
 }
+\section{Years}{
+
+The deflators for Australia and India are by financial year: 2009 is July 2008
+to June 2009 for Australia, and April 2009 to March 2010 for India. Those for
+Japan and New Zealand start in 1970 and Switzerland's in 1995, because the
+World Bank's earlier figures do not fit the later ones. See \link{jpy_gdp_def},
+\link{nzd_gdp_def} and \link{chf_gdp_def}.
+}
+
 \examples{
 # What would GBP 2 trillion today have been in 1990 prices?
 historical_real(2e12, 1990, "GBP")

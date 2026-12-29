@@ -3,9 +3,9 @@
 \docType{data}
 \name{nzd_gdp_def}
 \alias{nzd_gdp_def}
-\title{New Zealand GDP Deflator Data (1960-2025)}
+\title{New Zealand GDP Deflator Data (1970-2025)}
 \format{
-A data frame with 66 rows and 2 columns:
+A data frame with 56 rows and 2 columns:
 \describe{
 \item{year}{Calendar year (integer)}
 \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
@@ -20,5 +20,10 @@ nzd_gdp_def
 \description{
 Annual GDP deflator for New Zealand, sourced from the World Bank
 Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
+}
+\details{
+The World Bank's series starts in 1960, but rises by 13 percent in 1970, where
+the OECD has 8 percent. So the years before 1970 are left out. The two also
+differ in 1986 (17 and 25 percent).
 }
 \keyword{datasets}

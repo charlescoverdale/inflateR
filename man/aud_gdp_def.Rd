@@ -7,7 +7,8 @@
 \format{
 A data frame with 66 rows and 2 columns:
 \describe{
-\item{year}{Calendar year (integer)}
+\item{year}{Financial year (integer). 2009 is July 2008 to June 2009. The
+CPI is by calendar year.}
 \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
 }
 }
@@ -20,5 +21,9 @@ aud_gdp_def
 \description{
 Annual GDP deflator for Australia, sourced from the World Bank
 Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
+}
+\details{
+Australia used pounds until February 1966. Multiply amounts in pounds by 2
+first.
 }
 \keyword{datasets}

@@ -31,9 +31,13 @@ amount.
 }
 \description{
 Takes a monetary amount from a recent year and returns what it would have
-been worth in a specified historical year, using bundled CPI data sourced
-from the World Bank Development Indicators. Supports GBP, AUD, USD, EUR,
-CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL, and NOK.
+been worth in a specified historical year, using bundled CPI data: from the
+Office for National Statistics for the UK, and from the World Bank's World
+Development Indicators for the other 12 currencies.
+}
+\details{
+The answer is in the currency named, also for years in which the country had
+other money: see \code{\link[=adjust_inflation]{adjust_inflation()}}.
 }
 \examples{
 # What would GBP 100 today have been worth in 1963?

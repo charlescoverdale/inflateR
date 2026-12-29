@@ -1,10 +1,9 @@
 test_that("conversions equal the World Bank's own figures", {
   # Read from the World Bank's API on 28 December 2026 (WDI of 16 December 2026)
-  uk <- c(9.33470270020344, 153.134825226558)      # FP.CPI.TOTL, 1970 and 2025
-  de <- c(31.8027021959781, 137.797658505945)      # the same, Germany
+  de <- c(31.8027021959781, 137.797658505945)      # FP.CPI.TOTL, 1970 and 2025
   us <- c(56.2781904379181, 122.361624831936)      # NY.GDP.DEFL.ZS, 1990 and 2025
   same <- function(x, y) expect_equal(x / y, 1, tolerance = 1e-7)
-  same(adjust_inflation(250, 1970, "GBP", 2025, round = NULL), 250 * uk[2] / uk[1])
+  same(adjust_inflation(250, 1970, "EUR", 2025, round = NULL), 250 * de[2] / de[1])
   same(historical_value(250, 1970, "EUR", 2025, round = NULL), 250 * de[1] / de[2])
   same(adjust_real(250, 1990, "USD", 2025, round = NULL), 250 * us[2] / us[1])
   same(historical_real(250, 1990, "USD", 2025, round = NULL), 250 * us[1] / us[2])
