@@ -20,6 +20,10 @@
 
   Every earlier version has the fault.
 
+  The official CPI starts in 1996, and the ONS estimated the years
+  before it. The help says so now, and why inflation for a single year
+  can differ by 0.1 percentage points from the ONS headline.
+
 - **The UK GDP deflator jumped by 10% in 1995**, where the World Bank
   joins two sets of accounts. It is now HM Treasury’s series by calendar
   year, which has 2.6% for that year. **Results change:** GBP 100 of

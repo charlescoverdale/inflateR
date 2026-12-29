@@ -41,6 +41,13 @@ A numeric value representing the inflation rate as a proportion (e.g.
 going back in time, so it is negative where prices rose. The annualised
 rate is still the rise per year.
 
+## Details
+
+UK inflation for a single year can differ by 0.1 percentage points from
+the ONS's headline (series D7G7). The ONS works it out before it rounds
+the index to one decimal place. For 2024 it is 2.6 per cent here and 2.5
+from the ONS.
+
 ## Examples
 
 ``` r
