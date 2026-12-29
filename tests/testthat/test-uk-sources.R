@@ -12,6 +12,17 @@ test_that("UK consumer prices are the CPI, not the RPI or the CPIH", {
   expect_equal(uk_cpi$year, 1960:2025)
 })
 
+test_that("UK inflation for a single year is within 0.1 of the ONS headline", {
+  # The help and README say so. ONS series D7G7 for 1989 to 2025, release of 16
+  # December 2026. The ONS works its rates out before it rounds the index.
+  ons <- c(5.2, 7.0, 7.5, 4.2, 2.5, 2.0, 2.6, 2.4, 1.8, 1.6, 1.3, 0.8, 1.2,
+           1.3, 1.4, 1.3, 2.1, 2.3, 2.3, 3.6, 2.2, 3.3, 4.5, 2.8, 2.6, 1.5,
+           0.0, 0.7, 2.7, 2.5, 1.8, 0.9, 2.6, 9.1, 7.3, 2.5, 3.4)
+  here <- round(100 * vapply(1989:2025, function(y) inflation_rate(y - 1, y, "GBP"), 0), 1)
+  expect_lte(max(abs(here - ons)), 0.1 + 1e-9)
+  expect_equal(c(here[36], ons[36]), c(2.6, 2.5))
+})
+
 test_that("the UK deflator is the Treasury's and has no jump in 1995", {
   expect_equal(adjust_real(48.0191, 1994, "GBP", 1995), 49.27, tolerance = 1e-3)
   growth <- diff(uk_gdp_def$index) / utils::head(uk_gdp_def$index, -1)

@@ -5,6 +5,10 @@
 #' and from the World Bank's World Development Indicators for the other 12
 #' currencies.
 #'
+#' UK inflation for a single year can differ by 0.1 percentage points from the
+#' ONS's headline (series D7G7). The ONS works it out before it rounds the index to
+#' one decimal place. For 2024 it is 2.6 per cent here and 2.5 from the ONS.
+#'
 #' @param from_year Integer. The starting year.
 #' @param to_year Integer. The ending year. Defaults to the latest available
 #'   year in the data.

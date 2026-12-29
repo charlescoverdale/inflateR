@@ -156,9 +156,14 @@ KRW, BRL and NOK. Country names work too, such as `"Australia"` or
 
 - **Which measure?** Use the CPI for wages, rents and shopping. Use the
   GDP deflator for GDP, public spending and investment.
-- **UK prices are the CPI**, from the ONS. Before 1988 they are the
-  ONS’s own estimates. The World Bank’s series for the UK is not the
-  CPI: it is the RPI up to 1987 and the CPIH after that.
+- **UK prices are the CPI**, from the ONS. The official CPI starts in
+  1996, and the years before it are estimates that the ONS made later.
+  The World Bank’s series for the UK is not the CPI: it is the RPI up to
+  1987 and the CPIH after that.
+- **UK inflation for a single year** can differ by 0.1 percentage points
+  from the ONS headline, because the ONS works it out before it rounds
+  the index to one decimal place. For 2024 it is 2.6 per cent here and
+  2.5 from the ONS.
 - **The euro uses German prices.** The World Bank has no price index for
   the euro area, only growth rates. EUR 100 from 1999 is EUR 163 in 2025
   here, by Germany’s own index. On [Eurostat’s

@@ -33,6 +33,11 @@ using bundled CPI data: from the Office for National Statistics for the UK,
 and from the World Bank's World Development Indicators for the other 12
 currencies.
 }
+\details{
+UK inflation for a single year can differ by 0.1 percentage points from the
+ONS's headline (series D7G7). The ONS works it out before it rounds the index to
+one decimal place. For 2024 it is 2.6 per cent here and 2.5 from the ONS.
+}
 \examples{
 # Cumulative US inflation from 2000 to 2020
 inflation_rate(2000, 2020, "USD")

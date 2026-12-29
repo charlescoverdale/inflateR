@@ -5,7 +5,8 @@
 please do not cite it or rely on it. The package's README and help pages describe
 what the package does now.
 
-Every page of the PDF files is stamped "withdrawn".
+Every page of the paper, the slides and the letter to the editor is stamped
+"withdrawn" in the PDF files.
 
 Known faults in `rj_submit/inflateR.Rmd` and `slides/slides.qmd`:
 
