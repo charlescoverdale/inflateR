@@ -1,4 +1,4 @@
-# Japanese GDP Deflator Data (1960-2025)
+# Japanese GDP Deflator Data (1970-2025)
 
 Annual GDP deflator for Japan, sourced from the World Bank Development
 Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
@@ -11,7 +11,7 @@ jpy_gdp_def
 
 ## Format
 
-A data frame with 66 rows and 2 columns:
+A data frame with 56 rows and 2 columns:
 
 - year:
 
@@ -25,3 +25,9 @@ A data frame with 66 rows and 2 columns:
 
 World Bank Open Data
 <https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS>
+
+## Details
+
+The World Bank's series starts in 1960, but joins two sets of accounts
+at 1970 and rises by 17 percent that year. The OECD has 7 percent. So
+the years before 1970 are left out.

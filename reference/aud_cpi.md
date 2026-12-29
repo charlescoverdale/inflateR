@@ -25,3 +25,8 @@ A data frame with 66 rows and 2 columns:
 ## Source
 
 World Bank Open Data <https://data.worldbank.org/indicator/FP.CPI.TOTL>
+
+## Details
+
+Australia used pounds until February 1966. Multiply amounts in pounds by
+2 first.

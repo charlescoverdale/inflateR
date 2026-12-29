@@ -15,7 +15,8 @@ A data frame with 66 rows and 2 columns:
 
 - year:
 
-  Calendar year (integer)
+  Financial year (integer). 2009 is April 2009 to March 2010. The CPI is
+  by calendar year.
 
 - index:
 

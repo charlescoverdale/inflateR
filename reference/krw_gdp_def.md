@@ -26,3 +26,8 @@ A data frame with 66 rows and 2 columns:
 
 World Bank Open Data
 <https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS>
+
+## Details
+
+South Korea used the hwan until June 1962. Divide amounts in hwan by 10
+first.

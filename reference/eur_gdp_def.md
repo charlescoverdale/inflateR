@@ -26,3 +26,8 @@ A data frame with 66 rows and 2 columns:
 
 World Bank Open Data
 <https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS>
+
+## Details
+
+The years before 1999 are in euros too, at 1 euro = 1.95583 marks.
+Divide amounts in marks by that first.

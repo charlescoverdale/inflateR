@@ -2,6 +2,45 @@
 
 ## inflateR (development version)
 
+### UK prices: results change for every GBP amount
+
+- **`uk_cpi` was not the CPI.** The World Bank’s “consumer price index”
+  for the UK is the Retail Prices Index (RPI) up to 1987 and the CPIH,
+  which includes owner occupiers’ housing costs, after that. The package
+  passed it on as the CPI. It now has the CPI of the Office for National
+  Statistics, with its modelled estimates for the years before 1988.
+  **Results change:**
+
+  |                                     | Before | Now    |
+  |-------------------------------------|--------|--------|
+  | `inflation_rate(2021, 2022, "GBP")` | 7.9%   | 9.1%   |
+  | `inflation_rate(1970, 1980, "GBP")` | 261%   | 220%   |
+  | GBP 100 of 1970, in 2025            | 1,640  | 1,375  |
+  | GBP 20,000 of 1990, in 2025         | 50,129 | 49,517 |
+
+  Every earlier version has the fault.
+
+- **The UK GDP deflator jumped by 10% in 1995**, where the World Bank
+  joins two sets of accounts. It is now HM Treasury’s series by calendar
+  year, which has 2.6% for that year. **Results change:** GBP 100 of
+  1994 is GBP 208 in 2025, not GBP 227.
+
+- **The deflators for Japan, New Zealand and Switzerland start later.**
+  Japan’s rose by 17% in 1970 and New Zealand’s by 13%, where the OECD
+  has 7% and 8%. Switzerland’s differs from the OECD’s by up to 10
+  points a year before 1995. The years before 1970, 1970 and 1995 are
+  gone, and asking for them gives an error that says which years there
+  are.
+
+- The help said that the deflators for Australia and India are by
+  calendar year. They are by financial year: 2009 is July 2008 to June
+  2009 for Australia and April 2009 to March 2010 for India.
+
+- The functions say, once per session, when an amount is from a time
+  when the country had other money (Germany, Australia, New Zealand,
+  South Korea and Brazil), with the rate to convert at. Only the README
+  mentioned this, and only for Brazil.
+
 ### Bug fixes
 
 These came from an audit of every function and series against the World
@@ -53,10 +92,9 @@ Bank’s own figures.
 ### Data refresh
 
 Re-fetched from the World Bank (WDI updated 16 December 2026). **Results
-change** where it has revised GDP deflators. The largest changes are UK
-0.77% (1997), Australia 0.73% (1998), India 0.68% (2025), Germany 0.35%
-(2022), South Korea 0.20% (2023) and Canada 0.05% (2025). GBP 500bn from
-1990 is now GBP 1,266bn in 2025, not GBP 1,263bn. CPI is not revised.
+change** where it has revised GDP deflators. The largest changes are
+Australia 0.73% (1998), India 0.68% (2025), Germany 0.35% (2022), South
+Korea 0.20% (2023) and Canada 0.05% (2025). CPI is not revised.
 
 ### Documentation
 

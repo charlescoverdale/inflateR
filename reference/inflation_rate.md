@@ -1,8 +1,9 @@
 # Calculate the inflation rate between two years
 
 Returns the cumulative or annualised inflation rate between two years,
-using bundled CPI data sourced from the World Bank Development
-Indicators.
+using bundled CPI data: from the Office for National Statistics for the
+UK, and from the World Bank's World Development Indicators for the other
+12 currencies.
 
 ## Usage
 
@@ -49,5 +50,5 @@ inflation_rate(2000, 2020, "USD")
 
 # Annualised UK inflation from 1990 to 2020
 inflation_rate(1990, 2020, "GBP", annualise = TRUE)
-#> [1] 0.02298452
+#> [1] 0.02241511
 ```

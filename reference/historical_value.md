@@ -1,9 +1,9 @@
 # Convert a present-day value to its historical equivalent
 
 Takes a monetary amount from a recent year and returns what it would
-have been worth in a specified historical year, using bundled CPI data
-sourced from the World Bank Development Indicators. Supports GBP, AUD,
-USD, EUR, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL, and NOK.
+have been worth in a specified historical year, using bundled CPI data:
+from the Office for National Statistics for the UK, and from the World
+Bank's World Development Indicators for the other 12 currencies.
 
 ## Usage
 
@@ -45,6 +45,12 @@ historical_value(amount, to_year, currency, from_year = NULL, round = 2)
 A numeric value (or vector) representing the historical equivalent
 amount.
 
+## Details
+
+The answer is in the currency named, also for years in which the country
+had other money: see
+[`adjust_inflation()`](https://charlescoverdale.github.io/inflateR/reference/adjust_inflation.md).
+
 ## See also
 
 Other CPI adjustment:
@@ -55,7 +61,7 @@ Other CPI adjustment:
 ``` r
 # What would GBP 100 today have been worth in 1963?
 historical_value(100, 1963, "GBP")
-#> [1] 4.5
+#> [1] 5.46
 
 # What would USD 500 in 2020 have been worth in 1980?
 historical_value(500, 1980, "USD", from_year = 2020)

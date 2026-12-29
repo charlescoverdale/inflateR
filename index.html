@@ -10,8 +10,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Inflation Adjustment for Historical Currency Values">
-<meta name="description" content="Convert historical monetary values into their present-day equivalents using bundled CPI (Consumer Price Index) and GDP deflator data sourced from the World Bank Development Indicators. Supports British pounds (GBP), Australian dollars (AUD), US dollars (USD), Euro (EUR), Canadian dollars (CAD), Japanese yen (JPY), Chinese yuan (CNY), Swiss francs (CHF), New Zealand dollars (NZD), Indian rupees (INR), South Korean won (KRW), Brazilian reais (BRL), and Norwegian krone (NOK). Currency codes and country names are both accepted as input.">
-<meta property="og:description" content="Convert historical monetary values into their present-day equivalents using bundled CPI (Consumer Price Index) and GDP deflator data sourced from the World Bank Development Indicators. Supports British pounds (GBP), Australian dollars (AUD), US dollars (USD), Euro (EUR), Canadian dollars (CAD), Japanese yen (JPY), Chinese yuan (CNY), Swiss francs (CHF), New Zealand dollars (NZD), Indian rupees (INR), South Korean won (KRW), Brazilian reais (BRL), and Norwegian krone (NOK). Currency codes and country names are both accepted as input.">
+<meta name="description" content="Convert historical monetary values into their present-day equivalents using bundled CPI (Consumer Price Index) and GDP deflator data from the World Bank's World Development Indicators and, for the United Kingdom, from the Office for National Statistics and HM Treasury. Supports British pounds (GBP), Australian dollars (AUD), US dollars (USD), Euro (EUR), Canadian dollars (CAD), Japanese yen (JPY), Chinese yuan (CNY), Swiss francs (CHF), New Zealand dollars (NZD), Indian rupees (INR), South Korean won (KRW), Brazilian reais (BRL), and Norwegian krone (NOK). Currency codes and country names are both accepted as input.">
+<meta property="og:description" content="Convert historical monetary values into their present-day equivalents using bundled CPI (Consumer Price Index) and GDP deflator data from the World Bank's World Development Indicators and, for the United Kingdom, from the Office for National Statistics and HM Treasury. Supports British pounds (GBP), Australian dollars (AUD), US dollars (USD), Euro (EUR), Canadian dollars (CAD), Japanese yen (JPY), Chinese yuan (CNY), Swiss francs (CHF), New Zealand dollars (NZD), Indian rupees (INR), South Korean won (KRW), Brazilian reais (BRL), and Norwegian krone (NOK). Currency codes and country names are both accepted as input.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -55,7 +55,7 @@
 </h2>
 <p>A salary of GBP 20,000 went much further in 1990 than it does now. Prices have risen, so a pound buys less, and comparing an old salary with a new one as they stand is misleading. To compare them fairly, you ask what GBP 20,000 in 1990 would be at today’s prices.</p>
 <p>The sum itself is simple: multiply by the ratio of two price indices. Finding the indices is the slow part. Each country has its own statistics office, with its own base year and file format, and long series are often spliced from several shorter ones.</p>
-<p>The <a href="https://datatopics.worldbank.org/world-development-indicators/" class="external-link">World Bank</a> publishes these figures for most countries in one format. <code>inflateR</code> has them built in, so a conversion takes one line, needs no internet connection or key, and gives the same answer each time you run it.</p>
+<p>The <a href="https://datatopics.worldbank.org/world-development-indicators/" class="external-link">World Bank</a> publishes these figures for most countries in one format. <code>inflateR</code> has them built in, with the UK’s own official series in place of the World Bank’s, so a conversion takes one line, needs no internet connection or key, and gives the same answer each time you run it.</p>
 </div>
 <div class="section level2">
 <h2 id="how-is-this-different-from-what-already-exists">How is this different from what already exists?<a class="anchor" aria-label="anchor" href="#how-is-this-different-from-what-already-exists"></a>
@@ -82,16 +82,16 @@
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://charlescoverdale.github.io/inflateR/">inflateR</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/adjust_inflation.html">adjust_inflation</a></span><span class="op">(</span><span class="fl">20000</span>, from_year <span class="op">=</span> <span class="fl">1990</span>, currency <span class="op">=</span> <span class="st">"GBP"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 50128.65</span></span></code></pre></div>
-<p>A salary of GBP 20,000 in 1990 would buy what GBP 50,100 bought in 2025. If you leave out <code>to_year</code>, you get the latest year in the package, which is 2025.</p>
+<span><span class="co">#&gt; [1] 49517</span></span></code></pre></div>
+<p>A salary of GBP 20,000 in 1990 would buy what GBP 49,500 bought in 2025. If you leave out <code>to_year</code>, you get the latest year in the package, which is 2025.</p>
 </div>
 <div class="section level3">
 <h3 id="id_2-what-would-todays-price-have-been-back-then">2. What would today’s price have been back then?<a class="anchor" aria-label="anchor" href="#id_2-what-would-todays-price-have-been-back-then"></a>
 </h3>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/historical_value.html">historical_value</a></span><span class="op">(</span><span class="fl">100</span>, to_year <span class="op">=</span> <span class="fl">1963</span>, currency <span class="op">=</span> <span class="st">"GBP"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 4.5</span></span></code></pre></div>
-<p>What costs GBP 100 now would have cost about GBP 4.50 in 1963, if its price had moved with all the others.</p>
+<span><span class="co">#&gt; [1] 5.46</span></span></code></pre></div>
+<p>What costs GBP 100 now would have cost about GBP 5.46 in 1963, if its price had moved with all the others.</p>
 </div>
 <div class="section level3">
 <h3 id="id_3-how-do-i-compare-government-spending-or-gdp-over-time">3. How do I compare government spending or GDP over time?<a class="anchor" aria-label="anchor" href="#id_3-how-do-i-compare-government-spending-or-gdp-over-time"></a>
@@ -108,10 +108,10 @@
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># In total, then per year</span></span>
 <span><span class="fu"><a href="reference/inflation_rate.html">inflation_rate</a></span><span class="op">(</span><span class="fl">1970</span>, <span class="fl">1980</span>, <span class="st">"GBP"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 2.607308</span></span>
+<span><span class="co">#&gt; [1] 2.196476</span></span>
 <span><span class="fu"><a href="reference/inflation_rate.html">inflation_rate</a></span><span class="op">(</span><span class="fl">1970</span>, <span class="fl">1980</span>, <span class="st">"GBP"</span>, annualise <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.1368897</span></span></code></pre></div>
-<p>UK prices rose by 261 per cent in the 1970s, or 13.7 per cent a year.</p>
+<span><span class="co">#&gt; [1] 0.123226</span></span></code></pre></div>
+<p>UK prices rose by 220 per cent in the 1970s, or 12.3 per cent a year. The UK had no CPI then: these are estimates by the Office for National Statistics (ONS) of what it would have been.</p>
 </div>
 <div class="section level3">
 <h3 id="id_5-how-do-countries-compare">5. How do countries compare?<a class="anchor" aria-label="anchor" href="#id_5-how-do-countries-compare"></a>
@@ -127,11 +127,11 @@
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4.5</span>, <span class="fl">2.5</span>, <span class="fl">6.5</span><span class="op">)</span>, las <span class="op">=</span> <span class="fl">1</span>, bty <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/matplot.html" class="external-link">matplot</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">prices</span>, type <span class="op">=</span> <span class="st">"l"</span>, lty <span class="op">=</span> <span class="fl">1</span>, lwd <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="va">colour</span>,</span>
-<span>        ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1800</span><span class="op">)</span>, xaxs <span class="op">=</span> <span class="st">"i"</span>, yaxs <span class="op">=</span> <span class="st">"i"</span>, xlab <span class="op">=</span> <span class="st">""</span>, ylab <span class="op">=</span> <span class="st">"1970 = 100"</span><span class="op">)</span></span>
+<span>        ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1500</span><span class="op">)</span>, xaxs <span class="op">=</span> <span class="st">"i"</span>, yaxs <span class="op">=</span> <span class="st">"i"</span>, xlab <span class="op">=</span> <span class="st">""</span>, ylab <span class="op">=</span> <span class="st">"1970 = 100"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="fl">2026</span>, <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">prices</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">prices</span><span class="op">)</span>, <span class="op">]</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">prices</span><span class="op">)</span>, col <span class="op">=</span> <span class="va">colour</span>, adj <span class="op">=</span> <span class="fl">0</span>, xpd <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/title.html" class="external-link">title</a></span><span class="op">(</span><span class="st">"Consumer prices since 1970"</span>, adj <span class="op">=</span> <span class="fl">0</span>, font.main <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-countries-1.png" alt="Line chart of what 100 units of each currency in 1970 would be by 2025 at consumer prices. By 2025 the United Kingdom reaches about 1,640, the United States about 830, Germany about 430 and Switzerland about 320."></p>
-<p>What cost GBP 100 in 1970 cost about GBP 1,640 in 2025. In Switzerland, prices rose about threefold.</p>
+<p><img src="reference/figures/README-countries-1.png" alt="Line chart of what 100 units of each currency in 1970 would be by 2025 at consumer prices. By 2025 the United Kingdom reaches about 1,370, the United States about 830, Germany about 430 and Switzerland about 320."></p>
+<p>What cost GBP 100 in 1970 cost about GBP 1,370 in 2025. In Switzerland, prices rose about threefold.</p>
 </div>
 </div>
 <div class="section level2">
@@ -213,13 +213,17 @@
 <li>
 <strong>Which measure?</strong> Use the CPI for wages, rents and shopping. Use the GDP deflator for GDP, public spending and investment.</li>
 <li>
-<strong>The euro uses German prices.</strong> The World Bank has no price index for the euro area, only growth rates. German prices have risen less than the area’s: EUR 100 from 1999 is EUR 163 in 2025 here, and EUR 173 on <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table" class="external-link">Eurostat’s index</a> for the euro area.</li>
+<strong>UK prices are the CPI</strong>, from the ONS. Before 1988 they are the ONS’s own estimates. The World Bank’s series for the UK is not the CPI: it is the RPI up to 1987 and the CPIH after that.</li>
+<li>
+<strong>The euro uses German prices.</strong> The World Bank has no price index for the euro area, only growth rates. EUR 100 from 1999 is EUR 163 in 2025 here, by Germany’s own index. On <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table" class="external-link">Eurostat’s index</a>, which is made the same way in every country, it is EUR 170 for Germany and EUR 173 for the euro area.</li>
 <li>
 <strong>US prices for 2025</strong> are built from the Bureau of Labor Statistics’ average for that year. The World Bank has none, because no prices were collected in October 2025.</li>
 <li>
-<strong>Brazil</strong> is in reais throughout. Amounts from before July 1994 were in earlier currencies, so convert them to reais first.</li>
+<strong>Old money.</strong> Amounts are in today’s currency for every year. Germany used marks before the euro (1 euro is 1.95583 marks), Australia pounds until 1966 and New Zealand until 1967 (1 pound is 2 dollars), South Korea the hwan until 1962 (1 won is 10 hwan), and Brazil several currencies until 1994. Convert first. The package reminds you once per session.</li>
 <li>
-<strong>Later start:</strong> consumer prices for China begin in 1986, and for Brazil in 1980.</li>
+<strong>Later start:</strong> consumer prices for China begin in 1986, and for Brazil in 1980. The deflators for Japan and New Zealand begin in 1970, and Switzerland’s in 1995, because the World Bank’s earlier figures don’t fit the later ones.</li>
+<li>
+<strong>Financial years.</strong> The deflators for Australia (years to June) and India (years from April) are not for calendar years.</li>
 <li>
 <strong>Other calculators may differ slightly.</strong> These are averages for a whole year. Some calculators compare single months.</li>
 </ul>
@@ -229,9 +233,10 @@
 <h2 id="academic-references">Academic references<a class="anchor" aria-label="anchor" href="#academic-references"></a>
 </h2>
 <ul>
-<li>World Bank. <a href="https://datatopics.worldbank.org/world-development-indicators/" class="external-link">World Development Indicators</a>. The source of the data: <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL" class="external-link">consumer price index</a> and <a href="https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS" class="external-link">GDP deflator</a>.</li>
+<li>World Bank. <a href="https://datatopics.worldbank.org/world-development-indicators/" class="external-link">World Development Indicators</a>. The source of the data for every country but the UK: <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL" class="external-link">consumer price index</a> and <a href="https://data.worldbank.org/indicator/NY.GDP.DEFL.ZS" class="external-link">GDP deflator</a>.</li>
 <li>Graf, B. (2020). <em>Consumer Price Index Manual, 2020: Concepts and Methods</em>. International Monetary Fund. <a href="https://doi.org/10.5089/9781484354841.069" class="external-link">doi:10.5089/9781484354841.069</a>. How statistical offices measure consumer prices.</li>
-<li>HM Treasury. <a href="https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp" class="external-link">GDP deflators at market prices, and money GDP</a>. The official UK deflators, by financial and by calendar year. Use these for UK government work.</li>
+<li>HM Treasury. <a href="https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp" class="external-link">GDP deflators at market prices, and money GDP</a>. The source of the UK deflator, which is the one by calendar year. For UK government work, take the one by financial year from there.</li>
+<li>Office for National Statistics. <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23" class="external-link">CPI index, all items</a> and <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceinflationhistoricaldatauk1950to1988" class="external-link">Consumer price inflation, historical data, UK, 1950 to 1988</a>. The source of UK consumer prices.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -273,7 +278,7 @@
 <div class="section level2">
 <h2 id="licence">Licence<a class="anchor" aria-label="anchor" href="#licence"></a>
 </h2>
-<p>The package is under the MIT licence. World Bank data are under the <a href="https://creativecommons.org/licenses/by/4.0/" class="external-link">Creative Commons Attribution 4.0 licence</a>.</p>
+<p>The package is under the MIT licence. World Bank data are under the <a href="https://creativecommons.org/licenses/by/4.0/" class="external-link">Creative Commons Attribution 4.0 licence</a>. The UK figures contain public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" class="external-link">Open Government Licence v3.0</a>.</p>
 <p>Please report problems at <a href="https://github.com/charlescoverdale/inflateR/issues" class="external-link">GitHub Issues</a>.</p>
 </div>
 <div class="section level2">

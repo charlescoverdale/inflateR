@@ -25,3 +25,8 @@ A data frame with 66 rows and 2 columns:
 ## Source
 
 World Bank Open Data <https://data.worldbank.org/indicator/FP.CPI.TOTL>
+
+## Details
+
+New Zealand used pounds until July 1967. Multiply amounts in pounds by 2
+first.

@@ -35,6 +35,32 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="inflater-development-version">inflateR (development version)<a class="anchor" aria-label="anchor" href="#inflater-development-version"></a></h2>
 <div class="section level3">
+<h3 id="uk-prices-results-change-for-every-gbp-amount-development-version">UK prices: results change for every GBP amount<a class="anchor" aria-label="anchor" href="#uk-prices-results-change-for-every-gbp-amount-development-version"></a></h3>
+<ul><li>
+<p><strong><code>uk_cpi</code> was not the CPI.</strong> The World Bank’s “consumer price index” for the UK is the Retail Prices Index (RPI) up to 1987 and the CPIH, which includes owner occupiers’ housing costs, after that. The package passed it on as the CPI. It now has the CPI of the Office for National Statistics, with its modelled estimates for the years before 1988. <strong>Results change:</strong></p>
+<table class="table"><thead><tr><th></th>
+<th>Before</th>
+<th>Now</th>
+</tr></thead><tbody><tr><td><code>inflation_rate(2021, 2022, "GBP")</code></td>
+<td>7.9%</td>
+<td>9.1%</td>
+</tr><tr><td><code>inflation_rate(1970, 1980, "GBP")</code></td>
+<td>261%</td>
+<td>220%</td>
+</tr><tr><td>GBP 100 of 1970, in 2025</td>
+<td>1,640</td>
+<td>1,375</td>
+</tr><tr><td>GBP 20,000 of 1990, in 2025</td>
+<td>50,129</td>
+<td>49,517</td>
+</tr></tbody></table><p>Every earlier version has the fault.</p>
+</li>
+<li><p><strong>The UK GDP deflator jumped by 10% in 1995</strong>, where the World Bank joins two sets of accounts. It is now HM Treasury’s series by calendar year, which has 2.6% for that year. <strong>Results change:</strong> GBP 100 of 1994 is GBP 208 in 2025, not GBP 227.</p></li>
+<li><p><strong>The deflators for Japan, New Zealand and Switzerland start later.</strong> Japan’s rose by 17% in 1970 and New Zealand’s by 13%, where the OECD has 7% and 8%. Switzerland’s differs from the OECD’s by up to 10 points a year before 1995. The years before 1970, 1970 and 1995 are gone, and asking for them gives an error that says which years there are.</p></li>
+<li><p>The help said that the deflators for Australia and India are by calendar year. They are by financial year: 2009 is July 2008 to June 2009 for Australia and April 2009 to March 2010 for India.</p></li>
+<li><p>The functions say, once per session, when an amount is from a time when the country had other money (Germany, Australia, New Zealand, South Korea and Brazil), with the rate to convert at. Only the README mentioned this, and only for Brazil.</p></li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <p>These came from an audit of every function and series against the World Bank’s own figures.</p>
 <ul><li><p>Indices are stored to 8 significant digits instead of 4 decimal places. Brazil’s index for 1990 had one digit left (0.0005 for 0.000517). <strong>Results change</strong> for Brazilian amounts from 1990 to 1992: 100 from 1990 to 2020 gave 20,000,000 with CPI and 33,333,333 with the deflator, and now gives 19,354,046 and 34,337,421. No other CPI value moves by more than 0.003%.</p></li>
@@ -49,7 +75,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="data-refresh-development-version">Data refresh<a class="anchor" aria-label="anchor" href="#data-refresh-development-version"></a></h3>
-<p>Re-fetched from the World Bank (WDI updated 16 December 2026). <strong>Results change</strong> where it has revised GDP deflators. The largest changes are UK 0.77% (1997), Australia 0.73% (1998), India 0.68% (2025), Germany 0.35% (2022), South Korea 0.20% (2023) and Canada 0.05% (2025). GBP 500bn from 1990 is now GBP 1,266bn in 2025, not GBP 1,263bn. CPI is not revised.</p>
+<p>Re-fetched from the World Bank (WDI updated 16 December 2026). <strong>Results change</strong> where it has revised GDP deflators. The largest changes are Australia 0.73% (1998), India 0.68% (2025), Germany 0.35% (2022), South Korea 0.20% (2023) and Canada 0.05% (2025). CPI is not revised.</p>
 </div>
 <div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>

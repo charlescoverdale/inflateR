@@ -25,3 +25,8 @@ A data frame with 66 rows and 2 columns:
 ## Source
 
 World Bank Open Data <https://data.worldbank.org/indicator/FP.CPI.TOTL>
+
+## Details
+
+India changed its main index. This follows the index for industrial
+workers up to 2011, and another index after that.

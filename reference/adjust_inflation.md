@@ -1,9 +1,9 @@
 # Adjust a historical monetary value for inflation
 
 Converts an amount from a historical year into its equivalent value in a
-target year, using bundled CPI data sourced from the World Bank
-Development Indicators. Supports GBP, AUD, USD, EUR, CAD, JPY, CNY, CHF,
-NZD, INR, KRW, BRL, and NOK.
+target year, using bundled CPI data: from the Office for National
+Statistics for the UK, and from the World Bank's World Development
+Indicators for the other 12 currencies.
 
 ## Usage
 
@@ -45,7 +45,17 @@ adjust_inflation(amount, from_year, currency, to_year = NULL, round = 2)
 
 A numeric value (or vector) representing the inflation-adjusted amount.
 
+## Details
+
+Amounts are in the currency named, for every year. Germany, Australia,
+New Zealand, South Korea and Brazil had other money for some of the
+years covered. The function says so, once per session, with the rate to
+convert at.
+
 ## See also
+
+[uk_cpi](https://charlescoverdale.github.io/inflateR/reference/uk_cpi.md)
+and the other data sets for where each series comes from.
 
 Other CPI adjustment:
 [`historical_value()`](https://charlescoverdale.github.io/inflateR/reference/historical_value.md)
@@ -55,7 +65,7 @@ Other CPI adjustment:
 ``` r
 # What is GBP 12 from 1963 worth today?
 adjust_inflation(12, 1963, "GBP")
-#> [1] 266.38
+#> [1] 219.68
 
 # What is AUD 50 from 1980 worth in 2000?
 adjust_inflation(50, 1980, "AUD", to_year = 2000)

@@ -48,10 +48,10 @@ list_currencies()
 #> 3       USD             United States      1960    2025           1960
 #> 4       EUR Euro area (Germany proxy)      1960    2025           1960
 #> 5       CAD                    Canada      1960    2025           1960
-#> 6       JPY                     Japan      1960    2025           1960
+#> 6       JPY                     Japan      1960    2025           1970
 #> 7       CNY                     China      1986    2025           1960
-#> 8       CHF               Switzerland      1960    2025           1960
-#> 9       NZD               New Zealand      1960    2025           1960
+#> 8       CHF               Switzerland      1960    2025           1995
+#> 9       NZD               New Zealand      1960    2025           1970
 #> 10      INR                     India      1960    2025           1960
 #> 11      KRW               South Korea      1960    2025           1960
 #> 12      BRL                    Brazil      1980    2025           1960

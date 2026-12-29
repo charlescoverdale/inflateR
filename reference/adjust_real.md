@@ -1,10 +1,10 @@
 # Adjust a monetary value using a GDP deflator
 
-Converts an amount between two years using GDP deflator data sourced
-from the World Bank Development Indicators (indicator: NY.GDP.DEFL.ZS).
-Suitable for adjusting GDP figures, government expenditure, and other
-macroeconomic aggregates. For adjusting personal or consumer values
-(wages, prices of goods), use
+Converts an amount between two years using bundled GDP deflators: from
+HM Treasury for the UK, and from the World Bank's World Development
+Indicators for the other 12 currencies. Suitable for adjusting GDP
+figures, government expenditure, and other macroeconomic aggregates. For
+adjusting personal or consumer values (wages, prices of goods), use
 [`adjust_inflation`](https://charlescoverdale.github.io/inflateR/reference/adjust_inflation.md)
 which uses CPI instead.
 
@@ -66,6 +66,18 @@ government spending, investment) across time. Use
 [`adjust_inflation`](https://charlescoverdale.github.io/inflateR/reference/adjust_inflation.md)
 for personal or consumer values.
 
+## Years
+
+The deflators for Australia and India are by financial year: 2009 is
+July 2008 to June 2009 for Australia, and April 2009 to March 2010 for
+India. Those for Japan and New Zealand start in 1970 and Switzerland's
+in 1995, because the World Bank's earlier figures do not fit the later
+ones. See
+[jpy_gdp_def](https://charlescoverdale.github.io/inflateR/reference/jpy_gdp_def.md),
+[nzd_gdp_def](https://charlescoverdale.github.io/inflateR/reference/nzd_gdp_def.md)
+and
+[chf_gdp_def](https://charlescoverdale.github.io/inflateR/reference/chf_gdp_def.md).
+
 ## See also
 
 Other GDP deflator adjustment:
@@ -76,7 +88,7 @@ Other GDP deflator adjustment:
 ``` r
 # Adjust UK GDP from 1990 to today using GDP deflator
 adjust_real(500000, 1990, "GBP")
-#> [1] 1266453
+#> [1] 1203433
 
 # Compare US government spending in 2000 vs 2020 terms
 adjust_real(1000000, 2000, "USD", to_year = 2020)
