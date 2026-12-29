@@ -9,30 +9,25 @@ status](https://www.r-pkg.org/badges/version/inflateR)](https://CRAN.R-project.o
 downloads](https://cranlogs.r-pkg.org/badges/inflateR)](https://CRAN.R-project.org/package=inflateR)
 [![Total
 Downloads](https://cranlogs.r-pkg.org/badges/grand-total/inflateR)](https://CRAN.R-project.org/package=inflateR)
+[![Lifecycle:
+stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-**inflateR** turns old prices into today’s money, for 13 currencies,
-back to 1960 for most of them. It works offline.
+Convert old prices into today’s money, or today’s prices into the money
+of an earlier year, for 13 currencies.
 
-## Why adjust for inflation?
+## What the package does
 
-A salary of GBP 20,000 went much further in 1990 than it does now.
-Prices have risen, so a pound buys less, and comparing an old salary
-with a new one as they stand is misleading. To compare them fairly, you
-ask what GBP 20,000 in 1990 would be at today’s prices.
+Prices rise over time, so an amount of money from the past has to be
+adjusted before it can be compared with an amount today. To do that, you
+multiply it by the ratio of a price index in the two years.
 
-The sum itself is simple: multiply by the ratio of two price indices.
-Finding the indices is the slow part. Each country has its own
-statistics office, with its own base year and file format, and long
-series are often spliced from several shorter ones.
-
-The [World
-Bank](https://datatopics.worldbank.org/world-development-indicators/)
-publishes these figures for most countries in one format. `inflateR` has
-them built in, with the UK’s own official series in place of the World
-Bank’s, so a conversion takes one line, needs no internet connection or
-key, and gives the same answer each time you run it.
+`inflateR` has the price indices built in, back to 1960 for most of the
+currencies. They come from the [World
+Bank](https://datatopics.worldbank.org/world-development-indicators/),
+and from the Office for National Statistics for the UK. The package
+works offline and doesn’t need a key.
 
 ## How is this different from what already exists?
 
@@ -115,16 +110,12 @@ worth <- function(currency) {
 }
 prices <- data.frame(UK = worth("GBP"), US = worth("USD"),
                      Germany = worth("EUR"), Switzerland = worth("CHF"))
-colour <- c("#1f4e79", "#c0504d", "#7f7f7f", "#e0a030")
-
-par(mar = c(3, 4.5, 2.5, 6.5), las = 1, bty = "l")
-matplot(year, prices, type = "l", lty = 1, lwd = 2, col = colour,
-        ylim = c(0, 1500), xaxs = "i", yaxs = "i", xlab = "", ylab = "1970 = 100")
-text(2026, unlist(prices[nrow(prices), ]), names(prices), col = colour, adj = 0, xpd = TRUE)
-title("Consumer prices since 1970", adj = 0, font.main = 1)
 ```
 
 <img src="man/figures/README-countries-1.png" alt="Line chart of what 100 units of each currency in 1970 would be by 2025 at consumer prices. By 2025 the United Kingdom reaches about 1,370, the United States about 830, Germany about 430 and Switzerland about 320."  />
+
+<sub>The code for the charts on this page is in
+[README.Rmd](https://github.com/charlescoverdale/inflateR/blob/main/README.Rmd).</sub>
 
 What cost GBP 100 in 1970 cost about GBP 1,370 in 2025. In Switzerland,
 prices rose about threefold.
