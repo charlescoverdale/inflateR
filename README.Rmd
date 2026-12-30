@@ -160,7 +160,7 @@ The currencies are GBP, USD, EUR, AUD, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL an
 - **US prices for 2025** are built from the Bureau of Labor Statistics' average for that year. The World Bank has none, because no prices were collected in October 2025.
 - **Old money.** Amounts are in today's currency for every year. Germany used marks before the euro (1 euro is 1.95583 marks), Australia pounds until 1966 and New Zealand until 1967 (1 pound is 2 dollars), South Korea the hwan until 1962 (1 won is 10 hwan), and Brazil several currencies until 1994. Convert first. The package reminds you once per session.
 - **Later start:** consumer prices for China begin in 1986, and for Brazil in 1980. The deflators for Japan and New Zealand begin in 1970, and Switzerland's in 1995, because the World Bank's earlier figures don't fit the later ones.
-- **Financial years.** The deflators for Australia (years to June) and India (years from April) are not for calendar years.
+- **Financial years.** The deflators for Australia (years to June), India and New Zealand (both years from April) are not for calendar years.
 - **Other calculators may differ slightly.** These are averages for a whole year. Some calculators compare single months.
 
 ## Academic references

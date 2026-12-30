@@ -7,7 +7,8 @@
 \format{
 A data frame with 56 rows and 2 columns:
 \describe{
-\item{year}{Calendar year (integer)}
+\item{year}{Financial year (integer). 2009 is April 2009 to March 2010. The
+CPI is by calendar year.}
 \item{index}{GDP deflator index value (numeric, base 2020 = 100)}
 }
 }
@@ -25,5 +26,9 @@ Development Indicators (indicator: NY.GDP.DEFL.ZS). Rescaled so that 2020 = 100.
 The World Bank's series starts in 1960, but rises by 13 percent in 1970, where
 the OECD has 8 percent. So the years before 1970 are left out. The two also
 differ in 1986 (17 and 25 percent).
+
+The World Bank describes these accounts as being by calendar year. They are not:
+its GDP for each year since 1990 is that of the four quarters from April in New
+Zealand's quarterly accounts.
 }
 \keyword{datasets}

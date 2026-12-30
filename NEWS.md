@@ -32,9 +32,12 @@
   The years before 1970, 1970 and 1995 are gone, and asking for them gives an
   error that says which years there are.
 
-* The help said that the deflators for Australia and India are by calendar year.
-  They are by financial year: 2009 is July 2008 to June 2009 for Australia and
-  April 2009 to March 2010 for India.
+* The help said that the deflators for Australia, India and New Zealand are by
+  calendar year. They are by financial year: 2009 is July 2008 to June 2009 for
+  Australia and April 2009 to March 2010 for India and New Zealand.
+
+* `inflation_rate(1990, "GBP")` says that the currency has to be named, because the
+  second argument is a year. It stopped with an error about a missing argument.
 
 * The functions say, once per session, when an amount is from a time when the
   country had other money (Germany, Australia, New Zealand, South Korea and

@@ -50,3 +50,8 @@ test_that("inflation_rate can show deflation", {
   # Just verify it's a small number (could be negative)
   expect_true(abs(result) < 0.5)
 })
+
+test_that("a currency in the place of the year is pointed out", {
+  expect_error(inflation_rate(1990, "GBP"), "Name it if you leave out")
+  expect_equal(inflation_rate(1990, currency = "GBP"), inflation_rate(1990, 2025, "GBP"))
+})

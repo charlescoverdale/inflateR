@@ -45,9 +45,9 @@
 #' adjust_real(1000000, 2000, "USD", to_year = 2020)
 #'
 #' @section Years:
-#' The deflators for Australia and India are by financial year: 2009 is July 2008
-#' to June 2009 for Australia, and April 2009 to March 2010 for India. Those for
-#' Japan and New Zealand start in 1970 and Switzerland's in 1995, because the
+#' The deflators for Australia, India and New Zealand are by financial year: 2009 is
+#' July 2008 to June 2009 for Australia, and April 2009 to March 2010 for the other
+#' two. Those for Japan and New Zealand start in 1970 and Switzerland's in 1995, because the
 #' World Bank's earlier figures do not fit the later ones. See [jpy_gdp_def],
 #' [nzd_gdp_def] and [chf_gdp_def].
 #'

@@ -35,6 +35,10 @@
 #' @export
 inflation_rate <- function(from_year, to_year = NULL, currency,
                            annualise = FALSE) {
+  if (missing(currency)) {
+    stop("`currency` is missing. Name it if you leave out `to_year`: ",
+         "inflation_rate(1990, currency = \"GBP\").", call. = FALSE)
+  }
   currency <- resolve_currency(currency)
   index_data <- get_index_data(currency, "cpi")
   to_year <- resolve_default_year(to_year, index_data)
