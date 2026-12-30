@@ -35,6 +35,11 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="inflater-development-version">inflateR (development version)<a class="anchor" aria-label="anchor" href="#inflater-development-version"></a></h2>
 <div class="section level3">
+<h3 id="the-functions-work-without-libraryinflater-development-version">The functions work without <code>library(inflateR)</code>
+<a class="anchor" aria-label="anchor" href="#the-functions-work-without-libraryinflater-development-version"></a></h3>
+<p><code><a href="../reference/adjust_inflation.html">inflateR::adjust_inflation()</a></code> and the other five functions stopped with “object ‘uk_cpi’ not found” unless the package was attached. So did any package that imports them. They could not find the price tables.</p>
+</div>
+<div class="section level3">
 <h3 id="uk-prices-results-change-for-every-gbp-amount-development-version">UK prices: results change for every GBP amount<a class="anchor" aria-label="anchor" href="#uk-prices-results-change-for-every-gbp-amount-development-version"></a></h3>
 <ul><li>
 <p><strong><code>uk_cpi</code> was not the CPI.</strong> The World Bank’s “consumer price index” for the UK is the Retail Prices Index (RPI) up to 1987 and the CPIH, which includes owner occupiers’ housing costs, after that. The package passed it on as the CPI. It now has the CPI of the Office for National Statistics, with its modelled estimates for the years before 1988. <strong>Results change:</strong></p>

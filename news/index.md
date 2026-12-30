@@ -2,6 +2,13 @@
 
 ## inflateR (development version)
 
+### The functions work without `library(inflateR)`
+
+[`inflateR::adjust_inflation()`](https://charlescoverdale.github.io/inflateR/reference/adjust_inflation.md)
+and the other five functions stopped with “object ‘uk_cpi’ not found”
+unless the package was attached. So did any package that imports them.
+They could not find the price tables.
+
 ### UK prices: results change for every GBP amount
 
 - **`uk_cpi` was not the CPI.** The World Bank’s “consumer price index”
