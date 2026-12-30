@@ -37,6 +37,10 @@
 #' spending, investment) across time. Use \code{\link{adjust_inflation}} for
 #' personal or consumer values.
 #'
+#' For a country that exports a lot of oil and gas, the deflator mostly follows their
+#' prices. Norway's rose 52 percent in the two years to 2022, against 9 percent for
+#' consumer prices, and fell in 2023. Do not use it there for government spending.
+#'
 #' @examples
 #' # Adjust UK GDP from 1990 to today using GDP deflator
 #' adjust_real(500000, 1990, "GBP")

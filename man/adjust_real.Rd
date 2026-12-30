@@ -49,6 +49,10 @@ Key differences from CPI:
 Use the GDP deflator when comparing macroeconomic aggregates (GDP, government
 spending, investment) across time. Use \code{\link{adjust_inflation}} for
 personal or consumer values.
+
+For a country that exports a lot of oil and gas, the deflator mostly follows their
+prices. Norway's rose 52 percent in the two years to 2022, against 9 percent for
+consumer prices, and fell in 2023. Do not use it there for government spending.
 }
 \section{Years}{
 

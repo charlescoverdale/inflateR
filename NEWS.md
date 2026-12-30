@@ -94,6 +94,9 @@ change** where it has revised GDP deflators. The largest changes are Australia
 
 ## Documentation
 
+* The help of `adjust_real()` says that the deflator of an oil and gas exporter such as
+  Norway mostly follows those prices.
+
 * README: removed the link to the technical working paper, which was
   withdrawn from charlescoverdale.github.io on 5 December 2026 and now
   returns HTTP 404.
