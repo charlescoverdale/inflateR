@@ -51,35 +51,35 @@ get_index_data <- function(currency, type = c("cpi", "deflator")) {
   type <- match.arg(type)
   if (type == "cpi") {
     switch(currency,
-      GBP = uk_cpi,
-      AUD = aud_cpi,
-      USD = usd_cpi,
-      EUR = eur_cpi,
-      CAD = cad_cpi,
-      JPY = jpy_cpi,
-      CNY = cny_cpi,
-      CHF = chf_cpi,
-      NZD = nzd_cpi,
-      INR = inr_cpi,
-      KRW = krw_cpi,
-      BRL = brl_cpi,
-      NOK = nok_cpi
+      GBP = inflateR::uk_cpi,
+      AUD = inflateR::aud_cpi,
+      USD = inflateR::usd_cpi,
+      EUR = inflateR::eur_cpi,
+      CAD = inflateR::cad_cpi,
+      JPY = inflateR::jpy_cpi,
+      CNY = inflateR::cny_cpi,
+      CHF = inflateR::chf_cpi,
+      NZD = inflateR::nzd_cpi,
+      INR = inflateR::inr_cpi,
+      KRW = inflateR::krw_cpi,
+      BRL = inflateR::brl_cpi,
+      NOK = inflateR::nok_cpi
     )
   } else {
     switch(currency,
-      GBP = uk_gdp_def,
-      AUD = aud_gdp_def,
-      USD = usd_gdp_def,
-      EUR = eur_gdp_def,
-      CAD = cad_gdp_def,
-      JPY = jpy_gdp_def,
-      CNY = cny_gdp_def,
-      CHF = chf_gdp_def,
-      NZD = nzd_gdp_def,
-      INR = inr_gdp_def,
-      KRW = krw_gdp_def,
-      BRL = brl_gdp_def,
-      NOK = nok_gdp_def
+      GBP = inflateR::uk_gdp_def,
+      AUD = inflateR::aud_gdp_def,
+      USD = inflateR::usd_gdp_def,
+      EUR = inflateR::eur_gdp_def,
+      CAD = inflateR::cad_gdp_def,
+      JPY = inflateR::jpy_gdp_def,
+      CNY = inflateR::cny_gdp_def,
+      CHF = inflateR::chf_gdp_def,
+      NZD = inflateR::nzd_gdp_def,
+      INR = inflateR::inr_gdp_def,
+      KRW = inflateR::krw_gdp_def,
+      BRL = inflateR::brl_gdp_def,
+      NOK = inflateR::nok_gdp_def
     )
   }
 }

@@ -53,12 +53,18 @@ deflator, for things like government spending.
 ## Installation
 
 ``` r
-install.packages("inflateR")
-
-# Or install the development version from GitHub
+# The version this page describes
 # install.packages("devtools")
 devtools::install_github("charlescoverdale/inflateR")
+
+# The version on CRAN
+install.packages("inflateR")
 ```
+
+The version on CRAN, 0.2.1, gives other amounts for pounds, because its
+UK prices are not the CPI. The [change
+log](https://github.com/charlescoverdale/inflateR/blob/main/NEWS.md)
+lists what changed.
 
 ## Examples
 
