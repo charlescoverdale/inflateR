@@ -188,8 +188,9 @@ KRW, BRL and NOK. Country names work too, such as `"Australia"` or
   Brazil in 1980. The deflators for Japan and New Zealand begin in 1970,
   and Switzerland’s in 1995, because the World Bank’s earlier figures
   don’t fit the later ones.
-- **Financial years.** The deflators for Australia (years to June) and
-  India (years from April) are not for calendar years.
+- **Financial years.** The deflators for Australia (years to June),
+  India and New Zealand (both years from April) are not for calendar
+  years.
 - **Other calculators may differ slightly.** These are averages for a
   whole year. Some calculators compare single months.
 

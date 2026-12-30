@@ -58,7 +58,8 @@
 </li>
 <li><p><strong>The UK GDP deflator jumped by 10% in 1995</strong>, where the World Bank joins two sets of accounts. It is now HM Treasury’s series by calendar year, which has 2.6% for that year. <strong>Results change:</strong> GBP 100 of 1994 is GBP 208 in 2025, not GBP 227.</p></li>
 <li><p><strong>The deflators for Japan, New Zealand and Switzerland start later.</strong> Japan’s rose by 17% in 1970 and New Zealand’s by 13%, where the OECD has 7% and 8%. Switzerland’s differs from the OECD’s by up to 10 points a year before 1995. The years before 1970, 1970 and 1995 are gone, and asking for them gives an error that says which years there are.</p></li>
-<li><p>The help said that the deflators for Australia and India are by calendar year. They are by financial year: 2009 is July 2008 to June 2009 for Australia and April 2009 to March 2010 for India.</p></li>
+<li><p>The help said that the deflators for Australia, India and New Zealand are by calendar year. They are by financial year: 2009 is July 2008 to June 2009 for Australia and April 2009 to March 2010 for India and New Zealand.</p></li>
+<li><p><code>inflation_rate(1990, "GBP")</code> says that the currency has to be named, because the second argument is a year. It stopped with an error about a missing argument.</p></li>
 <li><p>The functions say, once per session, when an amount is from a time when the country had other money (Germany, Australia, New Zealand, South Korea and Brazil), with the rate to convert at. Only the README mentioned this, and only for Brazil.</p></li>
 </ul></div>
 <div class="section level3">
@@ -80,7 +81,8 @@
 </div>
 <div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
-<ul><li>README: removed the link to the technical working paper, which was withdrawn from charlescoverdale.github.io on 5 December 2026 and now returns HTTP 404.</li>
+<ul><li><p>The help of <code><a href="../reference/adjust_real.html">adjust_real()</a></code> says that the deflator of an oil and gas exporter such as Norway mostly follows those prices.</p></li>
+<li><p>README: removed the link to the technical working paper, which was withdrawn from charlescoverdale.github.io on 5 December 2026 and now returns HTTP 404.</p></li>
 </ul></div>
 </div>
     <div class="section level2">

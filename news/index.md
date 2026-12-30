@@ -36,9 +36,14 @@
   gone, and asking for them gives an error that says which years there
   are.
 
-- The help said that the deflators for Australia and India are by
-  calendar year. They are by financial year: 2009 is July 2008 to June
-  2009 for Australia and April 2009 to March 2010 for India.
+- The help said that the deflators for Australia, India and New Zealand
+  are by calendar year. They are by financial year: 2009 is July 2008 to
+  June 2009 for Australia and April 2009 to March 2010 for India and New
+  Zealand.
+
+- `inflation_rate(1990, "GBP")` says that the currency has to be named,
+  because the second argument is a year. It stopped with an error about
+  a missing argument.
 
 - The functions say, once per session, when an amount is from a time
   when the country had other money (Germany, Australia, New Zealand,
@@ -101,6 +106,11 @@ Australia 0.73% (1998), India 0.68% (2025), Germany 0.35% (2022), South
 Korea 0.20% (2023) and Canada 0.05% (2025). CPI is not revised.
 
 ### Documentation
+
+- The help of
+  [`adjust_real()`](https://charlescoverdale.github.io/inflateR/reference/adjust_real.md)
+  says that the deflator of an oil and gas exporter such as Norway
+  mostly follows those prices.
 
 - README: removed the link to the technical working paper, which was
   withdrawn from charlescoverdale.github.io on 5 December 2026 and now
