@@ -2,6 +2,7 @@
 title: "inflateR: Inflation Adjustment for Historical Currency Values Across Thirteen Currencies in R"
 date: "2026-04-19"
 abstract: >
+  **Withdrawn on 5 December 2026. It has errors: do not cite or rely on it.**
   The inflateR package converts historical monetary values into their
   present-day equivalents, and vice versa, across thirteen currencies:
   GBP, USD, AUD, EUR, CAD, JPY, CNY, CHF, NZD, INR, KRW, BRL, and NOK.

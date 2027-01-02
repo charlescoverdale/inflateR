@@ -7,6 +7,7 @@ author:
     email: charles.f.coverdale@gmail.com
     url: https://github.com/charlescoverdale/inflateR
 abstract: >
+  \textbf{Withdrawn on 5 December 2026. It has errors: do not cite or rely on it.}
   The \CRANpkg{inflateR} package converts historical monetary values
   into their present-day equivalents, and vice versa, across thirteen
   currencies: GBP, USD, AUD, EUR, CAD, JPY, CNY, CHF, NZD, INR, KRW,
